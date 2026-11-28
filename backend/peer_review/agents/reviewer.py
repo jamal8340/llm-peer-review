@@ -1,28 +1,24 @@
-
 import json
+from pydantic import BaseModel, Field
 
-from groq import Groq
+from peer_review.llm_client import LLMClient, LLMUsage
+from peer_review.models import Paper, Recommendation, Review, ReviewIssue, ReviewerProfile
 
-from config import settings
-from peer_review.models import Paper, ReviewerProfile, Review
+
+class ReviewerOutput(BaseModel):
+    recommendation: Recommendation
+    justification: str = ""
+    issues: list[ReviewIssue] = Field(default_factory=list)
 
 
 class ReviewerAgent:
-    def __init__(self, profile: ReviewerProfile):
+    def __init__(
+        self,
+        profile: ReviewerProfile,
+        llm_client: LLMClient | None = None,
+    ):
         self.profile = profile
-
-        if (
-            not settings.groq_api_key
-            or settings.groq_api_key == "your_groq_api_key_here"
-        ):
-            raise ValueError(
-                "Brak GROQ_API_KEY w backend/.env"
-            )
-
-        self.client = Groq(
-            api_key=settings.groq_api_key,
-            timeout=60.0,
-        )
+        self.llm_client = llm_client or LLMClient()
 
     def _system_prompt(self) -> str:
         p = self.profile
@@ -69,7 +65,7 @@ Severity must be an integer from 1 to 5.
 Do not add Markdown code fences or other text.
 """
 
-    def review(self, paper: Paper) -> Review:
+    def review_with_usage(self, paper: Paper) -> tuple[Review, LLMUsage]:
         user_prompt = f"""
 Review the following scientific submission.
 
@@ -87,60 +83,81 @@ limitations and scientific conclusions.
 
 Return your review as JSON.
 """
-
-        response = self.client.chat.completions.create(
-            model=settings.groq_model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": self._system_prompt(),
-                },
-                {
-                    "role": "user",
-                    "content": user_prompt,
-                },
-            ],
+        parsed, usage = self.llm_client.generate_structured(
+            system_prompt=self._system_prompt(),
+            user_prompt=user_prompt,
+            schema=ReviewerOutput,
             temperature=0.4,
             max_tokens=1200,
         )
 
-        raw = response.choices[0].message.content
+        review = Review(
+            paper_id=paper.id,
+            reviewer_id=self.profile.id,
+            recommendation=parsed.recommendation,
+            issues=parsed.issues,
+            justification=parsed.justification,
+        )
+        return review, usage
 
-        if not raw:
-            raise ValueError(
-                f"Recenzent {self.profile.id} zwrócił pustą odpowiedź"
-            )
+    def review(self, paper: Paper) -> Review:
+        review, _ = self.review_with_usage(paper)
+        return review
 
-        clean = raw.strip()
+    def revise_review(
+        self,
+        paper: Paper,
+        own_review: Review,
+        peer_reviews: list[Review],
+    ) -> tuple[Review, LLMUsage]:
+        """Run 1 discussion round where this reviewer sees anonymized peer reviews."""
+        anonymized_peers = [
+            {
+                "peer": f"Peer Reviewer {idx + 1}",
+                "recommendation": r.recommendation.value,
+                "justification": r.justification,
+                "issues": [issue.model_dump(mode="json") for issue in r.issues],
+            }
+            for idx, r in enumerate(peer_reviews)
+        ]
 
-        # Obsługa ewentualnych bloków ```json ... ```
-        if clean.startswith("```"):
-            lines = clean.splitlines()
-            if lines and lines[0].startswith("```"):
-                lines = lines[1:]
-            if lines and lines[-1].strip() == "```":
-                lines = lines[:-1]
-            clean = "\n".join(lines).strip()
+        own_payload = {
+            "recommendation": own_review.recommendation.value,
+            "justification": own_review.justification,
+            "issues": [issue.model_dump(mode="json") for issue in own_review.issues],
+        }
 
-        try:
-            parsed = json.loads(clean)
-        except json.JSONDecodeError as exc:
-            raise ValueError(
-                f"Niepoprawny JSON od recenzenta "
-                f"{self.profile.id}: {exc}"
-            ) from exc
+        user_prompt = f"""
+You are participating in a single blind peer-review discussion round.
+Re-evaluate the submission after reading the anonymized reviews from the other two reviewers.
+You may keep your original recommendation or revise it if the peers raised valid points you missed (or if you remain unconvinced, defend your position).
 
-        if not isinstance(parsed, dict):
-            raise ValueError(
-                "Odpowiedź recenzenta musi być obiektem JSON"
-            )
+PAPER:
+TITLE: {paper.title}
+ABSTRACT: {paper.abstract}
+CONTENT: {paper.content}
 
-        # Identyfikatory ustawia aplikacja, nie model LLM.
-        # Pydantic sprawdzi recommendation i severity.
-        return Review.model_validate({
-            "paper_id": paper.id,
-            "reviewer_id": self.profile.id,
-            "recommendation": parsed.get("recommendation"),
-            "issues": parsed.get("issues", []),
-            "justification": parsed.get("justification", ""),
-        })
+YOUR INITIAL REVIEW:
+{json.dumps(own_payload, ensure_ascii=False, indent=2)}
+
+ANONYMIZED PEER REVIEWS:
+{json.dumps(anonymized_peers, ensure_ascii=False, indent=2)}
+
+Return ONLY your updated (or confirmed) review as JSON matching the required schema.
+"""
+        parsed, usage = self.llm_client.generate_structured(
+            system_prompt=self._system_prompt(),
+            user_prompt=user_prompt,
+            schema=ReviewerOutput,
+            temperature=0.3,
+            max_tokens=1200,
+        )
+
+        revised = Review(
+            paper_id=paper.id,
+            reviewer_id=self.profile.id,
+            recommendation=parsed.recommendation,
+            issues=parsed.issues,
+            justification=parsed.justification,
+        )
+        return revised, usage
