@@ -5,7 +5,13 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from peer_review.engine import run_experiment
-from peer_review.service import list_cases, load_run, run_e2_experiment
+from peer_review.service import (
+    get_runs_summary,
+    list_cases,
+    list_runs,
+    load_run,
+    run_e2_experiment,
+)
 
 router = APIRouter(
     prefix="/api/peer-review",
@@ -51,15 +57,25 @@ def create_peer_review_run(request: CreateRunRequest):
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
+@router.get("/runs")
+def get_peer_review_runs():
+    return {"runs": list_runs()}
+
+
+@router.get("/summary")
+def get_peer_review_summary():
+    return get_runs_summary()
+
+
 @router.get("/runs/{run_id}")
 def get_peer_review_run(run_id: str):
     try:
         run = load_run(run_id)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
-    if run is None:
-        raise HTTPException(status_code=404, detail=f"Run '{run_id}' not found")
     return run.model_dump(mode="json")
 
 

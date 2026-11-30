@@ -1,51 +1,26 @@
 import time
-from enum import Enum
-from typing import Any
 
-from pydantic import BaseModel, Field
-
-from config import settings
 from peer_review.agents.editor import EditorAgent
 from peer_review.agents.reviewer import ReviewerAgent
-from peer_review.llm_client import LLMClient, LLMUsage, sum_llm_usage
+from peer_review.llm_client import LLMClient, sum_llm_usage
 from peer_review.models import (
-    DecisionStrategy as BaseDecisionStrategy,
+    DecisionStrategy,
+    EditorialDecision,
+    EditorialOutcome,
+    LLMUsage,
     Recommendation,
     ReviewCase,
 )
 
-try:
-    from peer_review.models import EditorialOutcome  # type: ignore[attr-defined]
-except ImportError:
-    class EditorialOutcome(str, Enum):
-        ACCEPT = "accept"
-        REJECT = "reject"
-        NEEDS_ADDITIONAL_REVIEW = "needs_additional_review"
-
-
-class ExtendedDecisionStrategy(str, Enum):
-    MAJORITY = "majority"
-    EXPERTISE_WEIGHTED = "expertise_weighted"
-    REVIEWER_DISCUSSION = "reviewer_discussion"
-    ADAPTIVE_EDITORIAL = "adaptive_editorial"
-
-
-class StrategyDecision(BaseModel):
-    """Editorial decision model compatible with both POC EditorialDecision and E2 R3/R4."""
-
-    paper_id: str
-    strategy: str
-    recommendation: EditorialOutcome
-    justification: str
-    score: float = Field(ge=0.0, le=1.0)
-    duration_ms: float = 0.0
-    usage: LLMUsage | None = None
-    metadata: dict[str, Any] = Field(default_factory=dict)
+# Backwards-compatible aliases
+ExtendedDecisionStrategy = DecisionStrategy
+StrategyDecision = EditorialDecision
 
 
 def _zero_usage() -> LLMUsage:
     return LLMUsage(
-        model=settings.groq_model,
+        model="",
+        calls=0,
         prompt_tokens=0,
         completion_tokens=0,
         total_tokens=0,
@@ -53,7 +28,7 @@ def _zero_usage() -> LLMUsage:
     )
 
 
-def majority_based(case: ReviewCase) -> StrategyDecision:
+def majority_based(case: ReviewCase) -> EditorialDecision:
     start = time.perf_counter()
     accept_count = sum(
         review.recommendation == Recommendation.ACCEPT
@@ -69,9 +44,9 @@ def majority_based(case: ReviewCase) -> StrategyDecision:
         outcome = EditorialOutcome.REJECT
 
     elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-    return StrategyDecision(
+    return EditorialDecision(
         paper_id=case.paper.id,
-        strategy=BaseDecisionStrategy.MAJORITY.value,
+        strategy=DecisionStrategy.MAJORITY,
         recommendation=outcome,
         justification=(
             f"Majority vote: ACCEPT={accept_count}, "
@@ -83,7 +58,7 @@ def majority_based(case: ReviewCase) -> StrategyDecision:
     )
 
 
-def expertise_weighted(case: ReviewCase) -> StrategyDecision:
+def expertise_weighted(case: ReviewCase) -> EditorialDecision:
     start = time.perf_counter()
     expertise_by_id = {
         reviewer.id: reviewer.expertise
@@ -109,9 +84,9 @@ def expertise_weighted(case: ReviewCase) -> StrategyDecision:
         outcome = EditorialOutcome.REJECT
 
     elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-    return StrategyDecision(
+    return EditorialDecision(
         paper_id=case.paper.id,
-        strategy=BaseDecisionStrategy.EXPERTISE_WEIGHTED.value,
+        strategy=DecisionStrategy.EXPERTISE_WEIGHTED,
         recommendation=outcome,
         justification=(
             f"Weighted vote: ACCEPT={accept_weight:.2f}, "
@@ -126,7 +101,7 @@ def expertise_weighted(case: ReviewCase) -> StrategyDecision:
 def reviewer_discussion(
     case: ReviewCase,
     llm_client: LLMClient | None = None,
-) -> StrategyDecision:
+) -> EditorialDecision:
     """R3: 1 discussion round where each reviewer sees anonymized peer reviews, then aggregates."""
     start = time.perf_counter()
     client = llm_client or LLMClient()
@@ -143,7 +118,7 @@ def reviewer_discussion(
         ]
         agent = ReviewerAgent(profile=profile, llm_client=client)
         revised, usage = agent.revise_review(
-            paper=case.paper,
+            paper=case.public_paper(),
             own_review=own_review,
             peer_reviews=peer_reviews,
         )
@@ -162,6 +137,8 @@ def reviewer_discussion(
         reviewers=case.reviewers,
         reviews=revised_reviews,
         expected_decision=case.expected_decision,
+        known_issues=case.known_issues,
+        source=case.source,
     )
     aggregated = expertise_weighted(discussed_case)
     total_usage = sum_llm_usage(usages, model=client.model)
@@ -170,9 +147,9 @@ def reviewer_discussion(
     accept_count = sum(r.recommendation == Recommendation.ACCEPT for r in revised_reviews)
     reject_count = len(revised_reviews) - accept_count
 
-    return StrategyDecision(
+    return EditorialDecision(
         paper_id=case.paper.id,
-        strategy=ExtendedDecisionStrategy.REVIEWER_DISCUSSION.value,
+        strategy=DecisionStrategy.REVIEWER_DISCUSSION,
         recommendation=aggregated.recommendation,
         justification=(
             f"After 1 discussion round (changed_votes={len(changed_votes)}, "
@@ -191,7 +168,7 @@ def reviewer_discussion(
 def adaptive_editorial(
     case: ReviewCase,
     llm_client: LLMClient | None = None,
-) -> StrategyDecision:
+) -> EditorialDecision:
     """R4: Fast decision on unanimous agreement (0 LLM calls); EditorAgent on disagreement/tie."""
     start = time.perf_counter()
     accept_count = sum(
@@ -202,9 +179,9 @@ def adaptive_editorial(
 
     if accept_count == len(case.reviews):
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-        return StrategyDecision(
+        return EditorialDecision(
             paper_id=case.paper.id,
-            strategy=ExtendedDecisionStrategy.ADAPTIVE_EDITORIAL.value,
+            strategy=DecisionStrategy.ADAPTIVE_EDITORIAL,
             recommendation=EditorialOutcome.ACCEPT,
             justification="Unanimous reviewer agreement (3/3 ACCEPT); fast-path decision (0 LLM calls).",
             score=1.0,
@@ -215,9 +192,9 @@ def adaptive_editorial(
 
     if reject_count == len(case.reviews):
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-        return StrategyDecision(
+        return EditorialDecision(
             paper_id=case.paper.id,
-            strategy=ExtendedDecisionStrategy.ADAPTIVE_EDITORIAL.value,
+            strategy=DecisionStrategy.ADAPTIVE_EDITORIAL,
             recommendation=EditorialOutcome.REJECT,
             justification="Unanimous reviewer agreement (3/3 REJECT); fast-path decision (0 LLM calls).",
             score=0.0,
@@ -231,13 +208,13 @@ def adaptive_editorial(
     editor_out, usage = editor.decide(case)
     elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
 
-    return StrategyDecision(
+    return EditorialDecision(
         paper_id=case.paper.id,
-        strategy=ExtendedDecisionStrategy.ADAPTIVE_EDITORIAL.value,
+        strategy=DecisionStrategy.ADAPTIVE_EDITORIAL,
         recommendation=EditorialOutcome(editor_out.recommendation),
         justification=editor_out.justification,
         score=editor_out.score,
         duration_ms=elapsed_ms,
         usage=usage,
-        metadata={"mode": "editor_escalation", "llm_calls": 1},
+        metadata={"mode": "editor_escalation", "llm_calls": usage.calls},
     )

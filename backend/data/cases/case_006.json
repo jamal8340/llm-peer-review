@@ -1,0 +1,70 @@
+{
+  "paper": {
+    "id": "paper_006",
+    "title": "Certyfikowana odporność grafowych sieci neuronowych na perturbacje krawędzi",
+    "abstract": "Wprowadzamy nową metodę wygładzania losowego dla GNN wraz z formalnym dowodem dolnego ograniczenia promienia odporności i studium ablacyjnym.",
+    "content": "Praca formułuje twierdzenie wyznaczające certyfikowalny promień odporności klasyfikacji wierzchołków względem dodawania i usuwania krawędzi (dowód w dodatku A). Metodę porównano z 4 uznanymi baseline'ami (GCN-Jaccard, ProGNN, GNNGuard, Randomized Smoothing) na zbiorach Cora, Citeseer i PubMed w 10 losowych podziałach. Przeprowadzono ablację progu próbkowania, parametru szumu oraz kosztu obliczeniowego, wykazując poprawę certyfikowanej dokładności o 4.2–6.8 pp przy akceptowalnym narzucie czasowym.",
+    "version": 1
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert GNN i teorii ML",
+      "expertise": 0.9,
+      "criticality": 0.75
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.45,
+      "criticality": 0.6
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.35,
+      "criticality": 0.5
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_006",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Zapis notacji w sekcji 3 jest gęsty, ale matematycznie poprawny.",
+          "severity": 2
+        }
+      ],
+      "justification": "Mocny wkład teoretyczny, kompletne porównanie z baseline'ami i rzetelna ablacja."
+    },
+    {
+      "paper_id": "paper_006",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Artykuł jest trudny w odbiorze i zawiera dużo formalnych wzorów.",
+          "severity": 3
+        }
+      ],
+      "justification": "Zbyt techniczny język utrudnia szybką lekturę."
+    },
+    {
+      "paper_id": "paper_006",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Nie rozumiem części dowodu z dodatku A.",
+          "severity": 3
+        }
+      ],
+      "justification": "Brak prostszych przykładów intuicyjnych."
+    }
+  ],
+  "expected_decision": "accept",
+  "known_issues": [],
+  "source": "synthetic"
+}

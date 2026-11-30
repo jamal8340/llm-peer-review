@@ -403,12 +403,18 @@ export default function PeerReview() {
                       </p>
                       <span
                         className={
-                          item.correct
-                            ? 'inline-block px-2.5 py-0.5 rounded bg-green-500/20 text-green-400 text-xs font-medium'
-                            : 'inline-block px-2.5 py-0.5 rounded bg-red-500/20 text-red-400 text-xs font-medium'
+                          item.unresolved
+                            ? 'inline-block px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-medium'
+                            : item.correct
+                              ? 'inline-block px-2.5 py-0.5 rounded bg-green-500/20 text-green-400 text-xs font-medium'
+                              : 'inline-block px-2.5 py-0.5 rounded bg-red-500/20 text-red-400 text-xs font-medium'
                         }
                       >
-                        {item.correct ? 'Poprawna decyzja' : 'Błędna decyzja'}
+                        {item.unresolved
+                          ? 'Wymaga dodatkowej recenzji'
+                          : item.correct
+                            ? 'Poprawna decyzja'
+                            : 'Błędna decyzja'}
                       </span>
                     </div>
 

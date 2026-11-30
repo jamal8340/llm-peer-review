@@ -1,0 +1,60 @@
+{
+  "paper": {
+    "id": "paper_002",
+    "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+    "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+    "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.",
+    "version": 1
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert metodologiczny",
+      "expertise": 0.9,
+      "criticality": 0.7
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.6,
+      "criticality": 0.5
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.35,
+      "criticality": 0.3
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_002",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+          "severity": 2
+        }
+      ],
+      "justification": "Poprawna randomizacja, odpowiednia moc statystyczna, ślepa ocena i rzetelne raportowanie wielkości efektu."
+    },
+    {
+      "paper_id": "paper_002",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Klarowna metodologia i praktyczna wartość wyników."
+    },
+    {
+      "paper_id": "paper_002",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Dobrze napisany artykuł z czytelnymi wynikami."
+    }
+  ],
+  "expected_decision": "accept",
+  "known_issues": [],
+  "source": "synthetic"
+}

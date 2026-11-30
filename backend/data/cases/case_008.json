@@ -1,0 +1,65 @@
+{
+  "paper": {
+    "id": "paper_008",
+    "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+    "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+    "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
+    "version": 1
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert NLP i przeglądów systematycznych",
+      "expertise": 0.85,
+      "criticality": 0.7
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.5,
+      "criticality": 0.45
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.3,
+      "criticality": 0.6
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_008",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Wzorcowo przeprowadzony przegląd zgodny z PRISMA, wysoka zgodność anotatorów i użyteczna taksonomia."
+    },
+    {
+      "paper_id": "paper_008",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+          "severity": 2
+        }
+      ],
+      "justification": "Bardzo wartościowa synteza literatury."
+    },
+    {
+      "paper_id": "paper_008",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+          "severity": 3
+        }
+      ],
+      "justification": "Wolę artykuły z nową architekturą niż przeglądy literatury."
+    }
+  ],
+  "expected_decision": "accept",
+  "known_issues": [],
+  "source": "synthetic"
+}
