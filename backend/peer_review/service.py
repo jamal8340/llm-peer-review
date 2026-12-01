@@ -1,10 +1,15 @@
+import hashlib
 import time
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 from typing import Any, Literal
 
+from config import settings
 from peer_review.agents.reviewer import ReviewerAgent
+from peer_review.agents.associate_editor import AssociateEditorAgent
+from peer_review.strategies.reviewer_selection import reviewer_pool
+from peer_review.models import ReviewerSelection
 from peer_review.evaluation import evaluate_decision, summarize_runs
 from peer_review.fixtures import CASES_DIR, load_all_cases, load_case
 from peer_review.llm_client import LLMClient, sum_llm_usage
@@ -75,15 +80,22 @@ def _run_strategy(
     strategy: DecisionStrategy,
     case: ReviewCase,
     llm_client: LLMClient | None,
+    dual_editor: bool = False,
+    max_extra_reviews: int = 1,
+    discussion_rounds: int = 1,
+    stop_on_stable: bool = False,
+    moderation: bool = False,
+    expose_dominance: bool = False,
+    discussion_scenario: str = "natural",
 ) -> EditorialDecision:
     if strategy == DecisionStrategy.MAJORITY:
         return majority_based(case)
     if strategy == DecisionStrategy.EXPERTISE_WEIGHTED:
         return expertise_weighted(case)
     if strategy == DecisionStrategy.REVIEWER_DISCUSSION:
-        return reviewer_discussion(case, llm_client=llm_client)
+        return reviewer_discussion(case, llm_client=llm_client, discussion_rounds=discussion_rounds, stop_on_stable=stop_on_stable, moderation=moderation, expose_dominance=expose_dominance, discussion_scenario=discussion_scenario)
     if strategy == DecisionStrategy.ADAPTIVE_EDITORIAL:
-        return adaptive_editorial(case, llm_client=llm_client)
+        return adaptive_editorial(case, llm_client=llm_client, dual_editor=dual_editor, max_extra_reviews=max_extra_reviews)
     raise ValueError(f"Unsupported strategy: {strategy}")
 
 
@@ -94,8 +106,18 @@ def run_e2_experiment(
     llm_client: LLMClient | None = None,
     cases_dir: Path = CASES_DIR,
     runs_dir: Path = RUNS_DIR,
+    reviewer_selection: ReviewerSelection | str = ReviewerSelection.FIXED,
+    reviewer_count: int = 3,
+    selection_seed: int = 0,
+    dual_editor: bool = False,
+    max_extra_reviews: int = 1,
+    discussion_rounds: int = 1,
+    stop_on_stable: bool = False,
+    moderation: bool = False,
+    expose_dominance: bool = False,
+    discussion_scenario: str = "natural",
 ) -> ExperimentRun:
-    """Load case, freeze 3 reviews (fixture or LLM), run selected R1-R4 strategies, evaluate and save."""
+    """Freeze reviews, run selected strategies independently, evaluate and save."""
     try:
         source_enum = (
             review_source
@@ -105,8 +127,25 @@ def run_e2_experiment(
     except ValueError as exc:
         raise ValueError(f"Invalid review_source: {review_source}") from exc
 
+    if not 1 <= discussion_rounds <= 5:
+        raise ValueError("discussion_rounds must be 1..5")
+    if discussion_scenario not in {"natural", "neutral_minority", "dominant_minority"}:
+        raise ValueError("Unknown discussion_scenario")
     selected_strategies = _normalize_strategies(strategies)
     original_case = load_case(case_id, cases_dir=cases_dir)
+
+    method = ReviewerSelection(reviewer_selection)
+    if not 0 <= max_extra_reviews <= 2:
+        raise ValueError("max_extra_reviews must be 0..2")
+    profiles = original_case.reviewers
+    selection_trace = []
+    candidates = []
+    if method != ReviewerSelection.FIXED:
+        if source_enum != ReviewSource.LLM:
+            raise ValueError("Pool selection requires LLM mode; fixture reviews are fixed")
+        candidates = reviewer_pool()
+        profiles, selection_trace = AssociateEditorAgent().assign(
+            original_case.public_paper(), candidates, method, reviewer_count, selection_seed)
 
     run_id = generate_run_id(case_id)
     created_at = datetime.now(timezone.utc).isoformat()
@@ -118,14 +157,46 @@ def run_e2_experiment(
     evaluations: list[StrategyEvaluation] = []
     strategy_results: list[StrategyResult] = []
     strategy_usages: list[LLMUsage] = []
+    strategy_errors: dict[str, str] = {}
+    # Source fingerprints identify the prompt/strategy implementation, not a random seed.
+    root = Path(__file__).resolve().parent
+    configuration = {
+        "strategies": [s.value for s in selected_strategies],
+        "review_source": source_enum.value,
+        "reviewer_count": len(profiles),
+        "reviewer_selection": method.value,
+        "selection_seed": selection_seed,
+        "selection_trace": selection_trace,
+        "candidate_pool": [p.model_dump(mode="json") for p in candidates],
+        "discussion_rounds": discussion_rounds,
+        "stop_on_stable": stop_on_stable,
+        "moderation": moderation,
+        "expose_dominance": expose_dominance,
+        "discussion_scenario": discussion_scenario,
+        "dual_editor": dual_editor,
+        "max_extra_reviews": max_extra_reviews,
+        "configured_model": getattr(llm_client, "model", settings.groq_model),
+        "llm_parameters": {
+            "review": {"temperature": 0.4, "max_tokens": 1200},
+            "discussion": {"temperature": 0.3, "max_tokens": 1200},
+            "editor": {"temperature": 0.2, "max_tokens": 1000},
+            "max_retries": 2,
+            "timeout_seconds": getattr(llm_client, "timeout", 60.0) if llm_client is None or isinstance(llm_client, LLMClient) else None,
+        },
+        "source_sha256": {
+            name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+            for name in (
+                "agents/reviewer.py", "agents/editor.py", "strategies/editorial.py",
+                "llm_client.py", "models.py", "evaluation.py", "service.py",
+                "agents/associate_editor.py", "agents/editor_in_chief.py", "strategies/reviewer_selection.py", "discussion.py",
+            )
+        },
+    }
 
     try:
         client = llm_client
-        if client is None and (
-            source_enum == ReviewSource.LLM
-            or DecisionStrategy.REVIEWER_DISCUSSION in selected_strategies
-        ):
-            # For R4-only fixture runs we instantiate lazily inside adaptive_editorial only on disagreement.
+        # Fixture strategies initialize their client independently when needed.
+        if client is None and source_enum == ReviewSource.LLM:
             client = LLMClient()
 
         if source_enum == ReviewSource.FIXTURE:
@@ -133,7 +204,7 @@ def run_e2_experiment(
         else:
             assert client is not None
             public_paper = original_case.public_paper()
-            for profile in original_case.reviewers:
+            for profile in profiles:
                 agent = ReviewerAgent(profile=profile, llm_client=client)
                 review, usage = agent.review_with_usage(public_paper)
                 frozen_reviews.append(review)
@@ -141,7 +212,7 @@ def run_e2_experiment(
 
         frozen_case = ReviewCase(
             paper=original_case.paper,
-            reviewers=original_case.reviewers,
+            reviewers=profiles,
             reviews=frozen_reviews,
             expected_decision=original_case.expected_decision,
             known_issues=original_case.known_issues,
@@ -149,12 +220,16 @@ def run_e2_experiment(
         )
 
         for strategy in selected_strategies:
-            decision = _run_strategy(strategy, frozen_case, llm_client=client)
+            try:
+                decision = _run_strategy(strategy, frozen_case, llm_client=client, dual_editor=dual_editor, max_extra_reviews=max_extra_reviews, discussion_rounds=discussion_rounds, stop_on_stable=stop_on_stable, moderation=moderation, expose_dominance=expose_dominance, discussion_scenario=discussion_scenario)
+                ev = evaluate_decision(decision, frozen_case.expected_decision)
+            except Exception as exc:
+                strategy_errors[strategy.value] = f"{type(exc).__name__}: {exc}"
+                continue
             decisions.append(decision)
             if decision.usage is not None:
                 strategy_usages.append(decision.usage)
 
-            ev = evaluate_decision(decision, frozen_case.expected_decision)
             evaluations.append(ev)
             strategy_results.append(
                 StrategyResult(
@@ -175,12 +250,21 @@ def run_e2_experiment(
         total_duration_ms = round((time.perf_counter() - start_time) * 1000, 2)
         total_usage = sum_llm_usage(review_usages + strategy_usages)
 
+        status = RunStatus.FINISHED
+        if strategy_errors:
+            status = RunStatus.PARTIAL if decisions else RunStatus.FAILED
+
         run = ExperimentRun(
             run_id=run_id,
             case_id=case_id,
             paper_id=frozen_case.paper.id,
             review_source=source_enum,
-            status=RunStatus.FINISHED,
+            status=status,
+            error="All selected strategies failed" if status == RunStatus.FAILED else None,
+            strategy_errors=strategy_errors,
+            configuration=configuration,
+            paper_snapshot=original_case.paper,
+            review_usage=sum_llm_usage(review_usages),
             model=total_usage.model or None,
             created_at=created_at,
             expected_decision=frozen_case.expected_decision,
@@ -205,11 +289,15 @@ def run_e2_experiment(
             paper_id=original_case.paper.id,
             review_source=source_enum,
             status=RunStatus.FAILED,
+            strategy_errors=strategy_errors,
+            configuration=configuration,
+            paper_snapshot=original_case.paper,
+            review_usage=sum_llm_usage(review_usages),
             model=total_usage.model or None,
             created_at=created_at,
             expected_decision=original_case.expected_decision,
             known_issues=original_case.known_issues,
-            reviewers=original_case.reviewers,
+            reviewers=profiles,
             reviews=frozen_reviews,
             decisions=decisions,
             evaluations=evaluations,

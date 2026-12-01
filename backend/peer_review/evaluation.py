@@ -53,6 +53,8 @@ def evaluate_decisions(
 def summarize_runs(runs: list[ExperimentRun]) -> dict:
     completed_runs = [r for r in runs if r.status == RunStatus.FINISHED]
     failed_runs = [r for r in runs if r.status == RunStatus.FAILED]
+    partial_runs = [r for r in runs if r.status == RunStatus.PARTIAL]
+    evaluated_runs = completed_runs + partial_runs
 
     by_strategy: dict[str, dict[str, int]] = defaultdict(
         lambda: {
@@ -61,16 +63,20 @@ def summarize_runs(runs: list[ExperimentRun]) -> dict:
             "false_accept": 0,
             "false_reject": 0,
             "unresolved": 0,
+            "expected_accept": 0,
+            "expected_reject": 0,
         }
     )
 
-    for run in completed_runs:
+    for run in evaluated_runs:
         evals = run.evaluations or evaluate_decisions(
             run.decisions, run.expected_decision
         )
         for ev in evals:
             bucket = by_strategy[ev.strategy.value]
             bucket["total"] += 1
+            bucket["expected_accept"] += int(ev.expected_decision == Recommendation.ACCEPT)
+            bucket["expected_reject"] += int(ev.expected_decision == Recommendation.REJECT)
             bucket["correct"] += int(ev.correct)
             bucket["false_accept"] += int(ev.false_accept)
             bucket["false_reject"] += int(ev.false_reject)
@@ -82,18 +88,24 @@ def summarize_runs(runs: list[ExperimentRun]) -> dict:
         strategies_summary[strategy_name] = {
             **counts,
             "accuracy": counts["correct"] / total if total else 0.0,
-            "false_accept_rate": counts["false_accept"] / total if total else 0.0,
-            "false_reject_rate": counts["false_reject"] / total if total else 0.0,
+            "false_accept_rate": (
+                counts["false_accept"] / counts["expected_reject"]
+                if counts["expected_reject"] else None
+            ),
+            "false_reject_rate": (
+                counts["false_reject"] / counts["expected_accept"]
+                if counts["expected_accept"] else None
+            ),
             "unresolved_rate": counts["unresolved"] / total if total else 0.0,
         }
 
-    total_calls = sum(r.usage.calls for r in completed_runs)
-    total_prompt_tokens = sum(r.usage.prompt_tokens for r in completed_runs)
-    total_completion_tokens = sum(r.usage.completion_tokens for r in completed_runs)
-    total_tokens = sum(r.usage.total_tokens for r in completed_runs)
+    total_calls = sum(r.usage.calls for r in evaluated_runs)
+    total_prompt_tokens = sum(r.usage.prompt_tokens for r in evaluated_runs)
+    total_completion_tokens = sum(r.usage.completion_tokens for r in evaluated_runs)
+    total_tokens = sum(r.usage.total_tokens for r in evaluated_runs)
     avg_duration_ms = (
-        sum(r.usage.duration_ms for r in completed_runs) / len(completed_runs)
-        if completed_runs
+        sum(r.usage.duration_ms for r in evaluated_runs) / len(evaluated_runs)
+        if evaluated_runs
         else 0.0
     )
 
@@ -101,6 +113,11 @@ def summarize_runs(runs: list[ExperimentRun]) -> dict:
         "total_runs": len(runs),
         "completed_runs": len(completed_runs),
         "failed_runs": len(failed_runs),
+        "partial_runs": len(partial_runs),
+        "strategy_failures": {
+            name: sum(name in r.strategy_errors for r in runs)
+            for name in sorted({name for r in runs for name in r.strategy_errors})
+        },
         "strategies": strategies_summary,
         "usage": {
             "total_calls": total_calls,
@@ -133,9 +150,14 @@ def export_summary_csv(
         "false_reject",
         "unresolved",
         "duration_ms",
+        "llm_duration_ms",
         "calls",
         "prompt_tokens",
         "completion_tokens",
+        "shared_review_calls",
+        "shared_review_prompt_tokens",
+        "shared_review_completion_tokens",
+        "shared_review_duration_ms",
     ]
 
     with path.open("w", encoding="utf-8", newline="") as file:
@@ -145,10 +167,14 @@ def export_summary_csv(
         for run in runs:
             evals = run.evaluations or (
                 evaluate_decisions(run.decisions, run.expected_decision)
-                if run.status == RunStatus.FINISHED
+                if run.status in (RunStatus.FINISHED, RunStatus.PARTIAL)
                 else []
             )
+            decisions_by_strategy = {d.strategy: d for d in run.decisions}
             for ev in evals:
+                decision = decisions_by_strategy.get(ev.strategy)
+                usage = decision.usage if decision else None
+                shared = run.review_usage
                 writer.writerow(
                     {
                         "run_id": run.run_id,
@@ -163,10 +189,15 @@ def export_summary_csv(
                         "false_accept": ev.false_accept,
                         "false_reject": ev.false_reject,
                         "unresolved": ev.unresolved,
-                        "duration_ms": run.usage.duration_ms,
-                        "calls": run.usage.calls,
-                        "prompt_tokens": run.usage.prompt_tokens,
-                        "completion_tokens": run.usage.completion_tokens,
+                        "duration_ms": decision.duration_ms if decision else None,
+                        "llm_duration_ms": usage.duration_ms if usage else None,
+                        "calls": usage.calls if usage else None,
+                        "prompt_tokens": usage.prompt_tokens if usage else None,
+                        "completion_tokens": usage.completion_tokens if usage else None,
+                        "shared_review_calls": shared.calls if shared else None,
+                        "shared_review_prompt_tokens": shared.prompt_tokens if shared else None,
+                        "shared_review_completion_tokens": shared.completion_tokens if shared else None,
+                        "shared_review_duration_ms": shared.duration_ms if shared else None,
                     }
                 )
 

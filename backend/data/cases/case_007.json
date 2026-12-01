@@ -4,7 +4,11 @@
     "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
     "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
     "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "hci",
+      "statistics"
+    ]
   },
   "reviewers": [
     {

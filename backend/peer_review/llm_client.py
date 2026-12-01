@@ -2,7 +2,6 @@ import json
 import time
 from typing import TypeVar
 
-from groq import Groq
 from pydantic import BaseModel, ValidationError
 
 from config import settings
@@ -57,7 +56,10 @@ class LLMClient:
         if not resolved_key or resolved_key == "your_groq_api_key_here":
             raise ValueError("Brak GROQ_API_KEY w backend/.env")
 
+        from groq import Groq
+
         self.model = model or settings.groq_model
+        self.timeout = timeout
         self.client = Groq(api_key=resolved_key, timeout=timeout)
 
     def generate_structured(

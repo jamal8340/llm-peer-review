@@ -46,7 +46,7 @@ class TestEditorialStrategies(unittest.TestCase):
         self.assertAlmostEqual(majority.score, 2 / 3)
         self.assertAlmostEqual(weighted.score, 0.8 / 1.7)
 
-    def test_three_reviewers_required(self):
+    def test_review_count_must_match_reviewer_count(self):
         invalid = self.case.model_dump()
         invalid["reviewers"] = invalid["reviewers"][:2]
 

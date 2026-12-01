@@ -1,7 +1,6 @@
 import random
 import uuid
 from typing import Optional
-from groq import Groq
 
 from agents.models import (
     AgentType, AgentGoal, MemoryMode, ActionType,
@@ -74,7 +73,10 @@ class Agent:
         self.opinions: dict[str, Opinion] = {}
         self._init_opinions()
         self.energy: int = settings.max_energy
-        self._client = Groq(api_key=settings.groq_api_key) if settings.groq_api_key else None
+        self._client = None
+        if settings.groq_api_key:
+            from groq import Groq
+            self._client = Groq(api_key=settings.groq_api_key)
         self._memory_limit = {
             MemoryMode.NONE: 0,
             MemoryMode.SHORT: 5,

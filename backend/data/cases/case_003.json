@@ -4,7 +4,11 @@
     "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
     "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
     "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "medicine",
+      "statistics"
+    ]
   },
   "reviewers": [
     {

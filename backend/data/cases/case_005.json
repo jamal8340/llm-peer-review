@@ -4,7 +4,11 @@
     "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
     "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
     "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "health",
+      "methodology"
+    ]
   },
   "reviewers": [
     {

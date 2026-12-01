@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import ReviewInspector, { CasePreview } from './ReviewInspector.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
@@ -27,11 +28,47 @@ export default function PeerReview() {
   const [cases, setCases] = useState([])
   const [caseId, setCaseId] = useState('case_001')
   const [reviewSource, setReviewSource] = useState('fixture')
+  const [selection, setSelection] = useState('fixed')
+  const [reviewerCount, setReviewerCount] = useState(3)
+  const [seed, setSeed] = useState(0)
+  const [dualEditor, setDualEditor] = useState(true)
+  const [extraLimit, setExtraLimit] = useState(1)
+  const [rounds, setRounds] = useState(1)
+  const [stable, setStable] = useState(false)
+  const [moderate, setModerate] = useState(false)
+  const [dominance, setDominance] = useState(false)
+  const [scenario, setScenario] = useState('natural')
   const [selectedStrategies, setSelectedStrategies] = useState(ALL_STRATEGIES)
   const [lookupRunId, setLookupRunId] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [casePreview, setCasePreview] = useState(null)
+  const [previewError, setPreviewError] = useState(null)
+  const [history, setHistory] = useState([])
+  const [historyError, setHistoryError] = useState(null)
+  const [historyVersion, setHistoryVersion] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setCasePreview(null)
+    setPreviewError(null)
+    fetch(`${API_URL}/api/peer-review/cases/${encodeURIComponent(caseId)}`, { signal: controller.signal })
+      .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json() })
+      .then(data => { if (!controller.signal.aborted) setCasePreview(data) })
+      .catch(err => { if (!controller.signal.aborted) setPreviewError(err.message) })
+    return () => controller.abort()
+  }, [caseId])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setHistoryError(null)
+    fetch(`${API_URL}/api/peer-review/runs`, { signal: controller.signal })
+      .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json() })
+      .then(data => { if (!controller.signal.aborted) setHistory(data.runs || []) })
+      .catch(err => { if (!controller.signal.aborted) setHistoryError(err.message) })
+    return () => controller.abort()
+  }, [historyVersion])
 
   useEffect(() => {
     let active = true
@@ -82,6 +119,16 @@ export default function PeerReview() {
           case_id: caseId,
           review_source: reviewSource,
           strategies: selectedStrategies,
+          reviewer_selection: reviewSource === 'fixture' ? 'fixed' : selection,
+          reviewer_count: reviewerCount,
+          selection_seed: seed,
+          dual_editor: dualEditor,
+          max_extra_reviews: extraLimit,
+          discussion_rounds: rounds,
+          stop_on_stable: stable,
+          moderation: moderate,
+          expose_dominance: dominance,
+          discussion_scenario: scenario,
         }),
       })
 
@@ -94,6 +141,7 @@ export default function PeerReview() {
       setResult(data)
       if (data.run_id) {
         setLookupRunId(data.run_id)
+        setHistoryVersion(v => v + 1)
       }
     } catch (err) {
       setError(err.message)
@@ -149,16 +197,6 @@ export default function PeerReview() {
     return String(value || '').toUpperCase()
   }
 
-  function decisionBadgeClass(value) {
-    if (value === 'accept') return 'bg-green-500/20 text-green-400'
-    if (value === 'reject') return 'bg-red-500/20 text-red-400'
-    return 'bg-amber-500/20 text-amber-300'
-  }
-
-  const reviewersById = Object.fromEntries(
-    (result?.reviewers || []).map((r) => [r.id, r])
-  )
-
   return (
     <div className="h-full overflow-y-auto px-8 py-6 text-text">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -187,7 +225,7 @@ export default function PeerReview() {
                   {cases.length > 0 ? (
                     cases.map((c) => (
                       <option key={c.case_id} value={c.case_id}>
-                        {c.case_id} – {c.title} ({c.expected_decision.toUpperCase()})
+                        {c.case_id} – {c.title}
                       </option>
                     ))
                   ) : (
@@ -219,6 +257,27 @@ export default function PeerReview() {
               </div>
             </div>
 
+            <div className="space-y-2 border border-border rounded-lg p-3">
+              <h3 className="font-medium">Dobór recenzentów (E2.1)</h3>
+              <label className="block text-sm">Metoda</label>
+              <select aria-label="Metoda doboru" disabled={loading || reviewSource === 'fixture'} value={reviewSource === 'fixture' ? 'fixed' : selection} onChange={e => setSelection(e.target.value)} className="w-full bg-bg border border-border rounded p-2">
+                <option value="fixed">Profile z przypadku</option><option value="random">Losowy</option><option value="expertise">Kompetencyjny</option><option value="complementary">Komplementarny</option>
+              </select>
+              {reviewSource === 'llm' && selection !== 'fixed' && <><label className="block text-sm">Liczba recenzentów <input type="number" min="1" max="8" value={reviewerCount} onChange={e=>setReviewerCount(Math.max(1,Math.min(8,Number(e.target.value)||1)))} className="bg-bg border border-border rounded p-1"/></label><label className="block text-sm">Seed losowania <input type="number" step="1" value={seed} onChange={e=>setSeed(Math.trunc(Number(e.target.value)||0))} className="bg-bg border border-border rounded p-1"/></label><p className="text-xs text-text-dim">Pula 8 syntetycznych ekspertów. Profile poniżej to profile oryginalnego przypadku; faktyczny wybór będzie w wynikach.</p></>}
+              <label className="block text-sm"><input type="checkbox" checked={dualEditor} onChange={e=>setDualEditor(e.target.checked)}/> R4: osobni AE i EiC przy rozbieżności</label>
+              {dualEditor && <label className="block text-sm">Limit dodatkowych recenzji <select value={extraLimit} onChange={e=>setExtraLimit(Number(e.target.value))} className="bg-bg border border-border rounded p-1">{[0,1,2].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
+              <p className="text-xs text-text-dim">Fixture zachowuje oryginalne recenzje. Dodatkowe recenzje R4 zawsze generuje LLM. Jednomyślność zachowuje szybki tryb bez LLM.</p>
+            </div>
+            <div className="space-y-2 border border-border rounded-lg p-3">
+              <h3 className="font-medium">Dyskusja R3 (E2.2)</h3>
+              <label className="block text-sm">Maksymalna liczba rund <select value={rounds} disabled={loading} onChange={e=>setRounds(Number(e.target.value))} className="bg-bg border border-border rounded p-1">{[1,2,3,4,5].map(n=><option key={n}>{n}</option>)}</select></label>
+              <label className="block text-sm"><input type="checkbox" checked={stable} onChange={e=>setStable(e.target.checked)}/> Zakończ po rundzie bez zmian głosów</label>
+              <label className="block text-sm"><input type="checkbox" checked={moderate} onChange={e=>setModerate(e.target.checked)}/> Moderacja AE (regułowa, bez dodatkowego LLM)</label>
+              <label className="block text-sm"><input type="checkbox" checked={dominance} onChange={e=>setDominance(e.target.checked)}/> Pokaż anonimowe wskazówki dominacji uczestników</label>
+              <label className="block text-sm">Scenariusz R3 <select value={scenario} onChange={e=>setScenario(e.target.value)} className="bg-bg border border-border rounded p-1"><option value="natural">Profile naturalne</option><option value="neutral_minority">Neutralna mniejszość (kontrola)</option><option value="dominant_minority">Dominujący recenzent w mniejszości</option></select></label>
+              {scenario !== 'natural' && <p className="text-xs text-text-dim">Wymaga początkowych rozbieżności z wyraźną mniejszością. Użyj Fixture case_001 lub case_006 i włącz wskazówki dominacji w obu wariantach.</p>}
+              <p className="text-xs text-text-dim">Każda runda uruchamia wszystkich recenzentów przez LLM, także w Fixture. Zmiany dotyczą tylko R3.</p>
+            </div>
             <div>
               <label className="block text-sm font-medium mb-2">
                 Strategie do uruchomienia
@@ -262,7 +321,15 @@ export default function PeerReview() {
               <p className="text-xs text-text-dim">
                 Pobierz wyniki zapisanego eksperymentu po jego identyfikatorze (run_id).
               </p>
+              <label className="block text-sm">Historia zapisanych przebiegów</label>
+              <select aria-label="Historia zapisanych przebiegów" disabled={loading} value={history.includes(lookupRunId) ? lookupRunId : ''} onChange={e => setLookupRunId(e.target.value)} className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm">
+                <option value="">{history.length ? 'Wybierz zapisany run' : 'Brak zapisanych runów'}</option>
+                {history.map(id => <option key={id} value={id}>{id}</option>)}
+              </select>
+              <button type="button" className="text-xs underline" onClick={() => setHistoryVersion(v => v + 1)}>Odśwież historię</button>
+              {historyError && <p className="text-red-400 text-xs">Historia: {historyError}</p>}
               <input
+                aria-label="Identyfikator przebiegu"
                 type="text"
                 value={lookupRunId}
                 onChange={(e) => setLookupRunId(e.target.value)}
@@ -281,6 +348,8 @@ export default function PeerReview() {
           </form>
         </div>
 
+        {casePreview?.case_id === caseId ? <CasePreview key={caseId} data={casePreview} reviewSource={reviewSource}/> : <p className="text-sm text-text-dim">{previewError ? `Nie udało się pobrać podglądu: ${previewError}` : 'Pobieranie podglądu przypadku…'}</p>}
+
         {error && (
           <div className="rounded-xl border border-red-500 p-4 text-red-400">
             <strong>Wystąpił błąd:</strong>
@@ -290,12 +359,21 @@ export default function PeerReview() {
 
         {result && (
           <div className="space-y-6">
+            {result.status !== 'finished' && (
+              <div role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
+                <p className="font-semibold">Status: {result.status}</p>
+                {result.error && <p>{result.error}</p>}
+                {Object.entries(result.strategy_errors || {}).map(([strategy, message]) => (
+                  <p key={strategy}>{STRATEGY_META[strategy]?.label || strategy}: {message}</p>
+                ))}
+              </div>
+            )}
 
             <div className="rounded-xl border border-border bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-semibold">Wyniki eksperymentu</h2>
-                  <p className="text-xs text-text-dim mt-1">
+                  <p className="text-xs text-text-dim mt-1 break-all">
                     Run ID: <span className="font-mono">{result.run_id}</span> · Case:{' '}
                     {result.case_id} · Artykuł: {result.paper_id} · Tryb:{' '}
                     {result.review_source}
@@ -325,66 +403,7 @@ export default function PeerReview() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-surface p-5 space-y-3">
-              <h3 className="text-base font-semibold">
-                Zamrożone recenzje ({result.reviews?.length || 0})
-              </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm border-collapse">
-                  <thead>
-                    <tr className="border-b border-border text-text-dim">
-                      <th className="py-2 pr-4">Recenzent</th>
-                      <th className="py-2 pr-4">Ekspertyza</th>
-                      <th className="py-2 pr-4">Rekomendacja</th>
-                      <th className="py-2 pr-4">Uwagi</th>
-                      <th className="py-2">Uzasadnienie</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(result.reviews || []).map((review) => {
-                      const profile = reviewersById[review.reviewer_id]
-                      const maxSeverity = review.issues?.length
-                        ? Math.max(...review.issues.map((i) => i.severity))
-                        : 0
-                      return (
-                        <tr
-                          key={review.reviewer_id}
-                          className="border-b border-border/50 align-top"
-                        >
-                          <td className="py-3 pr-4">
-                            <div className="font-medium">
-                              {profile?.name || review.reviewer_id}
-                            </div>
-                            <div className="text-xs text-text-dim font-mono">
-                              {review.reviewer_id}
-                            </div>
-                          </td>
-                          <td className="py-3 pr-4">
-                            {profile ? profile.expertise.toFixed(2) : '–'}
-                          </td>
-                          <td className="py-3 pr-4">
-                            <span
-                              className={`inline-block px-2.5 py-0.5 rounded text-xs font-semibold ${decisionBadgeClass(
-                                review.recommendation
-                              )}`}
-                            >
-                              {displayDecision(review.recommendation)}
-                            </span>
-                          </td>
-                          <td className="py-3 pr-4 text-xs text-text-dim">
-                            {review.issues?.length || 0}
-                            {maxSeverity > 0 ? ` (max sev ${maxSeverity})` : ''}
-                          </td>
-                          <td className="py-3 text-text-dim">
-                            {review.justification}
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <ReviewInspector key={result.run_id} run={result}/>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {(result.results || []).map((item) => {
@@ -424,7 +443,7 @@ export default function PeerReview() {
 
                     <div className="flex flex-wrap gap-4 text-xs text-text-dim">
                       <span>
-                        <strong>Score:</strong> {(item.score * 100).toFixed(1)}%
+                        <strong>Score strategii:</strong> {(item.score * 100).toFixed(1)}%
                       </span>
                       <span>
                         <strong>Czas:</strong> {Number(item.duration_ms || 0).toFixed(1)} ms

@@ -12,14 +12,16 @@ Projekt obejmuje trzy główne eksperymenty:
 - **E2 – Editorial Strategy Optimization:** optymalizacja strategii podejmowania decyzji redakcyjnych.
 - **E3 – Joint Strategy Optimization:** wspólna optymalizacja strategii autora i redakcji.
 
-## Zakres pierwszego POC
+## Aktualny zakres POC
 
-Pierwsza wersja będzie koncentrować się na eksperymencie E2, w szczególności na porównaniu:
+Obecny POC koncentruje się na E2. Dostępne są cztery strategie:
 
-- R1 – Majority-Based
-- R2 – Expertise-Weighted
+- R1 – Majority-Based;
+- R2 – Expertise-Weighted;
+- R3 – Reviewer Discussion (jedna runda dyskusji);
+- R4 – Adaptive Editorial (decyzja automatyczna przy jednomyślności, redaktor LLM przy rozbieżności).
 
-Minimalny POC będzie wykorzystywał artykuły testowe, trzy recenzje oraz niezależną ocenę poprawności decyzji.
+Repozytorium zawiera osiem syntetycznych przypadków z domyślnie trzema recenzentami. Model `ReviewCase` obsługuje dowolną dodatnią liczbę recenzentów, pod warunkiem jednej recenzji na uczestnika. Dostępne są tryby `fixture` (gotowe recenzje) i `llm` (generowanie recenzji). R3 i eskalacja R4 nadal potrzebują LLM również w trybie `fixture`.
 
 ## Technologie
 
@@ -32,7 +34,7 @@ Minimalny POC będzie wykorzystywał artykuły testowe, trzy recenzje oraz nieza
 
 ## Status
 
-Projekt znajduje się na etapie przygotowania architektury i implementacji pierwszego POC.
+Działa podstawowy POC E2. Trwa rozbudowa infrastruktury eksperymentalnej. Pełne E1, docelowe R4, osobne role AE/EiC, dobór recenzentów, Shapley i E3 pozostają do wykonania. Szczegóły: [STATUS_PROJEKTU.md](README-CONTRIBUTORS/STATUS_PROJEKTU.md).
 
 ## Baza projektu
 
@@ -49,7 +51,33 @@ Projekt rozwijany na podstawie wcześniejszego symulatora społeczności agentó
 
 ## Uruchamianie
 
-Instrukcja uruchamiania nowego POC zostanie uzupełniona po implementacji pierwszej wersji. Dotychczasowy kod symulatora jest zachowany jako baza techniczna.
+Zalecane Python 3.11 lub 3.12 (ze względu na przypięte zależności) i Node.js.
+W katalogu `backend` utwórz i aktywuj środowisko wirtualne, a następnie:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python main.py
+```
+
+W drugim terminalu, w katalogu `frontend`:
+
+```bash
+npm ci
+npm run dev
+```
+
+Ekran Peer Review: `http://localhost:5173/peer-review`. API: `http://localhost:8000/docs`.
+Do testu bez klucza wybierz `fixture` i R1/R2. Aby korzystać z trybu `llm` lub strategii wymagających LLM, utwórz `backend/.env` na podstawie `.env.example` i ustaw własny `GROQ_API_KEY` oraz dostępny `GROQ_MODEL`. Nie commituj `.env`.
+
+## Wyniki i metryki
+
+- Każdy przebieg jest zapisywany w `backend/data/runs/`. Nowe zapisy zawierają migawkę artykułu, konfigurację, skróty SHA-256 źródeł i `review_usage` (wspólne generowanie początkowych recenzji). `usage` w decyzji/wyniku jest kosztem konkretnej strategii, a `usage` na poziomie przebiegu jest sumą zarejestrowanych kosztów.
+- `finished` oznacza powodzenie wszystkich wybranych strategii, `partial` – części, `failed` – brak ukończonej strategii lub błąd przygotowania przebiegu. W `strategy_errors` zapisane są błędy poszczególnych strategii. API zwraca zapisany wynik także wtedy, gdy wszystkie strategie zawiodą; należy sprawdzić pole `status`.
+- Podsumowanie uwzględnia poprawnie ukończone strategie z przebiegów `partial` i `finished`, pokazuje liczbę błędów strategii. Nieudana strategia nie jest automatycznie liczona jako błędna decyzja.
+- `false_accept_rate` = błędne akceptacje / przypadki referencyjnie odrzucone; `false_reject_rate` = błędne odrzucenia / przypadki referencyjnie zaakceptowane. Jeśli brak danej klasy, wartość wynosi `null`. Nierozstrzygnięte decyzje liczone są osobno, ale pozostają w mianownikach odpowiednich klas.
+- W CSV pola `calls`, `prompt_tokens`, `completion_tokens`, `duration_ms` dotyczą danej strategii; `llm_duration_ms` to czas raportowany przez klienta LLM, a `shared_review_*` to koszt wspólnych recenzji, powtarzany dla każdej strategii w przebiegu. Nie należy sumować powtarzanych kosztów wspólnych. Starsze zapisy bez `review_usage` mają puste pola wspólnego kosztu.
+- Koszty wywołań zakończonych wyjątkiem mogą być niepełne. Parametry i skróty źródeł wspierają odtwarzalność konfiguracji, ale nie gwarantują identycznych odpowiedzi stochastycznego LLM. Na razie nie ma niezależnej walidacji naukowej wszystkich przypadków.
 
 ## Licencja
 

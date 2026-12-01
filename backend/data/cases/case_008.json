@@ -4,7 +4,11 @@
     "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
     "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
     "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "machine_learning",
+      "methodology"
+    ]
   },
   "reviewers": [
     {

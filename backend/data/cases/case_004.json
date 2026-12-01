@@ -4,7 +4,11 @@
     "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
     "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
     "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "machine_learning",
+      "statistics"
+    ]
   },
   "reviewers": [
     {

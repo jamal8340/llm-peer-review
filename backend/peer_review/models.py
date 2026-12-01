@@ -27,6 +27,7 @@ class RunStatus(str, Enum):
     EDITORIAL_DECISION = "editorial_decision"
     EVALUATED = "evaluated"
     FINISHED = "finished"
+    PARTIAL = "partial"
     FAILED = "failed"
 
 
@@ -41,6 +42,14 @@ class Paper(BaseModel):
     abstract: str
     content: str = ""
     version: int = Field(default=1, ge=1)
+    topics: list[str] = Field(default_factory=list)
+
+
+class ReviewerSelection(str, Enum):
+    FIXED = "fixed"
+    RANDOM = "random"
+    EXPERTISE = "expertise"
+    COMPLEMENTARY = "complementary"
 
 
 class ReviewerProfile(BaseModel):
@@ -50,6 +59,15 @@ class ReviewerProfile(BaseModel):
     criticality: float = Field(default=0.5, ge=0.0, le=1.0)
     agreeableness: float = Field(default=0.5, ge=0.0, le=1.0)
     dominance: float = Field(default=0.5, ge=0.0, le=1.0)
+    responsiveness: float = Field(default=0.5, ge=0.0, le=1.0)
+    topic_expertise: dict[str, float] = Field(default_factory=dict)
+    goal: str = "Evaluate scientific validity fairly"
+
+    @model_validator(mode="after")
+    def validate_topics(self):
+        if any(not 0 <= v <= 1 for v in self.topic_expertise.values()):
+            raise ValueError("Topic expertise must be in [0, 1]")
+        return self
 
 
 class ReviewIssue(BaseModel):
@@ -134,6 +152,10 @@ class ExperimentRun(BaseModel):
     usage: LLMUsage = Field(default_factory=LLMUsage)
     total_duration_ms: float = Field(default=0.0, ge=0.0)
     error: Optional[str] = None
+    strategy_errors: dict[str, str] = Field(default_factory=dict)
+    configuration: dict[str, Any] = Field(default_factory=dict)
+    paper_snapshot: Optional[Paper] = None
+    review_usage: Optional[LLMUsage] = None
 
     @computed_field
     @property
@@ -164,18 +186,18 @@ class ReviewCase(BaseModel):
     def validate_case(self):
         reviewer_ids = [reviewer.id for reviewer in self.reviewers]
 
-        if len(reviewer_ids) != 3 or len(set(reviewer_ids)) != 3:
-            raise ValueError("POC wymaga dokładnie 3 różnych recenzentów")
+        if not reviewer_ids or len(set(reviewer_ids)) != len(reviewer_ids):
+            raise ValueError("Wymagany co najmniej jeden recenzent; identyfikatory muszą być unikalne")
 
-        if len(self.reviews) != 3:
-            raise ValueError("POC wymaga dokładnie 3 recenzji")
+        if len(self.reviews) != len(reviewer_ids):
+            raise ValueError("Liczba recenzji musi odpowiadać liczbie recenzentów")
 
         review_ids = [review.reviewer_id for review in self.reviews]
 
         if set(review_ids) != set(reviewer_ids):
             raise ValueError("Każdy recenzent musi dostarczyć jedną recenzję")
 
-        if len(set(review_ids)) != 3:
+        if len(set(review_ids)) != len(review_ids):
             raise ValueError("Recenzje nie mogą się powtarzać")
 
         if any(review.paper_id != self.paper.id for review in self.reviews):

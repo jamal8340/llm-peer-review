@@ -4,7 +4,11 @@
     "title": "Certyfikowana odporność grafowych sieci neuronowych na perturbacje krawędzi",
     "abstract": "Wprowadzamy nową metodę wygładzania losowego dla GNN wraz z formalnym dowodem dolnego ograniczenia promienia odporności i studium ablacyjnym.",
     "content": "Praca formułuje twierdzenie wyznaczające certyfikowalny promień odporności klasyfikacji wierzchołków względem dodawania i usuwania krawędzi (dowód w dodatku A). Metodę porównano z 4 uznanymi baseline'ami (GCN-Jaccard, ProGNN, GNNGuard, Randomized Smoothing) na zbiorach Cora, Citeseer i PubMed w 10 losowych podziałach. Przeprowadzono ablację progu próbkowania, parametru szumu oraz kosztu obliczeniowego, wykazując poprawę certyfikowanej dokładności o 4.2–6.8 pp przy akceptowalnym narzucie czasowym.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "machine_learning",
+      "statistics"
+    ]
   },
   "reviewers": [
     {

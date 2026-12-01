@@ -1,5 +1,10 @@
 import time
 
+from peer_review.agents.associate_editor import AssociateEditorAgent
+from peer_review.agents.editor_in_chief import EditorInChiefAgent
+from peer_review.strategies.reviewer_selection import reviewer_pool
+from peer_review.models import ReviewerSelection
+
 from peer_review.agents.editor import EditorAgent
 from peer_review.agents.reviewer import ReviewerAgent
 from peer_review.llm_client import LLMClient, sum_llm_usage
@@ -101,75 +106,81 @@ def expertise_weighted(case: ReviewCase) -> EditorialDecision:
 def reviewer_discussion(
     case: ReviewCase,
     llm_client: LLMClient | None = None,
+    discussion_rounds: int = 1,
+    stop_on_stable: bool = False,
+    moderation: bool = False,
+    expose_dominance: bool = False,
+    discussion_scenario: str = "natural",
 ) -> EditorialDecision:
-    """R3: 1 discussion round where each reviewer sees anonymized peer reviews, then aggregates."""
+    """Synchronous rounds: all reviewers see the same previous snapshot."""
+    from peer_review.discussion import round_metrics, scenario_profiles
+    if not 1 <= discussion_rounds <= 5:
+        raise ValueError("discussion_rounds must be 1..5")
+    profiles = scenario_profiles(case, discussion_scenario)
     start = time.perf_counter()
     client = llm_client or LLMClient()
-    reviews_by_id = {review.reviewer_id: review for review in case.reviews}
-
-    revised_reviews = []
-    usages: list[LLMUsage] = []
-    changed_votes: list[dict[str, str]] = []
-
-    for profile in case.reviewers:
-        own_review = reviews_by_id[profile.id]
-        peer_reviews = [
-            review for review in case.reviews if review.reviewer_id != profile.id
-        ]
-        agent = ReviewerAgent(profile=profile, llm_client=client)
-        revised, usage = agent.revise_review(
-            paper=case.public_paper(),
-            own_review=own_review,
-            peer_reviews=peer_reviews,
-        )
-        revised_reviews.append(revised)
-        usages.append(usage)
-
-        if revised.recommendation != own_review.recommendation:
-            changed_votes.append({
-                "reviewer_id": profile.id,
-                "from": own_review.recommendation.value,
-                "to": revised.recommendation.value,
-            })
-
-    discussed_case = ReviewCase(
-        paper=case.paper,
-        reviewers=case.reviewers,
-        reviews=revised_reviews,
-        expected_decision=case.expected_decision,
-        known_issues=case.known_issues,
-        source=case.source,
-    )
+    current = list(case.reviews)
+    usages = []
+    history = []
+    stop_reason = "round_limit"
+    cues = {p.id: p.dominance for p in profiles} if expose_dominance else None
+    initial_decision = expertise_weighted(case)
+    for number in range(1, discussion_rounds + 1):
+        previous = {r.reviewer_id: r for r in current}
+        intervention = AssociateEditorAgent().moderate(profiles, current, expose_dominance) if moderation else {"reasons": [], "guidance": ""}
+        revised = []
+        round_usage = []
+        for profile in profiles:
+            agent = ReviewerAgent(profile=profile, llm_client=client)
+            review, usage = agent.revise_review(
+                paper=case.public_paper(), own_review=previous[profile.id],
+                peer_reviews=[r for r in current if r.reviewer_id != profile.id],
+                moderation=intervention["guidance"], peer_dominance=cues,
+            )
+            revised.append(review)
+            round_usage.append(usage)
+        usages.extend(round_usage)
+        metrics = round_metrics(current, revised, profiles)
+        round_decision = expertise_weighted(case.model_copy(update={"reviews": revised}))
+        metrics["weighted_decision"] = round_decision.recommendation.value
+        metrics["weighted_correct"] = round_decision.recommendation.value == case.expected_decision.value
+        history.append({"round": number, "reviews": [r.model_dump(mode="json") for r in revised],
+                        "moderation": intervention, "metrics": metrics,
+                        "usage": sum_llm_usage(round_usage).model_dump(mode="json")})
+        current = revised
+        if stop_on_stable and metrics["changed_count"] == 0:
+            stop_reason = "stable_votes"
+            break
+    final_metrics = round_metrics(case.reviews, current, profiles)
+    discussed_case = case.model_copy(update={"reviews": current})
     aggregated = expertise_weighted(discussed_case)
-    total_usage = sum_llm_usage(usages, model=client.model)
-    elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
-
-    accept_count = sum(r.recommendation == Recommendation.ACCEPT for r in revised_reviews)
-    reject_count = len(revised_reviews) - accept_count
-
     return EditorialDecision(
-        paper_id=case.paper.id,
-        strategy=DecisionStrategy.REVIEWER_DISCUSSION,
-        recommendation=aggregated.recommendation,
-        justification=(
-            f"After 1 discussion round (changed_votes={len(changed_votes)}, "
-            f"ACCEPT={accept_count}, REJECT={reject_count}): {aggregated.justification}"
-        ),
-        score=aggregated.score,
-        duration_ms=elapsed_ms,
-        usage=total_usage,
-        metadata={
-            "changed_votes": changed_votes,
-            "revised_reviews": [r.model_dump(mode="json") for r in revised_reviews],
-        },
+        paper_id=case.paper.id, strategy=DecisionStrategy.REVIEWER_DISCUSSION,
+        recommendation=aggregated.recommendation, score=aggregated.score,
+        justification=f"After {len(history)} discussion round(s) (changed_votes={final_metrics['changed_count']}): {aggregated.justification}",
+        duration_ms=round((time.perf_counter()-start)*1000, 2),
+        usage=sum_llm_usage(usages, model=client.model),
+        metadata={"changed_votes": final_metrics["changed_votes"],
+                  "revised_reviews": [r.model_dump(mode="json") for r in current],
+                  "round_history": history, "stop_reason": stop_reason,
+                  "metrics": final_metrics,
+                  "discussion_profiles": [p.model_dump(mode="json") for p in profiles],
+                  "scenario": discussion_scenario,
+                  "initial_weighted_decision": initial_decision.recommendation.value,
+                  "initial_weighted_correct": initial_decision.recommendation.value == case.expected_decision.value,
+                  "final_weighted_correct": aggregated.recommendation.value == case.expected_decision.value},
     )
 
 
 def adaptive_editorial(
     case: ReviewCase,
     llm_client: LLMClient | None = None,
+    dual_editor: bool = False,
+    max_extra_reviews: int = 1,
 ) -> EditorialDecision:
-    """R4: Fast decision on unanimous agreement (0 LLM calls); EditorAgent on disagreement/tie."""
+    """R4: Fast path on unanimity; optional AE/EiC escalation on disagreement."""
+    if not 0 <= max_extra_reviews <= 2:
+        raise ValueError("max_extra_reviews must be 0..2")
     start = time.perf_counter()
     accept_count = sum(
         review.recommendation == Recommendation.ACCEPT
@@ -183,7 +194,7 @@ def adaptive_editorial(
             paper_id=case.paper.id,
             strategy=DecisionStrategy.ADAPTIVE_EDITORIAL,
             recommendation=EditorialOutcome.ACCEPT,
-            justification="Unanimous reviewer agreement (3/3 ACCEPT); fast-path decision (0 LLM calls).",
+            justification=f"Unanimous reviewer agreement ({accept_count}/{len(case.reviews)} ACCEPT); fast-path decision (0 LLM calls).",
             score=1.0,
             duration_ms=elapsed_ms,
             usage=_zero_usage(),
@@ -196,7 +207,7 @@ def adaptive_editorial(
             paper_id=case.paper.id,
             strategy=DecisionStrategy.ADAPTIVE_EDITORIAL,
             recommendation=EditorialOutcome.REJECT,
-            justification="Unanimous reviewer agreement (3/3 REJECT); fast-path decision (0 LLM calls).",
+            justification=f"Unanimous reviewer agreement ({reject_count}/{len(case.reviews)} REJECT); fast-path decision (0 LLM calls).",
             score=0.0,
             duration_ms=elapsed_ms,
             usage=_zero_usage(),
@@ -204,6 +215,8 @@ def adaptive_editorial(
         )
 
     client = llm_client or LLMClient()
+    if dual_editor:
+        return _dual_editorial(case, client, start, max_extra_reviews)
     editor = EditorAgent(llm_client=client)
     editor_out, usage = editor.decide(case)
     elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
@@ -218,3 +231,43 @@ def adaptive_editorial(
         usage=usage,
         metadata={"mode": "editor_escalation", "llm_calls": usage.calls},
     )
+
+
+def _dual_editorial(case, client, start, max_extra_reviews):
+    ae = AssociateEditorAgent(client)
+    eic = EditorInChiefAgent(client)
+    paper = case.public_paper()
+    profiles, reviews = list(case.reviewers), list(case.reviews)
+    recommendation, usage = ae.recommend(paper, profiles, reviews)
+    usages = [usage]
+    history = [recommendation.model_dump(mode="json")]
+    extra = []
+    selection_trace = []
+    for _ in range(max_extra_reviews):
+        if recommendation.recommendation != "needs_additional_review":
+            break
+        candidates = [p for p in reviewer_pool() if p.id not in {r.id for r in profiles}]
+        if not candidates:
+            break
+        selected, trace = ae.assign(paper, candidates, ReviewerSelection.EXPERTISE, 1)
+        profile = selected[0]
+        review, usage = ReviewerAgent(profile, client).review_with_usage(paper)
+        usages.append(usage)
+        profiles.append(profile)
+        reviews.append(review)
+        extra.append({"profile": profile.model_dump(mode="json"), "review": review.model_dump(mode="json")})
+        selection_trace.extend(trace)
+        recommendation, usage = ae.recommend(paper, profiles, reviews)
+        usages.append(usage)
+        history.append(recommendation.model_dump(mode="json"))
+    final, usage = eic.decide(paper, profiles, reviews, recommendation)
+    usages.append(usage)
+    total = sum_llm_usage(usages)
+    return EditorialDecision(paper_id=paper.id, strategy=DecisionStrategy.ADAPTIVE_EDITORIAL,
+        recommendation=EditorialOutcome(final.recommendation), score=final.score,
+        justification=final.justification, usage=total,
+        duration_ms=round((time.perf_counter()-start)*1000, 2),
+        metadata={"mode": "dual_editor", "llm_calls": total.calls,
+                  "ae_history": history, "eic_decision": final.model_dump(mode="json"),
+                  "extra_reviews": extra, "extra_selection": selection_trace,
+                  "max_extra_reviews": max_extra_reviews})
