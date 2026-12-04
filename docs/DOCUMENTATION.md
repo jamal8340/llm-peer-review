@@ -1,55 +1,59 @@
 # Dokumentacja techniczna – LLM Peer Review
 
-Szczegółowa dokumentacja architektury, modeli danych, agentów LLM, strategii redakcyjnych, API oraz interfejsu użytkownika systemu **LLM Peer Review**.
+Szczegółowa dokumentacja architektury, modeli danych, agentów LLM, strategii redakcyjnych E2, doboru recenzentów, wielorundowej dyskusji, ewaluacji, API oraz interfejsu użytkownika systemu **LLM Peer Review**.
 
 ---
 
 ## 1. Architektura systemu
 
-System składa się z lekkiego frontendu w Reactcie komunikującego się po HTTP/JSON z backendem FastAPI. Cała logika domenowa procesu recenzowania jest odizolowana w pakiecie `backend/peer_review/`.
+System składa się z frontendu w Reactcie (`PeerReview.jsx`, `ReviewInspector.jsx`) komunikującego się po HTTP/JSON z backendem FastAPI. Cała logika domenowa procesu recenzowania jest odizolowana w pakiecie `backend/peer_review/`.
 
 ```text
-+----------------------------------+
-|  Frontend (React + Vite :5173)   |
-|  frontend/src/pages/PeerReview   |
-+----------------+-----------------+
-                 | HTTP / JSON (fetch)
-                 | GET  /api/peer-review/cases
-                 | POST /api/peer-review/runs
-                 | GET  /api/peer-review/runs/{run_id}
-                 v
-+----------------------------------+
-|  FastAPI (:8000)                 |
-|  backend/api/main.py             |
-|  backend/api/peer_review.py      |
-+----------------+-----------------+
-                 |
-                 v
-+----------------------------------+       +----------------------------------+
-|  Orkiestracja                    | ----> |  Warstwa zapisu                  |
-|  peer_review/service.py          |       |  peer_review/storage.py          |
-|  (run_e2_experiment)             |       |  data/cases/*.json               |
-+--------+----------------+--------+       |  data/runs/{run_id}.json         |
-         |                |                +----------------------------------+
-         |                v
-         |       +----------------------------------+
-         |       |  Strategie redakcyjne E2         |
-         |       |  peer_review/strategies/         |
-         |       |  editorial.py (R1, R2, R3, R4)   |
-         |       +--------+-------------------------+
-         |                |
-         v                v
-+----------------------------------+
-|  Agenci LLM                      |
-|  peer_review/agents/reviewer.py  |
-|  peer_review/agents/editor.py    |
-+----------------+-----------------+
-                 |
-                 v
-+----------------------------------+       +----------------------------------+
-|  Klient Groq (Structured JSON)   | ----> |  Groq API                        |
-|  peer_review/llm_client.py       |       |  (model z backend/.env)          |
-+----------------------------------+       +----------------------------------+
++----------------------------------------+
+|  Frontend (React + Vite :5173)         |
+|  PeerReview.jsx + ReviewInspector.jsx  |
++-------------------+--------------------+
+                    | HTTP / JSON (fetch)
+                    | GET  /api/peer-review/cases
+                    | GET  /api/peer-review/cases/{case_id}
+                    | POST /api/peer-review/runs
+                    | GET  /api/peer-review/runs
+                    | GET  /api/peer-review/runs/{run_id}
+                    | GET  /api/peer-review/summary
+                    v
++----------------------------------------+
+|  FastAPI (:8000)                       |
+|  backend/api/main.py                   |
+|  backend/api/peer_review.py            |
++-------------------+--------------------+
+                    |
+                    v
++----------------------------------------+     +------------------------------------+
+|  Orkiestracja                          | --> |  Dane, zapis i ewaluacja           |
+|  peer_review/service.py                |     |  fixtures.py (data/cases/*.json)   |
+|  (run_e2_experiment)                   |     |  storage.py  (data/runs/*.json)    |
++----------+-------------------+---------+     |  evaluation.py (metryki + CSV)     |
+           |                   |               +------------------------------------+
+           |                   v
+           |       +----------------------------------------+
+           |       |  Strategie E2 i dynamika dyskusji      |
+           |       |  strategies/editorial.py (R1–R4)       |
+           |       |  strategies/reviewer_selection.py      |
+           |       |  discussion.py (metryki i scenariusze) |
+           |       +-------------------+--------------------+
+           |                           |
+           v                           v
++----------------------------------------+
+|  Agenci LLM (peer_review/agents/)      |
+|  reviewer.py, editor.py,               |
+|  associate_editor.py, editor_in_chief.py|
++-------------------+--------------------+
+                    |
+                    v
++----------------------------------------+     +------------------------------------+
+|  Klient Groq (Structured JSON)         | --> |  Groq API                          |
+|  peer_review/llm_client.py             |     |  (model z backend/.env)            |
++----------------------------------------+     +------------------------------------+
 ```
 
 ---
@@ -59,223 +63,107 @@ System składa się z lekkiego frontendu w Reactcie komunikującego się po HTTP
 Wszystkie struktury danych i reguły walidacji oparte są na **Pydantic v2**:
 
 ### Enumy
-- **`Recommendation`** (`str, Enum`): ocena pojedynczego recenzenta lub decyzja referencyjna przypadku:
-  - `"accept"` (`ACCEPT`)
-  - `"reject"` (`REJECT`)
-- **`EditorialOutcome`** (`str, Enum`): końcowa decyzja strategii redakcyjnej:
-  - `"accept"` (`ACCEPT`)
-  - `"reject"` (`REJECT`)
-  - `"needs_additional_review"` (`NEEDS_ADDITIONAL_REVIEW`) — zwracane przy remisie (R1/R2) lub gdy `EditorAgent` uzna materiał za niejednoznaczny (R4).
-- **`DecisionStrategy`** (`str, Enum`): identyfikatory strategii E2:
-  - `"majority"` (`MAJORITY` — R1)
-  - `"expertise_weighted"` (`EXPERTISE_WEIGHTED` — R2)
-  - `"reviewer_discussion"` (`REVIEWER_DISCUSSION` — R3)
-  - `"adaptive_editorial"` (`ADAPTIVE_EDITORIAL` — R4)
+- **`Recommendation`**: `"accept"`, `"reject"` (ocena recenzenta lub etykieta referencyjna).
+- **`EditorialOutcome`**: `"accept"`, `"reject"`, `"needs_additional_review"` (zwracane przy remisie w R1/R2 lub przez redaktora w R4).
+- **`DecisionStrategy`**: `"majority"` (R1), `"expertise_weighted"` (R2), `"reviewer_discussion"` (R3), `"adaptive_editorial"` (R4).
+- **`RunStatus`**: `"created"`, `"reviews_ready"`, `"editorial_decision"`, `"evaluated"`, `"finished"`, `"partial"` (gdy część strategii się powiodła, a część zgłosiła błąd), `"failed"`.
+- **`ReviewSource`**: `"fixture"`, `"llm"`.
+- **`ReviewerSelection`**: `"fixed"`, `"random"`, `"expertise"`, `"complementary"`.
 
 ### Modele domenowe
-- **`Paper`**: `id: str`, `title: str`, `abstract: str`, `content: str = ""`, `version: int = 1` (`ge=1`).
-- **`ReviewerProfile`**: `id: str`, `name: str`, `expertise: float` (`0.0..1.0`), `criticality: float = 0.5` (`0.0..1.0`), `agreeableness: float = 0.5` (`0.0..1.0`), `dominance: float = 0.5` (`0.0..1.0`).
-- **`ReviewIssue`**: `description: str`, `severity: int` (`1..5`), `justification: str = ""`.
-- **`Review`**: `paper_id: str`, `reviewer_id: str`, `recommendation: Recommendation`, `issues: list[ReviewIssue]`, `justification: str = ""`.
-- **`ReviewCase`**: `paper: Paper`, `reviewers: list[ReviewerProfile]`, `reviews: list[Review]`, `expected_decision: Recommendation`.
-  - **Walidator `validate_case`:** wymusza dokładnie **3 różnych recenzentów**, dokładnie **3 recenzje**, pełne dopasowanie `reviewer_id` między recenzjami i profilami (bez duplikatów) oraz zgodność `paper_id` każdej recenzji z `paper.id`.
+- **`Paper`**: `id`, `title`, `abstract`, `content`, `version` (`ge=1`), `topics: list[str]`.
+- **`ReviewerProfile`**: `id`, `name`, `expertise` (`0..1`), `criticality` (`0..1`), `agreeableness` (`0..1`), `dominance` (`0..1`), `responsiveness` (`0..1`), `topic_expertise: dict[str, float]` (każda wartość w `[0, 1]`), `goal: str`.
+- **`ReviewIssue`**: `description`, `severity` (`1..5`), `justification`.
+- **`Review`**: `paper_id`, `reviewer_id`, `recommendation`, `issues: list[ReviewIssue]`, `justification`.
+- **`ReviewCase`**: `paper`, `reviewers`, `reviews`, `expected_decision`, `known_issues: list[str]`, `source: str = "synthetic"`.
+  - **Walidacja zmiennej liczby recenzentów (`validate_case`):** wymaga co najmniej 1 recenzenta, unikalnych `reviewer.id`, dokładnie jednej recenzji na recenzenta oraz zgodności `paper_id`.
+  - **Izolacja etykiet referencyjnych:** `public_paper()` zwraca głęboką kopię `Paper` bez etykiet, a `public_review_input()` wyłącznie `paper` i `reviewers` (bez `expected_decision`, `known_issues` i `reviews`).
 
 ### Modele metryk i przebiegu eksperymentu
-- **`LLMUsage`**: `model: str = ""`, `prompt_tokens: int = 0`, `completion_tokens: int = 0`, `total_tokens: int = 0`, `duration_ms: float = 0.0`.
-- **`EditorialDecision`**: wynik pojedynczej strategii (`paper_id`, `strategy`, `recommendation: EditorialOutcome`, `justification`, `score` w `0.0..1.0`, `duration_ms`, `usage: LLMUsage | None`, `metadata: dict`).
-- **`StrategyResult`**: wynik strategii w ramach przebiegu eksperymentu — pola jak w `EditorialDecision` plus `correct: bool` (porównanie `recommendation` z `expected_decision`).
-- **`ExperimentRun`**: pełny zapis uruchomienia (`run_id`, `case_id`, `paper_id`, `review_source: "fixture" | "llm"`, `status: "completed" | "failed"`, `expected_decision`, `reviewers`, `reviews`, `results`, `total_duration_ms`, `total_usage`, `created_at`, `error: str | None`).
+- **`LLMUsage`**: `model`, `calls`, `prompt_tokens`, `completion_tokens`, `total_tokens` (automatycznie synchronizowane z sumy `prompt_tokens + completion_tokens`), `duration_ms`.
+- **`EditorialDecision`**: `paper_id`, `strategy`, `recommendation: EditorialOutcome`, `justification`, `score` (`0..1`), `duration_ms`, `usage`, `metadata`.
+- **`StrategyEvaluation`**: `strategy`, `decision`, `expected_decision`, `correct`, `false_accept`, `false_reject`, `unresolved`.
+- **`StrategyResult`**: łączy wynik decyzji, metryki ewaluacji (`correct`, `false_accept`, `false_reject`, `unresolved`), `score`, `justification`, `duration_ms`, `usage`, `metadata`.
+- **`ExperimentRun`**: pełny zapis uruchomienia (`run_id`, `case_id`, `paper_id`, `review_source`, `status`, `model`, `created_at`, `expected_decision`, `known_issues`, `reviewers`, `reviews`, `decisions`, `evaluations`, `results`, `usage`, `total_usage`, `review_usage`, `total_duration_ms`, `error`, `strategy_errors`, `configuration` ze skrótami `source_sha256`, `paper_snapshot`).
 
 ---
 
 ## 3. Klient LLM i agenci (`llm_client.py`, `agents/`)
 
 ### `LLMClient` (`backend/peer_review/llm_client.py`)
-- Wydzielony wrapper na `groq.Groq` korzystający z `settings.groq_api_key` i `settings.groq_model`.
-- **`generate_structured(system_prompt, user_prompt, schema, max_retries=2, temperature=0.4, max_tokens=1200) -> tuple[T, LLMUsage]`:**
-  - Zdejmuje ewentualne bloki Markdown (`` ```json ... ``` ``).
-  - Parsuje JSON i waliduje go przez `schema.model_validate(...)`.
-  - W razie pustej odpowiedzi, błędu `JSONDecodeError` lub `ValidationError` ponawia próbę do `max_retries` razy, przekazując modelowi komunikat błędu do poprawy.
-  - Sumuje zużycie tokenów z `response.usage` oraz mierzy czas wykonania (`duration_ms`) przez `time.perf_counter()`.
-  - Po wyczerpaniu prób lub przy błędzie API rzuca jawny wyjątek `LLMClientError`.
+- Wrapper na `groq.Groq` korzystający z `settings.groq_api_key` i `settings.groq_model`.
+- **`generate_structured(system_prompt, user_prompt, schema, max_retries=2, ...)`:** zdejmuje bloki Markdown, waliduje JSON przez Pydantic, ponawia próbę z przekazaniem błędu walidacji, zlicza `calls`, tokeny oraz `duration_ms`; przy błędzie rzuca `LLMClientError`.
 
-### `ReviewerAgent` (`backend/peer_review/agents/reviewer.py`)
-- Przyjmuje `ReviewerProfile` i opcjonalnie `LLMClient`.
-- Buduje prompt systemowy na bazie cech profilu (`expertise`, `criticality`, `agreeableness`, `dominance`), nakazując ocenę merytoryczną bez zmyślania szczegółów.
-- **Izolacja od ground truth:** agent otrzymuje wyłącznie `Paper` (tytuł, abstrakt, treść) — nigdy nie ma dostępu do `expected_decision`.
-- **`review_with_usage(paper) -> tuple[Review, LLMUsage]`** (oraz skrót `review(paper) -> Review`): generuje pierwszą recenzję ustrukturyzowaną do `ReviewerOutput`.
-- **`revise_review(paper, own_review, peer_reviews) -> tuple[Review, LLMUsage]`**: wykorzystywana w strategii R3. Recenzent dostaje artykuł, swoją pierwotną recenzję oraz **zanonimizowane** recenzje pozostałych 2 recenzentów (`Peer Reviewer 1`, `Peer Reviewer 2` bez `reviewer_id` i nazwisk) i może podtrzymać lub zmienić ocenę.
-
-### `EditorAgent` (`backend/peer_review/agents/editor.py`)
-- Agent Associate Editor / Editor-in-Chief używany w strategii R4 przy sporze lub remisie.
-- **`decide(case) -> tuple[EditorOutput, LLMUsage]`**: przekazuje do LLM treść artykułu oraz wszystkie 3 recenzje połączone z pełnymi profilami recenzentów. Zwraca `recommendation` (`accept` | `reject` | `needs_additional_review`), `score` (`0.0..1.0`) oraz `justification`.
+### Agenci (`backend/peer_review/agents/`)
+- **`ReviewerAgent` (`reviewer.py`):** generuje recenzję (`review_with_usage(paper)`) i koryguje ją w R3 (`revise_review(paper, own_review, peer_reviews, moderation="", peer_dominance=None)`), widząc wyłącznie `Paper` oraz zanonimizowane opinie pozostałych recenzentów (`Peer Reviewer 1`, `Peer Reviewer 2`, ...). Nigdy nie otrzymuje `expected_decision` ani `known_issues`.
+- **`EditorAgent` (`editor.py`):** klasyczny pojedynczy agent redaktora dla R4 (`editor_escalation`).
+- **`AssociateEditorAgent` (`associate_editor.py`):**
+  - `assign(paper, candidates, method, count, seed)` — deterministyczny dobór recenzentów z puli (`select_reviewers`),
+  - `moderate(reviewers, reviews, expose_dominance=False)` — regułowa (0 wywołań LLM) wskazówka moderacyjna w R3 przy rozbieżności lub wysokiej dominacji,
+  - `recommend(paper, reviewers, reviews)` — rekomendacja `EditorOutput` przez LLM (bez decyzji końcowej).
+- **`EditorInChiefAgent` (`editor_in_chief.py`):**
+  - `decide(paper, reviewers, reviews, ae_recommendation)` — niezależna decyzja końcowa w trybie `dual_editor` (może nadpisać rekomendację AE z uzasadnieniem).
 
 ---
 
-## 4. Strategie redakcyjne E2 (`backend/peer_review/strategies/editorial.py`)
+## 4. Strategie E2, dobór recenzentów i dynamika R3
 
-Wszystkie cztery funkcje przyjmują `ReviewCase` i zwracają `EditorialDecision`:
+### Strategie redakcyjne (`backend/peer_review/strategies/editorial.py`)
+1. **R1 – `majority_based(case)`:** zwykła większość głosów; remis -> `needs_additional_review` (`score = 0.5`). Koszt LLM: `0`.
+2. **R2 – `expertise_weighted(case)`:** głosowanie ważone `expertise`; remis (`abs(accept_weight - reject_weight) < 1e-9`) -> `needs_additional_review`. Koszt LLM: `0`.
+3. **R3 – `reviewer_discussion(case, llm_client=None, discussion_rounds=1, stop_on_stable=False, moderation=False, expose_dominance=False, discussion_scenario="natural")`:**
+   - 1–5 synchronicznych rund dyskusji (wszyscy widzą wspólną migawkę poprzedniej rundy),
+   - opcjonalne wczesne zatrzymanie przy braku zmian głosów (`stop_on_stable`), moderacja AE (`moderation`), sygnał dominacji (`expose_dominance`) oraz scenariusze profili z `discussion.py` (`natural`, `neutral_minority`, `dominant_minority`),
+   - agregacja końcowa przez `expertise_weighted`, pełny zapis `round_history` i metryk `round_metrics` w `metadata`.
+4. **R4 – `adaptive_editorial(case, llm_client=None, dual_editor=False, max_extra_reviews=1)`:**
+   - **Jednomyślność (`fast_path`):** natychmiastowa decyzja przy 0 wywołań LLM.
+   - **Rozbieżność (tryb klasyczny, `dual_editor=False`):** eskalacja do `EditorAgent` (`editor_escalation`).
+   - **Rozbieżność (tryb dwustopniowy, `dual_editor=True`):** `AssociateEditorAgent.recommend()` -> przy `needs_additional_review` dobór do `max_extra_reviews` (`0..2`) dodatkowych recenzentów z `reviewer_pool()` i wygenerowanie ich recenzji -> `EditorInChiefAgent.decide()`.
 
-1. **R1 – `majority_based(case)`:**
-   - Zlicza głosy `ACCEPT` vs `REJECT`.
-   - Przy remisie zwraca `EditorialOutcome.NEEDS_ADDITIONAL_REVIEW`; w przeciwnym razie decyzję większości. `score` to udział głosów za akceptacją (`accept_count / len(reviews)`). Koszt LLM: `0` tokenów.
+### Dobór recenzentów (`backend/peer_review/strategies/reviewer_selection.py`)
+- Wspólna pula 8 profili (`reviewer_pool()`).
+- Deterministyczne metody wyboru w trybie `llm`: `random` (z `seed`), `expertise` (średnie `topic_score`, następnie `expertise`) oraz `complementary` (maksymalizacja krańcowego pokrycia tematów `topics`).
 
-2. **R2 – `expertise_weighted(case)`:**
-   - Sumuje wagi `expertise` recenzentów głosujących za `ACCEPT` i `REJECT`.
-   - Wymaga `sum(expertise) > 0`. Przy remisie (`abs(accept_weight - reject_weight) < 1e-9`) zwraca `EditorialOutcome.NEEDS_ADDITIONAL_REVIEW`. `score` to `accept_weight / total_weight`. Koszt LLM: `0` tokenów.
-
-3. **R3 – `reviewer_discussion(case, llm_client=None)`:**
-   - Przeprowadza **1 rundę dyskusji**: każdy z 3 recenzentów otrzymuje zanonimizowane recenzje pozostałych dwóch przez `ReviewerAgent.revise_review(...)`.
-   - Zaktualizowane 3 recenzje są następnie agregowane przez `expertise_weighted(...)`.
-   - Zlicza łączne `LLMUsage`, czas `duration_ms` oraz zapisuje w `metadata` listę zmian głosów (`changed_votes`) i zrewidowane recenzje (`revised_reviews`).
-
-4. **R4 – `adaptive_editorial(case, llm_client=None)`:**
-   - **Ścieżka szybka (konsensus 3/3):** gdy wszyscy recenzenci są zgodni (`accept_count == 3` lub `reject_count == 3`), natychmiast zwraca `ACCEPT` (`score=1.0`) lub `REJECT` (`score=0.0`) przy **0 dodatkowych wywołań LLM** (`metadata.mode = "fast_path"`).
-   - **Eskalacja (spór lub remis):** wywołuje `EditorAgent.decide(case)`, który analizuje artykuł, recenzje i profile recenzentów (`metadata.mode = "editor_escalation"`, `llm_calls = 1`).
+### Dynamika dyskusji (`backend/peer_review/discussion.py`)
+- `round_metrics(before, after, profiles)` — liczy `changed_votes`, `changed_count`, `stability`, `majority_alignment_rate`, `dominant_alignment` i liczbę zarzutów przed/po.
+- `scenario_profiles(case, scenario)` — generuje profile dla `neutral_minority` i `dominant_minority`, zmieniając wyłącznie `dominance` wybranego recenzenta mniejszości (`0.5` vs `0.95`).
 
 ---
 
-## 5. Orkiestracja, zapis i format danych (`service.py`, `storage.py`, `backend/data/`)
+## 5. Orkiestracja, zapis, przypadki i ewaluacja
 
-### Przebieg `run_e2_experiment` (`backend/peer_review/service.py`)
-1. Normalizuje listę strategii (domyślnie uruchamia wszystkie 4: R1–R4).
-2. Ładuje przypadek przez `load_case(case_id)` z `backend/data/cases/{case_id}.json`.
-3. Pobiera 3 recenzje zgodnie z `review_source`:
-   - `"fixture"`: używa recenzji zapisanych w pliku przypadku.
-   - `"llm"`: wywołuje `ReviewerAgent.review_with_usage` dla każdego z 3 profili.
-4. **Zamrożenie recenzji:** buduje wspólny `frozen_case: ReviewCase` i przekazuje ten sam zestaw 3 recenzji do każdej wybranej strategii, co gwarantuje sprawiedliwe porównanie R1–R4.
-5. Wylicza `correct` dla każdej strategii, sumuje `total_duration_ms` oraz `total_usage`, po czym zapisuje `ExperimentRun` ze statusem `"completed"` przez `save_run`.
-6. **Obsługa błędów:** w przypadku wyjątku podczas generowania recenzji lub wykonywania strategii zapisuje `ExperimentRun` ze statusem `"failed"` i komunikatem w polu `error`, a następnie przekazuje wyjątek dalej.
-
-### Zapis i walidacja identyfikatorów (`backend/peer_review/storage.py`)
-- Funkcje `list_cases()`, `load_case(case_id)`, `save_run(run)`, `load_run(run_id)`.
-- Wszystkie `case_id` i `run_id` są walidowane wyrażeniem `^[a-zA-Z0-9_-]+$` (ochrona przed path traversal).
-- Przebiegi zapisywane są jako JSON w `backend/data/runs/{run_id}.json` (katalog istnieje w repo dzięki `.gitkeep`, a same pliki `*.json` są ignorowane przez `.gitignore`).
-
-### Format przypadku (`backend/data/cases/case_001.json`)
-```json
-{
-  "paper": {
-    "id": "paper_001",
-    "title": "Wpływ technologii AI na edukację",
-    "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
-    "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach...",
-    "version": 1
-  },
-  "reviewers": [
-    { "id": "reviewer_1", "name": "Ekspert metodologiczny", "expertise": 0.9, "criticality": 0.8 },
-    { "id": "reviewer_2", "name": "Recenzent ogólny", "expertise": 0.5, "criticality": 0.4 },
-    { "id": "reviewer_3", "name": "Początkujący recenzent", "expertise": 0.3, "criticality": 0.2 }
-  ],
-  "reviews": [ ... ],
-  "expected_decision": "reject"
-}
-```
+- **`fixtures.py`:** `list_cases()`, `load_case()`, `load_all_cases()` z walidacją `^[a-zA-Z0-9_-]+$`. Zbiór obejmuje 8 syntetycznych przypadków (`case_001.json` – `case_008.json`: 4 `accept`, 4 `reject`).
+- **`service.py` (`run_e2_experiment`):**
+  - w trybie `llm` obsługuje dobór recenzentów z puli (w `fixture` dobór z puli jest odrzucany błędem `ValueError`),
+  - zamraża recenzje w `frozen_case` i uruchamia wybrane strategie niezależnie — błąd pojedynczej strategii trafia do `strategy_errors` i daje status `PARTIAL` zamiast przerywać cały przebieg,
+  - zapisuje pełną `configuration` (parametry LLM, ślad doboru, skróty `source_sha256` plików źródłowych), `paper_snapshot` oraz oddzielnie `review_usage` i koszt strategii.
+- **`storage.py`:** `generate_run_id`, `save_run`, `load_run`, `list_runs` (zapis do `backend/data/runs/{run_id}.json`, ignorowanego w Git).
+- **`evaluation.py`:** `evaluate_decision`, `evaluate_decisions`, `summarize_runs` (accuracy, `false_accept_rate`, `false_reject_rate`, `unresolved_rate`, wykluczenie `FAILED`) oraz `export_summary_csv` (eksport z rozbiciem na `shared_review_*` i koszty strategii).
 
 ---
 
 ## 6. REST API (`backend/api/main.py`, `backend/api/peer_review.py`)
 
-### `GET /health`
-Sprawdzenie stanu serwisu:
-```json
-{
-  "status": "ok",
-  "service": "LLM Peer Review"
-}
-```
-
-### `GET /api/peer-review/cases`
-Zwraca listę dostępnych przypadków z `backend/data/cases/*.json`:
-```json
-{
-  "cases": [
-    {
-      "case_id": "case_001",
-      "paper_id": "paper_001",
-      "title": "Wpływ technologii AI na edukację",
-      "expected_decision": "reject",
-      "reviewers_count": 3
-    }
-  ]
-}
-```
-
-### `POST /api/peer-review/runs`
-Uruchamia eksperyment E2, zamraża recenzje i zapisuje wynik.
-
-**Request:**
-```json
-{
-  "case_id": "case_001",
-  "review_source": "fixture",
-  "strategies": ["majority", "expertise_weighted", "reviewer_discussion", "adaptive_editorial"]
-}
-```
-(`strategies` jest opcjonalne — `null` uruchamia wszystkie 4 strategie).
-
-**Response (`200 OK`, obiekt `ExperimentRun`):**
-```json
-{
-  "run_id": "run_a1b2c3d4e5f6",
-  "case_id": "case_001",
-  "paper_id": "paper_001",
-  "review_source": "fixture",
-  "status": "completed",
-  "expected_decision": "reject",
-  "reviewers": [ ... ],
-  "reviews": [ ... ],
-  "results": [
-    {
-      "strategy": "majority",
-      "recommendation": "accept",
-      "correct": false,
-      "score": 0.6666666666666666,
-      "justification": "Majority vote: ACCEPT=2, REJECT=1",
-      "duration_ms": 0.05,
-      "usage": { "model": "llama-3.1-8b-instant", "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "duration_ms": 0.0 },
-      "metadata": {}
-    }
-  ],
-  "total_duration_ms": 1240.5,
-  "total_usage": { "model": "llama-3.1-8b-instant", "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "duration_ms": 0.0 },
-  "created_at": "2026-12-04T20:00:00+00:00",
-  "error": null
-}
-```
-Kody błędów: `404` (brak przypadku), `400` (niepoprawny `case_id`, `review_source` lub nazwa strategii), `500` (błąd wykonania/LLM).
-
-### `GET /api/peer-review/runs/{run_id}`
-Pobiera zapisany przebieg po jego identyfikatorze (`404`, jeśli nie istnieje; `400`, jeśli `run_id` ma niedozwolone znaki).
+- `GET /health` — status serwisu.
+- `GET /api/peer-review/cases` — lista wszystkich 8 przypadków z metadanymi (`case_id`, `paper_id`, `title`, `expected_decision`, `reviewers_count`, `known_issues_count`, `source`).
+- `GET /api/peer-review/cases/{case_id}` — podgląd pełnego przypadku dla operatora UI (`404` / `400`).
+- `POST /api/peer-review/runs` — uruchomienie eksperymentu E2 z opcjonalnymi parametrami: `case_id`, `review_source`, `strategies`, `reviewer_selection`, `reviewer_count` (`1..8`), `selection_seed`, `dual_editor`, `max_extra_reviews` (`0..2`), `discussion_rounds` (`1..5`), `stop_on_stable`, `moderation`, `expose_dominance`, `discussion_scenario`.
+- `GET /api/peer-review/runs` — lista zapisanych `run_id`.
+- `GET /api/peer-review/runs/{run_id}` — odczyt zapisanego `ExperimentRun` (`404` / `400`).
+- `GET /api/peer-review/summary` — zbiorcze podsumowanie `summarize_runs` ze wszystkich zapisanych przebiegów.
 
 ---
 
-## 7. Frontend (`frontend/src/pages/PeerReview.jsx`, `frontend/src/App.jsx`)
+## 7. Frontend (`frontend/src/pages/PeerReview.jsx`, `ReviewInspector.jsx`)
 
-Ekran główny dostępny pod `/` oraz `/peer-review`, łączący się z `import.meta.env.VITE_API_URL || 'http://localhost:8000'`.
-
-Funkcjonalności widoku:
-- **Konfiguracja eksperymentu:** wybór `case_id` pobieranego z `GET /api/peer-review/cases`, przełącznik źródła recenzji (`fixture` vs `llm`), wybór dowolnego podzbioru strategii R1–R4.
-- **Wczytywanie zapisanego przebiegu:** pole `run_id` + przycisk wywołujący `GET /api/peer-review/runs/{run_id}`.
-- **Podsumowanie przebiegu:** `run_id`, `case_id`, `paper_id`, tryb, decyzja referencyjna, łączny czas (`total_duration_ms`) i zużycie tokenów (`total_usage.total_tokens`).
-- **Tabela 3 zamrożonych recenzji:** recenzent, ekspertyza, rekomendacja (`ACCEPT`/`REJECT`), liczba uwag i maksymalna waga (`severity`), uzasadnienie.
-- **Karty porównania R1–R4:** nazwa strategii, decyzja (`ACCEPT`, `REJECT`, `NEEDS ADDITIONAL REVIEW`), badge trafności (`Poprawna decyzja` / `Błędna decyzja`), `score`, czas wykonania (`ms`), zużycie tokenów oraz uzasadnienie.
-- **Eksport:** przycisk pobierania pełnego JSON-a (`peer_review_{run_id}.json`).
+- **`PeerReview.jsx`:** konfiguracja eksperymentu (przypadek, `fixture`/`llm`, metoda doboru i `reviewer_count`, opcje R3 i `dual_editor` w R4), historia przebiegów z `GET /api/peer-review/runs`, wczytywanie po `run_id`, karty porównania R1–R4 i eksport JSON.
+- **`ReviewInspector.jsx` + `reviewInspectorUtils.js`:**
+  - `CasePreview` — podgląd artykułu, profili, recenzji `fixture` oraz sekcji referencyjnej przed uruchomieniem.
+  - `ReviewInspector` — 5 zakładek (`Recenzje i zarzuty`, `Artykuł`, `Agenci`, `Dyskusja R3`, `Decyzje R1–R4` + `Walidacja`) z rekonstrukcją arytmetyki głosów (`voteBreakdown`), historią rund R3 i ścieżką AE/EiC w R4.
 
 ---
 
-## 8. Testy i dalszy rozwój (E1, E3)
+## 8. Testy automatyczne
 
-### Testy jednostkowe (`backend/tests/test_editorial.py`)
-Zestaw testów w `unittest` obejmuje:
-- `majority_based` (R1) i `expertise_weighted` (R2) na `case_001` oraz weryfikację wartości `score`,
-- obsługę remisu w `expertise_weighted` (`EditorialOutcome.NEEDS_ADDITIONAL_REVIEW`),
-- walidację `ReviewCase` (wymóg 3 recenzentów) i `ReviewerProfile` (zakres `expertise`),
-- `reviewer_discussion` (R3) z użyciem `_StubLLMClient` (sprawdzenie 3 zanonimizowanych wywołań, zmiany głosów i sumy tokenów),
-- `adaptive_editorial` (R4) na jednomyślnej decyzji 3/3 (fast-path, `0` wywołań LLM, `0` tokenów),
-- integrację `storage.py` (`list_cases`, `load_case`, `save_run`, `load_run`) oraz `service.run_e2_experiment` w trybie `fixture`.
-
-### Kolejne etapy planu badawczego
-- **Rozbudowa zbioru przypadków:** dodanie kolejnych artykułów testowych o zróżnicowanej jakości wraz z niezależną oceną referencyjną.
-- **Eksperyment E1 (strategie autora A1–A4):** implementacja agenta autora, mechanizmu odpowiadania na uwagi recenzentów oraz wersjonowania artykułów (`Paper.version`).
-- **Eksperyment E3 (optymalizacja łączna A×R):** badanie 16 kombinacji strategii autora i redakcji, wielokrotne powtórzenia eksperymentów, analiza kosztów tokenów/czasu oraz atrybucja wpływu (np. wartości Shapleya).
+- **Backend (`backend/tests/` — 9 plików, 53 funkcje testowe):** `test_editorial.py`, `test_fixtures.py`, `test_storage.py`, `test_evaluation.py`, `test_integration.py`, `test_foundation.py`, `test_editorial_stage2.py`, `test_discussion_stage3.py`, `test_case_preview.py`. Uruchomienie w środowisku z `requirements-dev.txt`: `python -m pytest -q`.
+- **Frontend (`frontend/tests/reviewInspector.test.js`):** 3 testy jednostkowe `voteBreakdown`. Uruchomienie: `node --test tests/reviewInspector.test.js`.

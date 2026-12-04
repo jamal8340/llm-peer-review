@@ -1,11 +1,9 @@
-from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from peer_review.models import ReviewerSelection
 
-from peer_review.engine import run_experiment
 from peer_review.fixtures import load_case
 from peer_review.service import (
     get_runs_summary,
@@ -19,17 +17,6 @@ router = APIRouter(
     prefix="/api/peer-review",
     tags=["Peer Review"],
 )
-
-CASES_DIR = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "cases"
-)
-
-
-class RunExperimentRequest(BaseModel):
-    case_id: str = "case_001"
-
 
 class CreateRunRequest(BaseModel):
     case_id: str = "case_001"
@@ -102,23 +89,3 @@ def get_peer_review_run(run_id: str):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     return run.model_dump(mode="json")
-
-
-@router.post("/experiments/run")
-def run_peer_review_experiment(request: RunExperimentRequest):
-    # Zachowane dla wstecznej kompatybilności z POC.
-    if request.case_id != "case_001":
-        raise HTTPException(
-            status_code=404,
-            detail="Nieznany przypadek testowy",
-        )
-
-    case_path = CASES_DIR / "case_001.json"
-
-    if not case_path.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail="Brak pliku case_001.json",
-        )
-
-    return run_experiment(case_path)

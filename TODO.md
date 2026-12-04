@@ -27,16 +27,16 @@
 - [ ] Ujednolicić obsługę błędów API (czytelne kody `400`/`404`/`502` przy błędzie Groq lub walidacji schematu).
 
 ### Osoba B (Dane, Prompty & Testy)
-- [ ] Utworzyć minimum 6–8 nowych przypadków testowych w `backend/data/cases/` (`case_002.json` – `case_008.json`) o zróżnicowanym `expected_decision`:
+- [x] Utworzyć minimum 6–8 nowych przypadków testowych w `backend/data/cases/` (`case_002.json` – `case_008.json`) o zróżnicowanym `expected_decision`:
   - 3 przypadki `accept` (dobra metodologia, drobne uwagi lub brak błędów),
   - 3 przypadki `reject` (poważne wady metodologiczne, brak grupy kontrolnej, zła statystyka),
   - 2 przypadki sporne / graniczne (gdzie R1, R2, R3 i R4 mają szansę dać różne decyzje).
-- [ ] Zweryfikować izolację danych: upewnić się, że żaden prompt (`ReviewerAgent`, `EditorAgent`) nie dostaje pola `expected_decision` ani `known_issues`.
-- [ ] Dopisać pełne testy jednostkowe w `backend/tests/`: testy dla `llm_client.py` (parsowanie błędnego JSON-a, retry), `EditorAgent` (R4 przy sporze), `ReviewerAgent.revise_review` (R3) oraz endpointów API.
+- [x] Zweryfikować izolację danych: upewnić się, że żaden prompt (`ReviewerAgent`, `EditorAgent`) nie dostaje pola `expected_decision` ani `known_issues`.
+- [x] Dopisać pełne testy jednostkowe w `backend/tests/`: testy dla `llm_client.py` (parsowanie błędnego JSON-a, retry), `EditorAgent` (R4 przy sporze), `ReviewerAgent.revise_review` (R3) oraz endpointów API.
 
 ### Osoba C (Frontend E2)
 - [ ] Uruchomić pełny przepływ E2 z poziomu Reacta (`fixture` oraz `llm` z kluczem Groq) i naprawić ewentualne rozjazdy między JSON-em z API a widokiem `PeerReview.jsx`.
-- [ ] Dodać w UI widok historii zapisanych uruchomień (`GET /api/peer-review/runs` — lista ostatnich runów z `backend/data/runs/`), żeby nie trzeba było ręcznie wklejać `run_id`.
+- [x] Dodać w UI widok historii zapisanych uruchomień (`GET /api/peer-review/runs` — lista ostatnich runów z `backend/data/runs/`), żeby nie trzeba było ręcznie wklejać `run_id`.
 - [ ] Dodać zbiorczą tabelę wyników dla uruchomienia batchowego (trafność R1 vs R2 vs R3 vs R4, liczba wywołań LLM, łączny czas i zużyte tokeny).
 
 > **Kryterium zaliczenia Checkpointu 1:** Jednym kliknięciem w UI (lub jednym requestem API) odpalamy E2 na >= 7 przypadkach, wszystkie testy przechodzą (`OK`), a wyniki zapisują się w `data/runs/`.
@@ -72,7 +72,7 @@
 **Cel:** Połączyć strategie autora i redakcji w macierz 4×4 (16 kombinacji) i wdrożyć niezależną ewaluację jakości decyzji oraz kosztów.
 
 ### Osoba A (Backend — Macierz E3 i Ewaluacja)
-- [ ] Wydzielić `backend/peer_review/evaluation.py` z metrykami dla E1, E2 i E3:
+- [x] Wydzielić `backend/peer_review/evaluation.py` z metrykami dla E1, E2 i E3:
   - trafność decyzji (`accuracy`), `false_accept_rate`, `false_reject_rate`, odsetek `needs_additional_review`,
   - jakość merytoryczna po rewizji (czy w `Paper v2` usunięto `known_issues` z pliku przypadku),
   - koszt procesu (liczba wywołań LLM, zużyte tokeny `prompt`/`completion`, czas `duration_ms`).
