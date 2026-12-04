@@ -1,156 +1,58 @@
-import json
-import re
 import time
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
-from pydantic import BaseModel, Field
-
-from config import settings
 from peer_review.agents.reviewer import ReviewerAgent
-from peer_review.llm_client import LLMClient, LLMUsage, sum_llm_usage
-from peer_review.models import DecisionStrategy, Review, ReviewCase, ReviewerProfile
+from peer_review.llm_client import LLMClient, sum_llm_usage
+from peer_review.models import (
+    DecisionStrategy,
+    EditorialDecision,
+    ExperimentRun,
+    LLMUsage,
+    Review,
+    ReviewCase,
+    StrategyResult,
+)
+from peer_review.storage import load_case, save_run
 from peer_review.strategies.editorial import (
-    EditorialOutcome,
-    ExtendedDecisionStrategy,
-    StrategyDecision,
     adaptive_editorial,
     expertise_weighted,
     majority_based,
     reviewer_discussion,
 )
 
-CASES_DIR = Path(__file__).resolve().parent.parent / "data" / "cases"
-RUNS_DIR = Path(__file__).resolve().parent.parent / "data" / "runs"
-_SAFE_ID_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
-
-
-class StrategyResult(BaseModel):
-    strategy: str
-    recommendation: EditorialOutcome
-    correct: bool
-    score: float = Field(ge=0.0, le=1.0)
-    justification: str
-    duration_ms: float = 0.0
-    usage: LLMUsage | None = None
-    metadata: dict[str, Any] = Field(default_factory=dict)
-
-
-try:
-    from peer_review.models import ExperimentRun  # type: ignore[attr-defined]
-except ImportError:
-    class ExperimentRun(BaseModel):
-        run_id: str
-        case_id: str
-        paper_id: str
-        review_source: Literal["fixture", "llm"]
-        status: Literal["completed", "failed"]
-        expected_decision: str
-        reviewers: list[ReviewerProfile] = Field(default_factory=list)
-        reviews: list[Review] = Field(default_factory=list)
-        results: list[StrategyResult] = Field(default_factory=list)
-        total_duration_ms: float = 0.0
-        total_usage: LLMUsage = Field(default_factory=lambda: LLMUsage(model=settings.groq_model))
-        created_at: str
-        error: str | None = None
-
-
-try:
-    from peer_review.storage import save_run, load_run  # type: ignore[import-not-found]
-except ImportError:
-    def save_run(run: ExperimentRun) -> Path:
-        if not _SAFE_ID_RE.match(run.run_id):
-            raise ValueError(f"Invalid run_id: {run.run_id}")
-        RUNS_DIR.mkdir(parents=True, exist_ok=True)
-        path = RUNS_DIR / f"{run.run_id}.json"
-        path.write_text(
-            json.dumps(run.model_dump(mode="json"), indent=2, ensure_ascii=False),
-            encoding="utf-8",
-        )
-        return path
-
-    def load_run(run_id: str) -> ExperimentRun | None:
-        if not _SAFE_ID_RE.match(run_id):
-            raise ValueError(f"Invalid run_id: {run_id}")
-        path = RUNS_DIR / f"{run_id}.json"
-        if not path.is_file():
-            return None
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return ExperimentRun.model_validate(data)
-
-
-def _validate_case_id(case_id: str) -> Path:
-    if not _SAFE_ID_RE.match(case_id):
-        raise ValueError(f"Invalid case_id: {case_id}")
-    path = CASES_DIR / f"{case_id}.json"
-    if not path.is_file():
-        raise FileNotFoundError(f"Case '{case_id}' not found")
-    return path
-
-
-def load_case(case_id: str) -> ReviewCase:
-    path = _validate_case_id(case_id)
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return ReviewCase.model_validate(data)
-
-
-def list_cases() -> list[dict[str, Any]]:
-    if not CASES_DIR.is_dir():
-        return []
-    cases: list[dict[str, Any]] = []
-    for path in sorted(CASES_DIR.glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        case = ReviewCase.model_validate(data)
-        cases.append({
-            "case_id": path.stem,
-            "paper_id": case.paper.id,
-            "title": case.paper.title,
-            "expected_decision": case.expected_decision.value,
-            "reviewers_count": len(case.reviewers),
-        })
-    return cases
-
 
 def _normalize_strategies(
-    strategies: list[DecisionStrategy | ExtendedDecisionStrategy | str] | None,
-) -> list[ExtendedDecisionStrategy]:
+    strategies: list[DecisionStrategy | str] | None,
+) -> list[DecisionStrategy]:
     if not strategies:
         return [
-            ExtendedDecisionStrategy.MAJORITY,
-            ExtendedDecisionStrategy.EXPERTISE_WEIGHTED,
-            ExtendedDecisionStrategy.REVIEWER_DISCUSSION,
-            ExtendedDecisionStrategy.ADAPTIVE_EDITORIAL,
+            DecisionStrategy.MAJORITY,
+            DecisionStrategy.EXPERTISE_WEIGHTED,
+            DecisionStrategy.REVIEWER_DISCUSSION,
+            DecisionStrategy.ADAPTIVE_EDITORIAL,
         ]
-    normalized: list[ExtendedDecisionStrategy] = []
+    normalized: list[DecisionStrategy] = []
     for item in strategies:
-        raw = item.value if isinstance(item, EnumPlaceholder) else str(item)
-        try:
-            strat = ExtendedDecisionStrategy(raw)
-        except ValueError as exc:
-            raise ValueError(f"Unknown strategy: {raw}") from exc
+        strat = item if isinstance(item, DecisionStrategy) else DecisionStrategy(str(item))
         if strat not in normalized:
             normalized.append(strat)
     return normalized
 
 
-# Helper for enum extraction without circular imports
-from enum import Enum as EnumPlaceholder  # noqa: E402
-
-
 def _run_strategy(
-    strategy: ExtendedDecisionStrategy,
+    strategy: DecisionStrategy,
     case: ReviewCase,
     llm_client: LLMClient | None,
-) -> StrategyDecision:
-    if strategy == ExtendedDecisionStrategy.MAJORITY:
+) -> EditorialDecision:
+    if strategy == DecisionStrategy.MAJORITY:
         return majority_based(case)
-    if strategy == ExtendedDecisionStrategy.EXPERTISE_WEIGHTED:
+    if strategy == DecisionStrategy.EXPERTISE_WEIGHTED:
         return expertise_weighted(case)
-    if strategy == ExtendedDecisionStrategy.REVIEWER_DISCUSSION:
+    if strategy == DecisionStrategy.REVIEWER_DISCUSSION:
         return reviewer_discussion(case, llm_client=llm_client)
-    if strategy == ExtendedDecisionStrategy.ADAPTIVE_EDITORIAL:
+    if strategy == DecisionStrategy.ADAPTIVE_EDITORIAL:
         return adaptive_editorial(case, llm_client=llm_client)
     raise ValueError(f"Unsupported strategy: {strategy}")
 
@@ -158,7 +60,7 @@ def _run_strategy(
 def run_e2_experiment(
     case_id: str,
     review_source: Literal["fixture", "llm"] = "fixture",
-    strategies: list[DecisionStrategy | ExtendedDecisionStrategy | str] | None = None,
+    strategies: list[DecisionStrategy | str] | None = None,
 ) -> ExperimentRun:
     """Load case, freeze 3 reviews (fixture or LLM), run selected R1-R4 strategies, evaluate and save."""
     if review_source not in ("fixture", "llm"):
@@ -177,19 +79,9 @@ def run_e2_experiment(
     strategy_usages: list[LLMUsage] = []
 
     try:
-        needs_llm_for_strategies = any(
-            s in (
-                ExtendedDecisionStrategy.REVIEWER_DISCUSSION,
-                ExtendedDecisionStrategy.ADAPTIVE_EDITORIAL,
-            )
-            for s in selected_strategies
-        )
         llm_client: LLMClient | None = None
-        if review_source == "llm" or needs_llm_for_strategies:
-            # Lazily instantiate only if needed; note R4 unanimous may not call it,
-            # so for R4-only fixture runs we instantiate inside adaptive_editorial if disagreement.
-            if review_source == "llm" or ExtendedDecisionStrategy.REVIEWER_DISCUSSION in selected_strategies:
-                llm_client = LLMClient()
+        if review_source == "llm" or DecisionStrategy.REVIEWER_DISCUSSION in selected_strategies:
+            llm_client = LLMClient()
 
         if review_source == "fixture":
             frozen_reviews = list(original_case.reviews)
@@ -237,7 +129,7 @@ def run_e2_experiment(
             paper_id=frozen_case.paper.id,
             review_source=review_source,
             status="completed",
-            expected_decision=frozen_case.expected_decision.value,
+            expected_decision=frozen_case.expected_decision,
             reviewers=frozen_case.reviewers,
             reviews=frozen_reviews,
             results=strategy_results,
@@ -257,7 +149,7 @@ def run_e2_experiment(
             paper_id=original_case.paper.id,
             review_source=review_source,
             status="failed",
-            expected_decision=original_case.expected_decision.value,
+            expected_decision=original_case.expected_decision,
             reviewers=original_case.reviewers,
             reviews=frozen_reviews,
             results=strategy_results,

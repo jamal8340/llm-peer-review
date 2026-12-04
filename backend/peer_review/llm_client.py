@@ -6,17 +6,7 @@ from groq import Groq
 from pydantic import BaseModel, ValidationError
 
 from config import settings
-
-try:
-    from peer_review.models import LLMUsage  # type: ignore[attr-defined]
-except ImportError:
-    class LLMUsage(BaseModel):
-        model: str = ""
-        prompt_tokens: int = 0
-        completion_tokens: int = 0
-        total_tokens: int = 0
-        duration_ms: float = 0.0
-
+from peer_review.models import LLMUsage
 
 T = TypeVar("T", bound=BaseModel)
 

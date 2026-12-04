@@ -1,6 +1,5 @@
-
 from enum import Enum
-from typing import Optional
+from typing import Any, Literal
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -9,9 +8,17 @@ class Recommendation(str, Enum):
     REJECT = "reject"
 
 
+class EditorialOutcome(str, Enum):
+    ACCEPT = "accept"
+    REJECT = "reject"
+    NEEDS_ADDITIONAL_REVIEW = "needs_additional_review"
+
+
 class DecisionStrategy(str, Enum):
     MAJORITY = "majority"
     EXPERTISE_WEIGHTED = "expertise_weighted"
+    REVIEWER_DISCUSSION = "reviewer_discussion"
+    ADAPTIVE_EDITORIAL = "adaptive_editorial"
 
 
 class Paper(BaseModel):
@@ -45,12 +52,50 @@ class Review(BaseModel):
     justification: str = ""
 
 
+class LLMUsage(BaseModel):
+    model: str = ""
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+    duration_ms: float = 0.0
+
+
 class EditorialDecision(BaseModel):
     paper_id: str
     strategy: DecisionStrategy
-    recommendation: Recommendation
+    recommendation: EditorialOutcome
     justification: str
     score: float = Field(ge=0.0, le=1.0)
+    duration_ms: float = 0.0
+    usage: LLMUsage | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class StrategyResult(BaseModel):
+    strategy: DecisionStrategy
+    recommendation: EditorialOutcome
+    correct: bool
+    score: float = Field(ge=0.0, le=1.0)
+    justification: str
+    duration_ms: float = 0.0
+    usage: LLMUsage | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class ExperimentRun(BaseModel):
+    run_id: str
+    case_id: str
+    paper_id: str
+    review_source: Literal["fixture", "llm"]
+    status: Literal["completed", "failed"]
+    expected_decision: Recommendation
+    reviewers: list[ReviewerProfile] = Field(default_factory=list)
+    reviews: list[Review] = Field(default_factory=list)
+    results: list[StrategyResult] = Field(default_factory=list)
+    total_duration_ms: float = 0.0
+    total_usage: LLMUsage = Field(default_factory=LLMUsage)
+    created_at: str
+    error: str | None = None
 
 
 class ReviewCase(BaseModel):
@@ -64,10 +109,10 @@ class ReviewCase(BaseModel):
         reviewer_ids = [reviewer.id for reviewer in self.reviewers]
 
         if len(reviewer_ids) != 3 or len(set(reviewer_ids)) != 3:
-            raise ValueError("POC wymaga dokładnie 3 różnych recenzentów")
+            raise ValueError("Wymagani są dokładnie 3 różni recenzenci")
 
         if len(self.reviews) != 3:
-            raise ValueError("POC wymaga dokładnie 3 recenzji")
+            raise ValueError("Wymagane są dokładnie 3 recenzje")
 
         review_ids = [review.reviewer_id for review in self.reviews]
 
