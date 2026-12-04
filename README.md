@@ -1,56 +1,109 @@
-# LLM Peer Review POC
+# LLM Peer Review
 
-Proof of Concept systemu symulującego proces recenzowania artykułów naukowych z wykorzystaniem agentów LLM.
+Wieloagentowy system symulujący proces recenzowania artykułów naukowych z wykorzystaniem modeli LLM (Groq API). Projekt bada wpływ strategii autorów oraz redakcji czasopism naukowych na trafność i koszt podejmowanych decyzji redakcyjnych.
 
-## Cel projektu
+## Cel projektu i eksperymenty badawcze
 
-Celem projektu jest badanie i optymalizacja strategii autorów i redakcji czasopism naukowych w środowisku wieloagentowym.
+Projekt podzielony jest na trzy etapy badawcze:
 
-Projekt obejmuje trzy główne eksperymenty:
+- **E1 – Author Strategy Optimization:** badanie strategii odpowiadania na recenzje i poprawiania artykułów przez agenta autora (warianty A1–A4).
+- **E2 – Editorial Strategy Optimization:** porównanie strategii podejmowania decyzji redakcyjnych na tym samym zestawie recenzji (warianty R1–R4).
+- **E3 – Joint Strategy Optimization:** wspólna optymalizacja strategii autora i redakcji (kombinacje A×R) oraz analiza stabilności i kosztów.
 
-- **E1 – Author Strategy Optimization:** optymalizacja strategii odpowiadania na recenzje i poprawiania artykułów.
-- **E2 – Editorial Strategy Optimization:** optymalizacja strategii podejmowania decyzji redakcyjnych.
-- **E3 – Joint Strategy Optimization:** wspólna optymalizacja strategii autora i redakcji.
+## Aktualny status realizacji
 
-## Zakres pierwszego POC
+- **E2 (zrealizowany):** pełny przepływ eksperymentu E2 z czterema strategiami redakcyjnymi **R1–R4**, obsługą dwóch źródeł recenzji (**`fixture`** oraz **`llm`**), zamrażaniem jednego zestawu 3 recenzji dla sprawiedliwego porównania strategii, zapisem przebiegów (`ExperimentRun`) do JSON oraz interfejsem webowym w Reactcie.
+- **E1 i E3 (kolejne etapy):** zaplanowane do implementacji po rozbudowie zbioru przypadków testowych.
 
-Pierwsza wersja będzie koncentrować się na eksperymencie E2, w szczególności na porównaniu:
+## Stos technologiczny
 
-- R1 – Majority-Based
-- R2 – Expertise-Weighted
+- **Backend:** Python 3.11+, FastAPI, Pydantic v2, Pydantic Settings, Uvicorn, Groq SDK, HTTPX
+- **Frontend:** React 18, Vite, Tailwind CSS, React Router
 
-Minimalny POC będzie wykorzystywał artykuły testowe, trzy recenzje oraz niezależną ocenę poprawności decyzji.
+## Struktura katalogów
 
-## Technologie
+```text
+llm-peer-review/
+├── backend/
+│   ├── api/                # Aplikacja FastAPI (main.py) i router /api/peer-review (peer_review.py)
+│   ├── data/
+│   │   ├── cases/          # Przypadki testowe JSON (np. case_001.json)
+│   │   └── runs/           # Zapisywane wyniki eksperymentów ({run_id}.json, ignorowane w Git)
+│   ├── peer_review/
+│   │   ├── agents/         # ReviewerAgent (R3/LLM) oraz EditorAgent (R4)
+│   │   ├── strategies/     # Strategie redakcyjne R1–R4 (editorial.py)
+│   │   ├── llm_client.py   # Klient Groq z retry i pomiarem czasu/tokenów
+│   │   ├── models.py       # Modele Pydantic i enumy
+│   │   ├── service.py      # Orkiestracja eksperymentu E2
+│   │   └── storage.py      # Odczyt przypadków oraz zapis/odczyt przebiegów
+│   ├── tests/              # Testy jednostkowe (unittest)
+│   ├── config.py           # Konfiguracja ładowana z backend/.env
+│   ├── main.py             # Punkt startowy Uvicorn (port 8000)
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── pages/PeerReview.jsx  # Panel porównania strategii R1–R4 i podgląd recenzji
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   └── package.json
+├── docs/
+│   ├── DOCUMENTATION.md    # Pełna dokumentacja techniczna
+│   ├── notes/              # Notatki robocze i statusy
+│   └── legacy/             # Archiwum dokumentacji bazowego repozytorium
+├── start.bat               # Uruchomienie backendu + frontendu na Windows
+└── start.sh                # Uruchomienie backendu + frontendu na Linux/macOS
+```
 
-- Python 3.11+
-- FastAPI
-- Groq API / LLM
-- React
-- Vite
-- Zustand
+## Konfiguracja i uruchamianie
 
-## Status
+### 1. Zmienne środowiskowe (`backend/.env`)
 
-Projekt znajduje się na etapie przygotowania architektury i implementacji pierwszego POC.
+Skopiuj plik przykładowy i uzupełnij klucz API Groq (wymagany w trybie `llm`, w strategii R3 oraz w R4 przy braku pełnej zgodności recenzentów):
 
-## Baza projektu
+```bash
+cp backend/.env.example backend/.env
+```
 
-Projekt rozwijany na podstawie wcześniejszego symulatora społeczności agentów LLM (`studioProjektowe2`). Wybrane mechanizmy backendu i frontendu będą adaptowane do symulacji recenzowania naukowego.
+Zawartość `backend/.env`:
 
-## Plan rozwoju
+```env
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=llama-3.1-8b-instant
+```
 
-1. Przygotowanie repozytorium i środowiska.
-2. Implementacja modeli artykułów, recenzji i decyzji.
-3. Implementacja strategii redakcyjnych R1 i R2.
-4. Integracja agentów LLM.
-5. Opracowanie metryk i porównywanie wyników.
-6. Rozszerzenie o eksperymenty E1, E2 i E3.
+### 2. Szybkie uruchomienie
 
-## Uruchamianie
+- **Windows:** uruchom `start.bat`
+- **Linux / macOS:** uruchom `./start.sh`
 
-Instrukcja uruchamiania nowego POC zostanie uzupełniona po implementacji pierwszej wersji. Dotychczasowy kod symulatora jest zachowany jako baza techniczna.
+Aplikacja będzie dostępna pod adresami:
+- Frontend: `http://localhost:5173`
+- Backend API / Swagger UI: `http://localhost:8000/docs`
 
-## Licencja
+### 3. Uruchomienie ręczne
 
-Zgodnie z plikiem LICENSE w repozytorium.
+**Backend:**
+
+```bash
+cd backend
+pip install -r requirements.txt
+python main.py
+```
+
+**Frontend:**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Opcjonalnie można wskazać inny adres API przez zmienną środowiskową `VITE_API_URL` (domyślnie `http://localhost:8000`).
+
+### 4. Testy backendu
+
+```bash
+cd backend
+python -m unittest discover -s tests -v
+```
