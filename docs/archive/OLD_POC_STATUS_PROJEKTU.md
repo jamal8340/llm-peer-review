@@ -1,3 +1,5 @@
+> **UWAGA: ARCHIWUM / NIEAKTUALNE** — dokument dotyczy starej wersji projektu i służy wyłącznie jako historia prac.
+
 # LLM Peer Review POC – status prac
 
 ## Cel projektu

@@ -2,6 +2,13 @@
 
 Wieloagentowy system symulujący proces recenzowania artykułów naukowych z wykorzystaniem modeli LLM (Groq API). Projekt bada wpływ strategii autorów oraz redakcji czasopism naukowych na trafność i koszt podejmowanych decyzji redakcyjnych.
 
+## Dokumentacja projektu
+
+Obowiązujące dokumenty projektu:
+- [TODO.md](TODO.md) — aktualny 4-tygodniowy plan prac zespołu (Checkpointy 0–4)
+- [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) — pełna dokumentacja techniczna (architektura, modele, agenci, R1–R4, API)
+- [docs/RAPORT_DLA_PROWADZACEGO.md](docs/RAPORT_DLA_PROWADZACEGO.md) — raport statusowy z dotychczasowych wyników i testów
+
 ## Cel projektu i eksperymenty badawcze
 
 Projekt podzielony jest na trzy etapy badawcze:
@@ -48,9 +55,9 @@ llm-peer-review/
 │   │   └── index.css
 │   └── package.json
 ├── docs/
-│   ├── DOCUMENTATION.md    # Pełna dokumentacja techniczna
-│   ├── notes/              # Notatki robocze i statusy
-│   └── legacy/             # Archiwum dokumentacji bazowego repozytorium
+│   ├── DOCUMENTATION.md            # Pełna dokumentacja techniczna
+│   ├── RAPORT_DLA_PROWADZACEGO.md  # Raport statusowy projektu
+│   └── archive/                    # Archiwum starych materiałów (nieaktualne)
 ├── start.bat               # Uruchomienie backendu + frontendu na Windows
 └── start.sh                # Uruchomienie backendu + frontendu na Linux/macOS
 ```

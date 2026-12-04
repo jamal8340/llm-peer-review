@@ -1,3 +1,5 @@
+> **UWAGA: ARCHIWUM / NIEAKTUALNE** — dokument dotyczy starej wersji projektu i służy wyłącznie jako historia prac.
+
 # LLM Society Simulator — Dokumentacja
 
 Symulacja społeczności agentów LLM badająca emergencję struktur społecznych, dynamikę opinii i podejmowanie decyzji w grupie.
