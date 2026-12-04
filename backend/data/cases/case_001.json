@@ -1,11 +1,14 @@
-
 {
   "paper": {
     "id": "paper_001",
     "title": "Wpływ technologii AI na edukację",
     "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
     "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
-    "version": 1
+    "version": 1,
+    "topics": [
+      "education",
+      "methodology"
+    ]
   },
   "reviewers": [
     {
@@ -55,5 +58,10 @@
       "justification": "Artykuł dobrze się czyta."
     }
   ],
-  "expected_decision": "reject"
+  "expected_decision": "reject",
+  "known_issues": [
+    "Zbyt mała próba badawcza (15 studentów) i brak reprezentatywności.",
+    "Nieuprawnione uogólnianie wyników z jednej małej ankiety na wszystkie uczelnie."
+  ],
+  "source": "synthetic"
 }

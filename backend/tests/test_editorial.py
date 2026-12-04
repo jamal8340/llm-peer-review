@@ -1,9 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from peer_review.agents.reviewer import ReviewerOutput
+from peer_review.fixtures import load_case
 from peer_review.models import (
     DecisionStrategy,
     EditorialOutcome,
@@ -12,9 +12,10 @@ from peer_review.models import (
     Review,
     ReviewCase,
     ReviewerProfile,
+    RunStatus,
 )
-from peer_review.service import run_e2_experiment
-from peer_review.storage import list_cases, load_case, load_run, save_run
+from peer_review.service import list_cases, run_e2_experiment
+from peer_review.storage import load_run, save_run
 from peer_review.strategies.editorial import (
     adaptive_editorial,
     expertise_weighted,
@@ -39,6 +40,7 @@ class _StubLLMClient:
         )
         usage = LLMUsage(
             model=self.model,
+            calls=1,
             prompt_tokens=10,
             completion_tokens=5,
             total_tokens=15,
@@ -88,7 +90,7 @@ class TestEditorialStrategies(unittest.TestCase):
         self.assertEqual(result.recommendation, EditorialOutcome.NEEDS_ADDITIONAL_REVIEW)
         self.assertAlmostEqual(result.score, 0.5)
 
-    def test_three_reviewers_required(self):
+    def test_review_count_must_match_reviewer_count(self):
         invalid = self.case.model_dump()
         invalid["reviewers"] = invalid["reviewers"][:2]
         with self.assertRaises(ValueError):
@@ -138,19 +140,18 @@ class TestEditorialStrategies(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmpdir:
             runs_dir = Path(tmpdir)
-            with patch("peer_review.service.save_run", side_effect=lambda run: save_run(run, runs_dir=runs_dir)):
-                run = run_e2_experiment(
-                    case_id="case_001",
-                    review_source="fixture",
-                    strategies=[
-                        DecisionStrategy.MAJORITY,
-                        DecisionStrategy.EXPERTISE_WEIGHTED,
-                    ],
-                )
+            run = run_e2_experiment(
+                case_id="case_001",
+                review_source="fixture",
+                strategies=[
+                    DecisionStrategy.MAJORITY,
+                    DecisionStrategy.EXPERTISE_WEIGHTED,
+                ],
+                runs_dir=runs_dir,
+            )
             loaded = load_run(run.run_id, runs_dir=runs_dir)
-            self.assertIsNotNone(loaded)
             self.assertEqual(loaded.run_id, run.run_id)
-            self.assertEqual(loaded.status, "completed")
+            self.assertEqual(loaded.status, RunStatus.FINISHED)
             by_strat = {r.strategy: r for r in loaded.results}
             self.assertFalse(by_strat[DecisionStrategy.MAJORITY].correct)
             self.assertTrue(by_strat[DecisionStrategy.EXPERTISE_WEIGHTED].correct)

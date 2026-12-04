@@ -1,0 +1,77 @@
+{
+  "paper": {
+    "id": "paper_007",
+    "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+    "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
+    "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
+    "version": 1,
+    "topics": [
+      "hci",
+      "statistics"
+    ]
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert statystyki",
+      "expertise": 0.9,
+      "criticality": 0.85
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.55,
+      "criticality": 0.5
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.3,
+      "criticality": 0.4
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_007",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+          "severity": 5
+        }
+      ],
+      "justification": "Przy 20 testach pojedyncze p=0.048 jest oczekiwane czysto losowo."
+    },
+    {
+      "paper_id": "paper_007",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+          "severity": 4
+        }
+      ],
+      "justification": "Selektywne raportowanie podważa wiarygodność wniosków."
+    },
+    {
+      "paper_id": "paper_007",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+          "severity": 3
+        }
+      ],
+      "justification": "Zbyt słabe dowody na tak mocną tezę w abstrakcie."
+    }
+  ],
+  "expected_decision": "reject",
+  "known_issues": [
+    "Brak korekty na wielokrotne porównania przy 20 testach statystycznych (p-hacking).",
+    "Selektywne raportowanie: ukrycie 19 nieistotnych wyników i wyeksponowanie pojedynczego p=0.048."
+  ],
+  "source": "synthetic"
+}

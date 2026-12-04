@@ -1,0 +1,77 @@
+{
+  "paper": {
+    "id": "paper_005",
+    "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+    "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
+    "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
+    "version": 1,
+    "topics": [
+      "health",
+      "methodology"
+    ]
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert analizy przyczynowej",
+      "expertise": 0.85,
+      "criticality": 0.8
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.55,
+      "criticality": 0.55
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.2,
+      "criticality": 0.2
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_005",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+          "severity": 5
+        },
+        {
+          "description": "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+          "severity": 4
+        }
+      ],
+      "justification": "Projekt badania nie pozwala na wnioskowanie przyczynowe."
+    },
+    {
+      "paper_id": "paper_005",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+          "severity": 4
+        }
+      ],
+      "justification": "Zbyt poważne czynniki zakłócające bez kontroli."
+    },
+    {
+      "paper_id": "paper_005",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Ciekawy przykład z realnej firmy i pozytywny wynik 18%."
+    }
+  ],
+  "expected_decision": "reject",
+  "known_issues": [
+    "Brak grupy kontrolnej — projekt typu pre/post nie uzasadnia wnioskowania przyczynowego.",
+    "Silne zmienne zakłócające: sezonowość zachorowań (zima vs wiosna) oraz równoczesne wprowadzenie pracy hybrydowej.",
+    "Niska adopcja interwencji (tylko 34 ze 120 pracowników korzystało z aplikacji)."
+  ],
+  "source": "synthetic"
+}

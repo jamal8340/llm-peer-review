@@ -17,14 +17,20 @@ Projekt podzielony jest na trzy etapy badawcze:
 - **E2 – Editorial Strategy Optimization:** porównanie strategii podejmowania decyzji redakcyjnych na tym samym zestawie recenzji (warianty R1–R4).
 - **E3 – Joint Strategy Optimization:** wspólna optymalizacja strategii autora i redakcji (kombinacje A×R) oraz analiza stabilności i kosztów.
 
-## Aktualny status realizacji
+## Aktualny zakres (E2)
 
-- **E2 (zrealizowany):** pełny przepływ eksperymentu E2 z czterema strategiami redakcyjnymi **R1–R4**, obsługą dwóch źródeł recenzji (**`fixture`** oraz **`llm`**), zamrażaniem jednego zestawu 3 recenzji dla sprawiedliwego porównania strategii, zapisem przebiegów (`ExperimentRun`) do JSON oraz interfejsem webowym w Reactcie.
-- **E1 i E3 (kolejne etapy):** zaplanowane do implementacji po rozbudowie zbioru przypadków testowych.
+Obecna wersja koncentruje się na eksperymencie **E2**. Dostępne są cztery strategie redakcyjne:
+
+- **R1 – Majority-Based:** głosowanie większościowe (przy remisie `needs_additional_review`);
+- **R2 – Expertise-Weighted:** głosowanie ważone ekspertyzą recenzentów;
+- **R3 – Reviewer Discussion:** wielorundowa dyskusja z zanonimizowanymi recenzjami i opcjonalną moderacją;
+- **R4 – Adaptive Editorial:** szybka ścieżka przy jednomyślności, eskalacja do `EditorAgent` (lub duetu `AssociateEditorAgent` + `EditorInChiefAgent`) przy rozbieżności.
+
+Repozytorium zawiera osiem syntetycznych przypadków (`case_001.json` – `case_008.json`), obsługuje tryby `fixture` (gotowe recenzje) oraz `llm` (generowanie recenzji przez Groq), a także panel inspekcji przypadków (`ReviewInspector.jsx`) i podsumowania przebiegów.
 
 ## Stos technologiczny
 
-- **Backend:** Python 3.11+, FastAPI, Pydantic v2, Pydantic Settings, Uvicorn, Groq SDK, HTTPX
+- **Backend:** Python 3.11 / 3.12, FastAPI, Pydantic v2, Pydantic Settings, Uvicorn, Groq SDK, HTTPX
 - **Frontend:** React 18, Vite, Tailwind CSS, React Router
 
 ## Struktura katalogów
@@ -34,22 +40,27 @@ llm-peer-review/
 ├── backend/
 │   ├── api/                # Aplikacja FastAPI (main.py) i router /api/peer-review (peer_review.py)
 │   ├── data/
-│   │   ├── cases/          # Przypadki testowe JSON (np. case_001.json)
+│   │   ├── cases/          # Przypadki testowe JSON (case_001.json – case_008.json)
 │   │   └── runs/           # Zapisywane wyniki eksperymentów ({run_id}.json, ignorowane w Git)
 │   ├── peer_review/
-│   │   ├── agents/         # ReviewerAgent (R3/LLM) oraz EditorAgent (R4)
-│   │   ├── strategies/     # Strategie redakcyjne R1–R4 (editorial.py)
+│   │   ├── agents/         # ReviewerAgent, EditorAgent, AssociateEditorAgent, EditorInChiefAgent
+│   │   ├── strategies/     # Strategie redakcyjne R1–R4 (editorial.py) i dobór recenzentów
+│   │   ├── discussion.py   # Metryki i scenariusze dyskusji R3
+│   │   ├── evaluation.py   # Ewaluacja decyzji i podsumowania przebiegów
+│   │   ├── fixtures.py     # Ładowanie przypadków testowych
 │   │   ├── llm_client.py   # Klient Groq z retry i pomiarem czasu/tokenów
 │   │   ├── models.py       # Modele Pydantic i enumy
 │   │   ├── service.py      # Orkiestracja eksperymentu E2
-│   │   └── storage.py      # Odczyt przypadków oraz zapis/odczyt przebiegów
-│   ├── tests/              # Testy jednostkowe (unittest)
+│   │   └── storage.py      # Zapis/odczyt przebiegów
+│   ├── tests/              # Testy jednostkowe i integracyjne
 │   ├── config.py           # Konfiguracja ładowana z backend/.env
 │   ├── main.py             # Punkt startowy Uvicorn (port 8000)
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── requirements-dev.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── pages/PeerReview.jsx  # Panel porównania strategii R1–R4 i podgląd recenzji
+│   │   ├── pages/PeerReview.jsx       # Panel porównania strategii R1–R4 i podsumowań
+│   │   ├── pages/ReviewInspector.jsx  # Podgląd przypadków testowych
 │   │   ├── App.jsx
 │   │   ├── main.jsx
 │   │   └── index.css
@@ -66,7 +77,7 @@ llm-peer-review/
 
 ### 1. Zmienne środowiskowe (`backend/.env`)
 
-Skopiuj plik przykładowy i uzupełnij klucz API Groq (wymagany w trybie `llm`, w strategii R3 oraz w R4 przy braku pełnej zgodności recenzentów):
+Skopiuj plik przykładowy i uzupełnij klucz API Groq (wymagany w trybie `llm`, w R3 oraz przy eskalacji R4):
 
 ```bash
 cp backend/.env.example backend/.env
@@ -84,17 +95,14 @@ GROQ_MODEL=llama-3.1-8b-instant
 - **Windows:** uruchom `start.bat`
 - **Linux / macOS:** uruchom `./start.sh`
 
-Aplikacja będzie dostępna pod adresami:
-- Frontend: `http://localhost:5173`
-- Backend API / Swagger UI: `http://localhost:8000/docs`
-
-### 3. Uruchomienie ręczne
+### 3. Uruchomienie ręczne i testy
 
 **Backend:**
 
 ```bash
 cd backend
-pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
 python main.py
 ```
 
@@ -102,15 +110,9 @@ python main.py
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Opcjonalnie można wskazać inny adres API przez zmienną środowiskową `VITE_API_URL` (domyślnie `http://localhost:8000`).
-
-### 4. Testy backendu
-
-```bash
-cd backend
-python -m unittest discover -s tests -v
-```
+Ekran Peer Review: `http://localhost:5173/peer-review`. API docs: `http://localhost:8000/docs`.
+Opcjonalnie można wskazać inny adres API przez `VITE_API_URL` (domyślnie `http://localhost:8000`).

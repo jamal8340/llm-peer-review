@@ -1,66 +1,58 @@
 import json
 import re
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
 
-from peer_review.models import ExperimentRun, ReviewCase
+from peer_review.models import ExperimentRun
 
-CASES_DIR = Path(__file__).resolve().parent.parent / "data" / "cases"
 RUNS_DIR = Path(__file__).resolve().parent.parent / "data" / "runs"
-_SAFE_ID_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
+_SAFE_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
 
 
-def _validate_id(value: str, label: str) -> str:
-    if not _SAFE_ID_RE.match(value):
-        raise ValueError(f"Invalid {label}: {value}")
-    return value
+def _validate_run_id(run_id: str) -> None:
+    if not run_id or not _SAFE_ID_PATTERN.match(run_id):
+        raise ValueError(f"Nieprawidłowy identyfikator run_id: {run_id!r}")
 
 
-def list_cases(cases_dir: Path | None = None) -> list[dict[str, Any]]:
-    directory = cases_dir or CASES_DIR
-    if not directory.is_dir():
-        return []
-    cases: list[dict[str, Any]] = []
-    for path in sorted(directory.glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        case = ReviewCase.model_validate(data)
-        cases.append({
-            "case_id": path.stem,
-            "paper_id": case.paper.id,
-            "title": case.paper.title,
-            "expected_decision": case.expected_decision.value,
-            "reviewers_count": len(case.reviewers),
-        })
-    return cases
+def generate_run_id(case_id: str) -> str:
+    if not case_id or not _SAFE_ID_PATTERN.match(case_id):
+        raise ValueError(f"Nieprawidłowy identyfikator case_id: {case_id!r}")
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    suffix = uuid.uuid4().hex[:8]
+    return f"{case_id}_{timestamp}_{suffix}"
 
 
-def load_case(case_id: str, cases_dir: Path | None = None) -> ReviewCase:
-    _validate_id(case_id, "case_id")
-    directory = cases_dir or CASES_DIR
-    path = directory / f"{case_id}.json"
-    if not path.is_file():
-        raise FileNotFoundError(f"Case '{case_id}' not found")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return ReviewCase.model_validate(data)
+def save_run(run: ExperimentRun, runs_dir: Path = RUNS_DIR) -> Path:
+    _validate_run_id(run.run_id)
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    run_path = runs_dir / f"{run.run_id}.json"
+
+    with run_path.open("w", encoding="utf-8") as file:
+        json.dump(run.model_dump(mode="json"), file, indent=2, ensure_ascii=False)
+
+    return run_path
 
 
-def save_run(run: ExperimentRun, runs_dir: Path | None = None) -> Path:
-    _validate_id(run.run_id, "run_id")
-    directory = runs_dir or RUNS_DIR
-    directory.mkdir(parents=True, exist_ok=True)
-    path = directory / f"{run.run_id}.json"
-    path.write_text(
-        json.dumps(run.model_dump(mode="json"), indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
-    return path
+def load_run(run_id: str, runs_dir: Path = RUNS_DIR) -> ExperimentRun:
+    _validate_run_id(run_id)
+    run_path = runs_dir / f"{run_id}.json"
 
+    if not run_path.is_file():
+        raise FileNotFoundError(f"Nie znaleziono zapisanego przebiegu: {run_id}")
 
-def load_run(run_id: str, runs_dir: Path | None = None) -> ExperimentRun | None:
-    _validate_id(run_id, "run_id")
-    directory = runs_dir or RUNS_DIR
-    path = directory / f"{run_id}.json"
-    if not path.is_file():
-        return None
-    data = json.loads(path.read_text(encoding="utf-8"))
+    with run_path.open("r", encoding="utf-8") as file:
+        data = json.load(file)
+
     return ExperimentRun.model_validate(data)
+
+
+def list_runs(runs_dir: Path = RUNS_DIR) -> list[str]:
+    if not runs_dir.is_dir():
+        return []
+    files = sorted(
+        (p for p in runs_dir.glob("*.json") if p.is_file()),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    return [p.stem for p in files]

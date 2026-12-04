@@ -1,0 +1,72 @@
+{
+  "paper": {
+    "id": "paper_003",
+    "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+    "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+    "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+    "version": 1,
+    "topics": [
+      "medicine",
+      "statistics"
+    ]
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert ML i biostatystyki",
+      "expertise": 0.95,
+      "criticality": 0.85
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.4,
+      "criticality": 0.35
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.25,
+      "criticality": 0.2
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+          "severity": 5
+        },
+        {
+          "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+          "severity": 4
+        }
+      ],
+      "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+    },
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+    },
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Bardzo wysokie metryki i prosty opis metody."
+    }
+  ],
+  "expected_decision": "reject",
+  "known_issues": [
+    "Wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech zostały wykonane na całym zbiorze przed podziałem train/test.",
+    "Brak walidacji krzyżowej oraz porównania z baseline'ami.",
+    "Nieuprawniony wniosek o gotowości do wdrożenia klinicznego bez walidacji zewnętrznej."
+  ],
+  "source": "synthetic"
+}

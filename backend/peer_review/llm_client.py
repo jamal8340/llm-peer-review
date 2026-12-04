@@ -2,11 +2,11 @@ import json
 import time
 from typing import TypeVar
 
-from groq import Groq
 from pydantic import BaseModel, ValidationError
 
 from config import settings
 from peer_review.models import LLMUsage
+
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -17,12 +17,16 @@ class LLMClientError(RuntimeError):
 
 def sum_llm_usage(usages: list[LLMUsage], model: str = "") -> LLMUsage:
     """Aggregate multiple LLMUsage records into a single summary."""
-    resolved_model = model or next((u.model for u in usages if u.model), settings.groq_model)
+    resolved_model = model or next((u.model for u in usages if u.model), "")
+    prompt_tokens = sum(u.prompt_tokens for u in usages)
+    completion_tokens = sum(u.completion_tokens for u in usages)
+    total_tokens = sum(u.total_tokens for u in usages) or (prompt_tokens + completion_tokens)
     return LLMUsage(
         model=resolved_model,
-        prompt_tokens=sum(u.prompt_tokens for u in usages),
-        completion_tokens=sum(u.completion_tokens for u in usages),
-        total_tokens=sum(u.total_tokens for u in usages),
+        calls=sum(u.calls for u in usages),
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        total_tokens=total_tokens,
         duration_ms=round(sum(u.duration_ms for u in usages), 2),
     )
 
@@ -52,7 +56,10 @@ class LLMClient:
         if not resolved_key or resolved_key == "your_groq_api_key_here":
             raise ValueError("Brak GROQ_API_KEY w backend/.env")
 
+        from groq import Groq
+
         self.model = model or settings.groq_model
+        self.timeout = timeout
         self.client = Groq(api_key=resolved_key, timeout=timeout)
 
     def generate_structured(
@@ -70,6 +77,7 @@ class LLMClient:
             {"role": "user", "content": user_prompt},
         ]
 
+        total_calls = 0
         total_prompt_tokens = 0
         total_completion_tokens = 0
         total_tokens = 0
@@ -77,6 +85,7 @@ class LLMClient:
         last_error: Exception | None = None
 
         for attempt in range(max_retries + 1):
+            total_calls += 1
             try:
                 response = self.client.chat.completions.create(
                     model=self.model,
@@ -116,6 +125,7 @@ class LLMClient:
                 elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
                 return validated, LLMUsage(
                     model=self.model,
+                    calls=total_calls,
                     prompt_tokens=total_prompt_tokens,
                     completion_tokens=total_completion_tokens,
                     total_tokens=total_tokens,

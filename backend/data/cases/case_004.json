@@ -1,0 +1,69 @@
+{
+  "paper": {
+    "id": "paper_004",
+    "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+    "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+    "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
+    "version": 1,
+    "topics": [
+      "machine_learning",
+      "statistics"
+    ]
+  },
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert systemów LLM",
+      "expertise": 0.9,
+      "criticality": 0.7
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.6,
+      "criticality": 0.5
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Krytyczny junior",
+      "expertise": 0.3,
+      "criticality": 0.8
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_004",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Rzetelna, powtarzalna ewaluacja na wielu benchmarkach z raportowaniem wariancji i otwartym kodem."
+    },
+    {
+      "paper_id": "paper_004",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+          "severity": 2
+        }
+      ],
+      "justification": "Solidna analiza inżynierska i przydatne wyniki."
+    },
+    {
+      "paper_id": "paper_004",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+          "severity": 3
+        }
+      ],
+      "justification": "To tylko praca porównawcza, brak nowej metody."
+    }
+  ],
+  "expected_decision": "accept",
+  "known_issues": [],
+  "source": "synthetic"
+}
