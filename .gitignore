@@ -48,4 +48,5 @@ export_*.json
 
 
 # Generated data
-backend/data/runs/
+backend/data/runs/*.json
+!backend/data/runs/.gitkeep
