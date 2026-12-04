@@ -22,7 +22,7 @@
 **Cel:** Przetestować E2 (`R1–R4`) na zróżnicowanym zbiorze artykułów (nie tylko na 1 przypadku `reject`), dopisać brakujące testy i zebrać pierwsze realne dane porównawcze.
 
 ### Osoba A (Backend & API)
-- [ ] Dodać endpoint batchowego uruchamiania eksperymentu E2 na wszystkich przypadkach naraz (`POST /api/peer-review/runs/batch`) z wyborem `review_source` (`fixture` / `llm`) i powtórzeniami (`n_runs`).
+- [ ] Dodać endpoint batchowego uruchamiania eksperymentu E2 na wszystkich przypadkach naraz (`POST /api/peer-review/runs/batch`) z wyborem `review_source` (`fixture` / `llm`), powtórzeniami (`n_runs`) oraz kontrolą budżetu wywołań/tokenów Groq.
 - [ ] Upewnić się, że w trybie `llm` wygenerowane recenzje są zapisywane i mogą być ponownie użyte jako `fixture` (zero marnowania tokenów przy powtarzaniu porównań `R1–R4`).
 - [ ] Ujednolicić obsługę błędów API (czytelne kody `400`/`404`/`502` przy błędzie Groq lub walidacji schematu).
 
@@ -31,6 +31,7 @@
   - 3 przypadki `accept` (dobra metodologia, drobne uwagi lub brak błędów),
   - 3 przypadki `reject` (poważne wady metodologiczne, brak grupy kontrolnej, zła statystyka),
   - 2 przypadki sporne / graniczne (gdzie R1, R2, R3 i R4 mają szansę dać różne decyzje).
+- [ ] Rozbudować treści artykułów (obecnie krótkie, syntetyczne), niezależnie zweryfikować etykiety `expected_decision` i zarzuty `known_issues` oraz przeprowadzić porównania metod doboru recenzentów (`random`/`expertise`/`complementary`), scenariuszy R3 (`neutral_minority`/`dominant_minority`/`moderation`) i ścieżki `AE → EiC` na żywym LLM przy rozbieżnych opiniach.
 - [x] Zweryfikować izolację danych: upewnić się, że żaden prompt (`ReviewerAgent`, `EditorAgent`) nie dostaje pola `expected_decision` ani `known_issues`.
 - [x] Dopisać pełne testy jednostkowe w `backend/tests/`: testy dla `llm_client.py` (parsowanie błędnego JSON-a, retry), `EditorAgent` (R4 przy sporze), `ReviewerAgent.revise_review` (R3) oraz endpointów API.
 

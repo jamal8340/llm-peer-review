@@ -167,3 +167,35 @@ Wszystkie struktury danych i reguły walidacji oparte są na **Pydantic v2**:
 
 - **Backend (`backend/tests/` — 9 plików, 53 funkcje testowe):** `test_editorial.py`, `test_fixtures.py`, `test_storage.py`, `test_evaluation.py`, `test_integration.py`, `test_foundation.py`, `test_editorial_stage2.py`, `test_discussion_stage3.py`, `test_case_preview.py`. Uruchomienie w środowisku z `requirements-dev.txt`: `python -m pytest -q`.
 - **Frontend (`frontend/tests/reviewInspector.test.js`):** 3 testy jednostkowe `voteBreakdown`. Uruchomienie: `node --test tests/reviewInspector.test.js`.
+
+---
+
+## 9. Metryki, eksport CSV, protokoły testowe i ograniczenia metodologiczne
+
+### Definicje metryk i interpretacja wyników (`evaluation.py`, `discussion.py`)
+- **Statusy przebiegu:** `finished` oznacza powodzenie wszystkich wybranych strategii, `partial` – części, a `failed` – brak ukończonej strategii lub błąd przygotowania przebiegu. Błędy poszczególnych strategii zapisywane są w `strategy_errors`. API zwraca zapisany wynik również wtedy, gdy wszystkie strategie zawiodą — należy sprawdzać pole `status`.
+- **Podsumowania (`summarize_runs`):** uwzględniają ukończone strategie z przebiegów `finished` i `partial` oraz raportują `strategy_failures` (nieudana strategia nie jest automatycznie liczona jako błędna decyzja).
+- **Wskaźniki błędów:**
+  - `false_accept_rate` = błędne akceptacje / przypadki referencyjnie odrzucone (`expected_reject`),
+  - `false_reject_rate` = błędne odrzucenia / przypadki referencyjnie zaakceptowane (`expected_accept`),
+  - przy braku przypadków danej klasy wartość wynosi `null`; decyzje `needs_additional_review` są zliczane osobno (`unresolved_rate`), ale pozostają w mianownikach odpowiednich klas.
+- **Eksport CSV (`export_summary_csv`):** pola `calls`, `prompt_tokens`, `completion_tokens`, `duration_ms` dotyczą konkretnej strategii; `llm_duration_ms` to czas raportowany przez klienta LLM; pola `shared_review_*` to koszt wspólnego generowania recenzji powtarzany w wierszu każdej strategii tego samego przebiegu (**nie należy sumować powtarzanych kosztów wspólnych**). Starsze zapisy bez `review_usage` mają puste pola wspólnego kosztu.
+- **Miary dynamiki R3:** `stability`, `majority_alignment_rate` i `dominant_alignment` są **miarami opisowymi**, nie dowodem konformizmu ani przyczynowego wpływu. Brak uprawnionych obserwacji w mianowniku daje `null` (nie `0%`).
+
+### Protokół testu kontrolowanego dla dyskusji R3
+Dla porównania wpływu dominacji i moderacji na identycznych recenzjach początkowych:
+1. Uruchom tryb `fixture` na `case_001` lub `case_006`, zaznacz wyłącznie strategię `R3`, ustaw `discussion_rounds = 2` i `stop_on_stable = false`.
+2. Porównaj `discussion_scenario = "neutral_minority"` oraz `"dominant_minority"` z włączonym `expose_dominance = true` w obu wariantach.
+3. Powtórz parę uruchomień z `moderation = true`. (Każda runda R3 wywołuje LLM również w trybie `fixture`).
+
+### Zarejestrowany przebieg z żywym modelem LLM (01.12.2026)
+- **Źródło:** `peer_review_case_001_20261201T230621Z_5b15094a.json` (model `openai/gpt-oss-20b`, tryb `llm`, `case_001`, stały dobór 3 recenzentów, 1 runda R3 bez moderacji i sygnałów dominacji, status `finished`).
+- **Wynik decyzji:** wszystkie strategie R1–R4 zwróciły `REJECT` (4/4 zgodne ze wzorcem); wszyscy trzej recenzenci wykryli oba błędy referencyjne.
+- **Dynamika R3:** liczba zarzutów wzrosła z 17 (`Ekspert: 6`, `Ogólny: 6`, `Początkujący: 5`) do 19 (`Ekspert: 6`, `Ogólny: 8`, `Początkujący: 5`); 0 zmian głosów (`stability = 1.0`, `majority_alignment_rate = null`).
+- **Koszt i czas:** 6 wywołań LLM, 11 841 tokenów, 34,42 s (początkowe recenzje: 3 wywołania, 3 997 tokenów; R3: 3 wywołania, 7 844 tokeny / 30,31 s; R1/R2/R4 `fast_path`: 0 dodatkowych wywołań) — wobec wcześniejszego przebiegu: 7 wywołań, 14 239 tokenów, 51,67 s.
+
+### Ograniczenia metodologiczne i techniczne
+- Profile recenzentów (`expertise`, `topic_expertise`, `dominance`, `responsiveness`) są instrukcjami w prompcie / założeniami eksperymentalnymi, nie empirycznie zwalidowanymi kompetencjami modelu.
+- Rejestracja kosztów wywołań LLM przerwanych wyjątkiem może być niepełna; skróty `source_sha256` i parametry wspierają odtwarzalność konfiguracji, lecz nie gwarantują identycznych odpowiedzi stochastycznego LLM.
+- Pojedynczy przebieg (z pominięciem AE/EiC przez `fast_path` na krótkim syntetycznym artykule) nie stanowi podstawy do wniosków statystycznych ani dowodu skuteczności strategii.
+

@@ -111,8 +111,10 @@ python main.py
 ```bash
 cd frontend
 npm ci
+node --test tests/reviewInspector.test.js
 npm run dev
 ```
 
 Ekran Peer Review: `http://localhost:5173/peer-review`. API docs: `http://localhost:8000/docs`.
+Do szybkiego testu bez klucza API Groq wybierz tryb `fixture` oraz strategie `R1` i `R2` (R3 oraz eskalacja R4 wymagają klucza `GROQ_API_KEY` także w trybie `fixture`).
 Opcjonalnie można wskazać inny adres API przez `VITE_API_URL` (domyślnie `http://localhost:8000`).
