@@ -1,0 +1,687 @@
+{
+  "run_id": "e1_case_002_20261209T161426Z_128d24c1",
+  "experiment_type": "e1",
+  "case_id": "case_002",
+  "paper_id": "paper_002",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.619733+00:00",
+  "expected_decision": "accept",
+  "known_issues": [],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert metodologiczny",
+      "expertise": 0.9,
+      "criticality": 0.7,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.6,
+      "criticality": 0.5,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.35,
+      "criticality": 0.3,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_002",
+    "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+    "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+    "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.",
+    "version": 1,
+    "topics": [
+      "education",
+      "methodology"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_002",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+          "severity": 2,
+          "justification": ""
+        }
+      ],
+      "justification": "Poprawna randomizacja, odpowiednia moc statystyczna, ślepa ocena i rzetelne raportowanie wielkości efektu."
+    },
+    {
+      "paper_id": "paper_002",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Klarowna metodologia i praktyczna wartość wyników."
+    },
+    {
+      "paper_id": "paper_002",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Dobrze napisany artykuł z czytelnymi wynikami."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki. [Revised v2: clarified limitations and addressed 1 review points.]",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują..",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A1 Compliance: applied 1 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 1 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 1 raised points.",
+      "revision_notes": "A1 Compliance: applied 1 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Poprawna randomizacja, odpowiednia moc statystyczna, ślepa ocena i rzetelne raportowanie wielkości efektu."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Klarowna metodologia i praktyczna wartość wyników."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Dobrze napisany artykuł z czytelnymi wynikami."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 3,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": false,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 1.0,
+      "duration_ms": 0.15,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.\n\n--- Revision v2 (selective_revision) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 0 high-severity issues, deferred 1 minor points.",
+        "author_response": "We prioritized the 0 high-severity methodological issues (severity >= 4). Minor comments (1) were noted for future work."
+      },
+      "author_response": "We prioritized the 0 high-severity methodological issues (severity >= 4). Minor comments (1) were noted for future work.",
+      "revision_notes": "A2 Selective Revision: fixed 0 high-severity issues, deferred 1 minor points.",
+      "addressed_issues": [],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Poprawna randomizacja, odpowiednia moc statystyczna, ślepa ocena i rzetelne raportowanie wielkości efektu."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Klarowna metodologia i praktyczna wartość wyników."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Dobrze napisany artykuł z czytelnymi wynikami."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 0/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 3,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 2.0,
+      "avg_severity_v2": 2.0,
+      "decision_improved": false,
+      "resolved_issues_ratio": 0.0,
+      "revision_cost_score": 0.0,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.\n\n--- Revision v2 (evidence_rebuttal) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 0 core issues and rebutted 1 points.",
+        "author_response": "We resolved 0 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 1 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 0 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 1 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 0 core issues and rebutted 1 points.",
+      "addressed_issues": [],
+      "rebutted_issues": [
+        "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Poprawna randomizacja, odpowiednia moc statystyczna, ślepa ocena i rzetelne raportowanie wielkości efektu."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Klarowna metodologia i praktyczna wartość wyników."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Dobrze napisany artykuł z czytelnymi wynikami."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 3,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": false,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 0.4,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_002",
+        "title": "Skuteczność aktywnego uczenia w nauczaniu algorytmiki: badanie randomizowane",
+        "abstract": "Przeprowadzono dwusemestralne badanie randomizowane (N=240) oceniające wpływ sesji rozwiązywania problemów w parach na wyniki egzaminacyjne z algorytmiki.",
+        "content": "240 studentów informatyki przydzielono losowo do grupy eksperymentalnej (n=120, aktywne uczenie) oraz kontrolnej (n=120, tradycyjny wykład). Obie grupy miały ten sam zakres materiału i ślepo oceniany egzamin końcowy. Grupa eksperymentalna uzyskała istotnie wyższe wyniki (średnia 78.4% vs 70.1%, p < 0.001, d Cohena = 0.58, 95% CI [0.32, 0.84]). Autorzy omawiają ograniczenia, w tym pojedynczą uczelnię i brak pomiaru długoterminowej retencji po roku.\n\n--- Revision v2 (adaptive) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 0 high-impact fixes and 1 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 0 high-impact issues and rebutted 1 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 0 high-impact issues and rebutted 1 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 0 high-impact fixes and 1 evidence-based rebuttals.",
+      "addressed_issues": [],
+      "rebutted_issues": [
+        "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Badanie ograniczone do jednej uczelni, ale autorzy jawnie to opisują.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Poprawna randomizacja, odpowiednia moc statystyczna, ślepa ocena i rzetelne raportowanie wielkości efektu."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Klarowna metodologia i praktyczna wartość wyników."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Dobrze napisany artykuł z czytelnymi wynikami."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_002",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_002",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.85, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 3,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": false,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 0.4,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.61,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

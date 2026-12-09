@@ -174,3 +174,58 @@ Return ONLY your updated (or confirmed) review as JSON matching the required sch
             justification=parsed.justification,
         )
         return revised, usage
+
+    def re_review(
+        self,
+        paper_v1: Paper,
+        paper_v2: Paper,
+        own_review_v1: Review,
+        author_response: str,
+    ) -> tuple[Review, LLMUsage]:
+        """Re-evaluate a revised manuscript (v2) after reading the author's response."""
+        own_payload = {
+            "recommendation": own_review_v1.recommendation.value,
+            "justification": own_review_v1.justification,
+            "issues": [issue.model_dump(mode="json") for issue in own_review_v1.issues],
+        }
+
+        user_prompt = f"""
+You are conducting a second-round re-review of a revised scientific manuscript.
+Compare the original submission (v1) with the revised submission (v2) and evaluate the author's response/rebuttal.
+Update your recommendation and remaining issues based on whether the scientific weaknesses were genuinely resolved or convincingly rebutted with evidence.
+Do not accept superficial edits that fail to fix core methodological flaws.
+
+ORIGINAL PAPER (v1):
+TITLE: {paper_v1.title}
+ABSTRACT: {paper_v1.abstract}
+CONTENT: {paper_v1.content}
+
+YOUR ORIGINAL REVIEW (v1):
+{json.dumps(own_payload, ensure_ascii=False, indent=2)}
+
+AUTHOR RESPONSE / REBUTTAL:
+{author_response or "No author response provided."}
+
+REVISED PAPER (v2):
+TITLE: {paper_v2.title}
+ABSTRACT: {paper_v2.abstract}
+CONTENT: {paper_v2.content}
+
+Return ONLY your updated re-review as JSON matching the required schema.
+"""
+        parsed, usage = self.llm_client.generate_structured(
+            system_prompt=self._system_prompt(),
+            user_prompt=user_prompt,
+            schema=ReviewerOutput,
+            temperature=0.3,
+            max_tokens=1200,
+        )
+
+        updated = Review(
+            paper_id=paper_v2.id,
+            reviewer_id=self.profile.id,
+            recommendation=parsed.recommendation,
+            issues=parsed.issues,
+            justification=parsed.justification,
+        )
+        return updated, usage

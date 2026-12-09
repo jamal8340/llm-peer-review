@@ -308,3 +308,95 @@ def run_e2_experiment(
         )
         save_run(failed_run, runs_dir=runs_dir)
         raise
+
+
+def run_e2_batch(
+    case_ids: list[str] | None = None,
+    review_source: ReviewSource | Literal["fixture", "llm"] = ReviewSource.FIXTURE,
+    strategies: list[DecisionStrategy | str] | None = None,
+    n_runs: int = 1,
+    llm_client: LLMClient | None = None,
+    cases_dir: Path = CASES_DIR,
+    runs_dir: Path = RUNS_DIR,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """Run E2 across multiple cases (default: all cases) and return aggregated summary."""
+    if not 1 <= n_runs <= 5:
+        raise ValueError("n_runs must be 1..5")
+
+    if not case_ids:
+        resolved_ids = list(load_all_cases(cases_dir=cases_dir).keys())
+    else:
+        resolved_ids = list(dict.fromkeys(case_ids))
+
+    # Validate upfront
+    for cid in resolved_ids:
+        load_case(cid, cases_dir=cases_dir)
+
+    start_time = time.perf_counter()
+    runs: list[ExperimentRun] = []
+    per_run_rows: list[dict[str, Any]] = []
+
+    for cid in resolved_ids:
+        for rep in range(1, n_runs + 1):
+            run = run_e2_experiment(
+                case_id=cid,
+                review_source=review_source,
+                strategies=strategies,
+                llm_client=llm_client,
+                cases_dir=cases_dir,
+                runs_dir=runs_dir,
+                **kwargs,
+            )
+            runs.append(run)
+            per_run_rows.append({
+                "run_id": run.run_id,
+                "case_id": run.case_id,
+                "repetition": rep,
+                "expected_decision": run.expected_decision.value,
+                "status": run.status.value,
+                "total_tokens": run.usage.total_tokens,
+                "calls": run.usage.calls,
+                "total_duration_ms": run.total_duration_ms,
+                "strategies": {
+                    r.strategy.value: {
+                        "recommendation": r.recommendation.value,
+                        "correct": r.correct,
+                        "false_accept": r.false_accept,
+                        "false_reject": r.false_reject,
+                        "unresolved": r.unresolved,
+                        "score": r.score,
+                        "tokens": r.usage.total_tokens if r.usage else 0,
+                        "calls": r.usage.calls if r.usage else 0,
+                        "duration_ms": r.duration_ms,
+                    }
+                    for r in run.results
+                },
+            })
+
+    summary = summarize_runs(runs)
+    # Also compute per-strategy token/call totals
+    strategy_costs: dict[str, dict[str, float]] = {}
+    for run in runs:
+        for res in run.results:
+            key = res.strategy.value
+            bucket = strategy_costs.setdefault(key, {"calls": 0, "tokens": 0, "duration_ms": 0.0})
+            if res.usage:
+                bucket["calls"] += res.usage.calls
+                bucket["tokens"] += res.usage.total_tokens
+            bucket["duration_ms"] = round(bucket["duration_ms"] + res.duration_ms, 2)
+
+    for key, stats in summary["strategies"].items():
+        cost = strategy_costs.get(key, {"calls": 0, "tokens": 0, "duration_ms": 0.0})
+        stats["calls"] = cost["calls"]
+        stats["tokens"] = cost["tokens"]
+        stats["duration_ms"] = cost["duration_ms"]
+
+    return {
+        "case_ids": resolved_ids,
+        "n_runs": n_runs,
+        "review_source": review_source.value if isinstance(review_source, ReviewSource) else review_source,
+        "total_duration_ms": round((time.perf_counter() - start_time) * 1000, 2),
+        "summary": summary,
+        "runs": per_run_rows,
+    }

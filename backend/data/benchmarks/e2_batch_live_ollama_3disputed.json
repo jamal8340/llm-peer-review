@@ -1,0 +1,260 @@
+{
+  "case_ids": [
+    "case_001",
+    "case_003",
+    "case_006"
+  ],
+  "n_runs": 1,
+  "review_source": "fixture",
+  "total_duration_ms": 115632.98,
+  "summary": {
+    "total_runs": 3,
+    "completed_runs": 3,
+    "failed_runs": 0,
+    "partial_runs": 0,
+    "strategy_failures": {},
+    "strategies": {
+      "majority": {
+        "total": 3,
+        "correct": 0,
+        "false_accept": 2,
+        "false_reject": 1,
+        "unresolved": 0,
+        "expected_accept": 1,
+        "expected_reject": 2,
+        "accuracy": 0.0,
+        "false_accept_rate": 1.0,
+        "false_reject_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "calls": 0,
+        "tokens": 0,
+        "duration_ms": 0.0
+      },
+      "expertise_weighted": {
+        "total": 3,
+        "correct": 3,
+        "false_accept": 0,
+        "false_reject": 0,
+        "unresolved": 0,
+        "expected_accept": 1,
+        "expected_reject": 2,
+        "accuracy": 1.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "unresolved_rate": 0.0,
+        "calls": 0,
+        "tokens": 0,
+        "duration_ms": 0.02
+      },
+      "reviewer_discussion": {
+        "total": 3,
+        "correct": 2,
+        "false_accept": 0,
+        "false_reject": 1,
+        "unresolved": 0,
+        "expected_accept": 1,
+        "expected_reject": 2,
+        "accuracy": 0.6666666666666666,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "calls": 9,
+        "tokens": 9625,
+        "duration_ms": 53288.71
+      },
+      "adaptive_editorial": {
+        "total": 3,
+        "correct": 1,
+        "false_accept": 0,
+        "false_reject": 0,
+        "unresolved": 2,
+        "expected_accept": 1,
+        "expected_reject": 2,
+        "accuracy": 0.3333333333333333,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "unresolved_rate": 0.6666666666666666,
+        "calls": 12,
+        "tokens": 13025,
+        "duration_ms": 62319.48
+      }
+    },
+    "usage": {
+      "total_calls": 21,
+      "total_prompt_tokens": 19196,
+      "total_completion_tokens": 3454,
+      "total_tokens": 22650,
+      "avg_duration_ms": 38534.47666666666
+    }
+  },
+  "runs": [
+    {
+      "run_id": "case_001_20261209T161230Z_2ddf3065",
+      "case_id": "case_001",
+      "repetition": 1,
+      "expected_decision": "reject",
+      "status": "finished",
+      "total_tokens": 5938,
+      "calls": 7,
+      "total_duration_ms": 35315.52,
+      "strategies": {
+        "majority": {
+          "recommendation": "accept",
+          "correct": false,
+          "false_accept": true,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.6666666666666666,
+          "tokens": 0,
+          "calls": 0,
+          "duration_ms": 0.0
+        },
+        "expertise_weighted": {
+          "recommendation": "reject",
+          "correct": true,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.4705882352941177,
+          "tokens": 0,
+          "calls": 0,
+          "duration_ms": 0.0
+        },
+        "reviewer_discussion": {
+          "recommendation": "reject",
+          "correct": true,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.0,
+          "tokens": 2486,
+          "calls": 3,
+          "duration_ms": 16343.53
+        },
+        "adaptive_editorial": {
+          "recommendation": "needs_additional_review",
+          "correct": false,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": true,
+          "score": 0.4,
+          "tokens": 3452,
+          "calls": 4,
+          "duration_ms": 18969.48
+        }
+      }
+    },
+    {
+      "run_id": "case_003_20261209T161306Z_c41b1b78",
+      "case_id": "case_003",
+      "repetition": 1,
+      "expected_decision": "reject",
+      "status": "finished",
+      "total_tokens": 8454,
+      "calls": 7,
+      "total_duration_ms": 42847.65,
+      "strategies": {
+        "majority": {
+          "recommendation": "accept",
+          "correct": false,
+          "false_accept": true,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.6666666666666666,
+          "tokens": 0,
+          "calls": 0,
+          "duration_ms": 0.0
+        },
+        "expertise_weighted": {
+          "recommendation": "reject",
+          "correct": true,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.40625,
+          "tokens": 0,
+          "calls": 0,
+          "duration_ms": 0.01
+        },
+        "reviewer_discussion": {
+          "recommendation": "reject",
+          "correct": true,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.0,
+          "tokens": 3614,
+          "calls": 3,
+          "duration_ms": 20250.11
+        },
+        "adaptive_editorial": {
+          "recommendation": "needs_additional_review",
+          "correct": false,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": true,
+          "score": 0.4,
+          "tokens": 4840,
+          "calls": 4,
+          "duration_ms": 22594.73
+        }
+      }
+    },
+    {
+      "run_id": "case_006_20261209T161349Z_a8b5c714",
+      "case_id": "case_006",
+      "repetition": 1,
+      "expected_decision": "accept",
+      "status": "finished",
+      "total_tokens": 8258,
+      "calls": 7,
+      "total_duration_ms": 37454.13,
+      "strategies": {
+        "majority": {
+          "recommendation": "reject",
+          "correct": false,
+          "false_accept": false,
+          "false_reject": true,
+          "unresolved": false,
+          "score": 0.3333333333333333,
+          "tokens": 0,
+          "calls": 0,
+          "duration_ms": 0.0
+        },
+        "expertise_weighted": {
+          "recommendation": "accept",
+          "correct": true,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.5294117647058824,
+          "tokens": 0,
+          "calls": 0,
+          "duration_ms": 0.01
+        },
+        "reviewer_discussion": {
+          "recommendation": "reject",
+          "correct": false,
+          "false_accept": false,
+          "false_reject": true,
+          "unresolved": false,
+          "score": 0.4705882352941177,
+          "tokens": 3525,
+          "calls": 3,
+          "duration_ms": 16695.07
+        },
+        "adaptive_editorial": {
+          "recommendation": "accept",
+          "correct": true,
+          "false_accept": false,
+          "false_reject": false,
+          "unresolved": false,
+          "score": 0.85,
+          "tokens": 4733,
+          "calls": 4,
+          "duration_ms": 20755.27
+        }
+      }
+    }
+  ]
+}

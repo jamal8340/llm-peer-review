@@ -1,0 +1,271 @@
+{
+  "run_id": "case_003_20261209T161230Z_f6517ec6",
+  "case_id": "case_003",
+  "paper_id": "paper_003",
+  "review_source": "fixture",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:12:30.890312+00:00",
+  "expected_decision": "reject",
+  "known_issues": [
+    "Wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech zostały wykonane na całym zbiorze przed podziałem train/test.",
+    "Brak walidacji krzyżowej oraz porównania z baseline'ami.",
+    "Nieuprawniony wniosek o gotowości do wdrożenia klinicznego bez walidacji zewnętrznej."
+  ],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert ML i biostatystyki",
+      "expertise": 0.95,
+      "criticality": 0.85,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.4,
+      "criticality": 0.35,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.25,
+      "criticality": 0.2,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+          "severity": 5,
+          "justification": ""
+        },
+        {
+          "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+          "severity": 4,
+          "justification": ""
+        }
+      ],
+      "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+    },
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+    },
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Bardzo wysokie metryki i prosty opis metody."
+    }
+  ],
+  "decisions": [
+    {
+      "paper_id": "paper_003",
+      "strategy": "majority",
+      "recommendation": "accept",
+      "justification": "Majority vote: ACCEPT=2, REJECT=1",
+      "score": 0.6666666666666666,
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    },
+    {
+      "paper_id": "paper_003",
+      "strategy": "expertise_weighted",
+      "recommendation": "reject",
+      "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+      "score": 0.40625,
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    }
+  ],
+  "evaluations": [
+    {
+      "strategy": "majority",
+      "decision": "accept",
+      "expected_decision": "reject",
+      "correct": false,
+      "false_accept": true,
+      "false_reject": false,
+      "unresolved": false
+    },
+    {
+      "strategy": "expertise_weighted",
+      "decision": "reject",
+      "expected_decision": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false
+    }
+  ],
+  "results": [
+    {
+      "strategy": "majority",
+      "recommendation": "accept",
+      "correct": false,
+      "false_accept": true,
+      "false_reject": false,
+      "unresolved": false,
+      "score": 0.6666666666666666,
+      "justification": "Majority vote: ACCEPT=2, REJECT=1",
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    },
+    {
+      "strategy": "expertise_weighted",
+      "recommendation": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false,
+      "score": 0.40625,
+      "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    }
+  ],
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.92,
+  "error": null,
+  "strategy_errors": {},
+  "configuration": {
+    "strategies": [
+      "majority",
+      "expertise_weighted"
+    ],
+    "review_source": "fixture",
+    "reviewer_count": 3,
+    "reviewer_selection": "fixed",
+    "selection_seed": 0,
+    "selection_trace": [],
+    "candidate_pool": [],
+    "discussion_rounds": 1,
+    "stop_on_stable": false,
+    "moderation": false,
+    "expose_dominance": false,
+    "discussion_scenario": "natural",
+    "dual_editor": false,
+    "max_extra_reviews": 1,
+    "configured_model": "llama-3.1-8b-instant",
+    "llm_parameters": {
+      "review": {
+        "temperature": 0.4,
+        "max_tokens": 1200
+      },
+      "discussion": {
+        "temperature": 0.3,
+        "max_tokens": 1200
+      },
+      "editor": {
+        "temperature": 0.2,
+        "max_tokens": 1000
+      },
+      "max_retries": 2,
+      "timeout_seconds": 60.0
+    },
+    "source_sha256": {
+      "agents/reviewer.py": "ca25d97bc2f832847f52cccddae24537e0c2417dee3cab187b0f1c570e4fd72f",
+      "agents/editor.py": "f4986a3c850ffa7ec978cf031015ee21751401170dcfc0c2bfaf08b413d7eb73",
+      "strategies/editorial.py": "8d9976fba34aafc600e745c6771890a992065e6b0b67ec27c5b2aaaf18185a15",
+      "llm_client.py": "8e274fac94f8f9ebe0af9b9c7d9111c86afafe5e32801ec972a72ff955afc208",
+      "models.py": "18c44882358ad119702bdaa8c55f3cfd45ca13ecfa0edda5d018d122adde6a7e",
+      "evaluation.py": "252ce983f4b157f865fad8c17e3c3648e62954222b491301a66dc62ade33db6b",
+      "service.py": "2fa9aa02dc17d5c1dcacdc622d7f13e0785422abb4a06ca37dd663cb830017f6",
+      "agents/associate_editor.py": "6d8c55e4cb53001491437fa66fcee961351bdfbe293767f512984018a0c75c4e",
+      "agents/editor_in_chief.py": "8fc2f67f2dcce3da229b0e1b73ea1190c05cb98e0830b0549710c8d0e71252c1",
+      "strategies/reviewer_selection.py": "87603da9495501df6d44d8d02f2ceb64a82803347c8b4d50bf6bc6e0332f6695",
+      "discussion.py": "9203a1fc62afefb183cbf09f148195fea17812be3cc0359201a706a2ab69caed"
+    }
+  },
+  "paper_snapshot": {
+    "id": "paper_003",
+    "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+    "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+    "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+    "version": 1,
+    "topics": [
+      "medicine",
+      "statistics"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "review_usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  }
+}

@@ -41,6 +41,7 @@ export default function PeerReview() {
   const [selectedStrategies, setSelectedStrategies] = useState(ALL_STRATEGIES)
   const [lookupRunId, setLookupRunId] = useState('')
   const [result, setResult] = useState(null)
+  const [batchResult, setBatchResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [casePreview, setCasePreview] = useState(null)
@@ -148,6 +149,66 @@ export default function PeerReview() {
     } finally {
       setLoading(false)
     }
+  }
+
+  async function runBatchExperiment() {
+    if (selectedStrategies.length === 0) {
+      setError('Wybierz co najmniej jedną strategię.')
+      return
+    }
+
+    setLoading(true)
+    setError(null)
+    setBatchResult(null)
+
+    try {
+      const response = await fetch(`${API_URL}/api/peer-review/runs/batch`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          review_source: reviewSource,
+          strategies: selectedStrategies,
+          n_runs: 1,
+          reviewer_selection: reviewSource === 'fixture' ? 'fixed' : selection,
+          reviewer_count: reviewerCount,
+          selection_seed: seed,
+          dual_editor: dualEditor,
+          max_extra_reviews: extraLimit,
+          discussion_rounds: rounds,
+          stop_on_stable: stable,
+          moderation: moderate,
+          expose_dominance: dominance,
+          discussion_scenario: scenario,
+        }),
+      })
+      if (!response.ok) {
+        const message = await response.text()
+        throw new Error(`Błąd HTTP ${response.status}: ${message}`)
+      }
+      const data = await response.json()
+      setBatchResult(data)
+      setHistoryVersion(v => v + 1)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  function downloadBatchCsv() {
+    if (!batchResult?.summary?.strategies) return
+    const headers = ['strategy', 'total', 'correct', 'accuracy', 'false_accept', 'false_reject', 'unresolved', 'calls', 'tokens', 'duration_ms']
+    const rows = Object.entries(batchResult.summary.strategies).map(([strat, s]) =>
+      [strat, s.total, s.correct, s.accuracy, s.false_accept, s.false_reject, s.unresolved, s.calls ?? 0, s.tokens ?? 0, s.duration_ms ?? 0].join(',')
+    )
+    const csv = [headers.join(','), ...rows].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `e2_batch_${batchResult.review_source}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
   }
 
   async function fetchSavedRun(e) {
@@ -303,13 +364,23 @@ export default function PeerReview() {
               </div>
             </div>
 
-            <button
-              onClick={runExperiment}
-              disabled={loading}
-              className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-sm transition-colors"
-            >
-              {loading ? 'Uruchamianie...' : '▶ Uruchom eksperyment'}
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={runExperiment}
+                disabled={loading}
+                className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-sm transition-colors"
+              >
+                {loading ? 'Uruchamianie...' : '▶ Uruchom eksperyment'}
+              </button>
+              <button
+                type="button"
+                onClick={runBatchExperiment}
+                disabled={loading}
+                className="px-5 py-2.5 rounded-lg border border-indigo-500/60 bg-indigo-500/15 hover:bg-indigo-500/25 disabled:opacity-50 text-indigo-200 font-semibold text-sm transition-colors"
+              >
+                {loading ? 'Uruchamianie batcha...' : `⚡ Batch E2 (wszystkie ${cases.length || 8} przypadków)`}
+              </button>
+            </div>
           </div>
 
           <form
@@ -354,6 +425,100 @@ export default function PeerReview() {
           <div className="rounded-xl border border-red-500 p-4 text-red-400">
             <strong>Wystąpił błąd:</strong>
             <p className="mt-1 text-sm">{error}</p>
+          </div>
+        )}
+
+        {batchResult && (
+          <div className="rounded-xl border border-indigo-500/40 bg-surface p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold">
+                  Zbiorcze wyniki Batch E2 ({batchResult.case_ids?.length || 0} przypadków · tryb: {batchResult.review_source})
+                </h2>
+                <p className="text-xs text-text-dim mt-0.5 font-mono">
+                  Przebiegi: {batchResult.summary?.total_runs} (OK: {batchResult.summary?.completed_runs}, Partial: {batchResult.summary?.partial_runs}, Failed: {batchResult.summary?.failed_runs}) · Czas: {batchResult.total_duration_ms} ms · Tokeny łącznie: {batchResult.summary?.usage?.total_tokens ?? 0}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={downloadBatchCsv}
+                className="px-3 py-1.5 rounded-lg border border-border bg-bg hover:bg-surface text-xs font-medium"
+              >
+                ↓ Eksportuj tabelę CSV
+              </button>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-border text-left text-xs text-text-dim">
+                    <th className="py-2 pr-3">Strategia</th>
+                    <th className="py-2 pr-3">Trafność</th>
+                    <th className="py-2 pr-3">Poprawne</th>
+                    <th className="py-2 pr-3">False Accept</th>
+                    <th className="py-2 pr-3">False Reject</th>
+                    <th className="py-2 pr-3">Unresolved</th>
+                    <th className="py-2 pr-3">Wywołania / Tokeny</th>
+                    <th className="py-2">Czas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(batchResult.summary?.strategies || {}).map(([strat, s]) => (
+                    <tr key={strat} className="border-b border-border/60">
+                      <td className="py-2 pr-3 font-medium">{STRATEGY_META[strat]?.label || strat}</td>
+                      <td className="py-2 pr-3 font-mono font-semibold text-emerald-300">
+                        {(Number(s.accuracy || 0) * 100).toFixed(1)}%
+                      </td>
+                      <td className="py-2 pr-3 font-mono text-xs">{s.correct}/{s.total}</td>
+                      <td className="py-2 pr-3 font-mono text-xs text-rose-300">{s.false_accept}</td>
+                      <td className="py-2 pr-3 font-mono text-xs text-amber-300">{s.false_reject}</td>
+                      <td className="py-2 pr-3 font-mono text-xs">{s.unresolved}</td>
+                      <td className="py-2 pr-3 font-mono text-xs">{s.calls ?? 0} / {s.tokens ?? 0} tok</td>
+                      <td className="py-2 font-mono text-xs">{Number(s.duration_ms || 0).toFixed(1)} ms</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="overflow-x-auto">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-text-dim mb-2">
+                Rozbicie per przypadek
+              </h3>
+              <table className="w-full text-xs border-collapse font-mono">
+                <thead>
+                  <tr className="border-b border-border text-left text-text-dim">
+                    <th className="py-1.5 pr-3">Case</th>
+                    <th className="py-1.5 pr-3">Wzorzec</th>
+                    {Object.keys(batchResult.summary?.strategies || {}).map((strat) => (
+                      <th key={strat} className="py-1.5 pr-3">{STRATEGY_META[strat]?.code || strat}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {(batchResult.runs || []).map((row) => (
+                    <tr key={row.run_id} className="border-b border-border/40">
+                      <td className="py-1.5 pr-3">{row.case_id}</td>
+                      <td className="py-1.5 pr-3 uppercase">{row.expected_decision}</td>
+                      {Object.keys(batchResult.summary?.strategies || {}).map((strat) => {
+                        const cell = row.strategies?.[strat]
+                        if (!cell) return <td key={strat} className="py-1.5 pr-3 text-text-dim">—</td>
+                        return (
+                          <td
+                            key={strat}
+                            className={`py-1.5 pr-3 ${
+                              cell.correct ? 'text-emerald-300' : cell.unresolved ? 'text-amber-300' : 'text-rose-300'
+                            }`}
+                          >
+                            {cell.recommendation.toUpperCase()} {cell.correct ? '✓' : '✗'}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 

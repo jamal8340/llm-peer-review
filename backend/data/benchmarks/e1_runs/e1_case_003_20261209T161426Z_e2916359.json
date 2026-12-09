@@ -1,0 +1,722 @@
+{
+  "run_id": "e1_case_003_20261209T161426Z_e2916359",
+  "experiment_type": "e1",
+  "case_id": "case_003",
+  "paper_id": "paper_003",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.623703+00:00",
+  "expected_decision": "reject",
+  "known_issues": [
+    "Wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech zostały wykonane na całym zbiorze przed podziałem train/test.",
+    "Brak walidacji krzyżowej oraz porównania z baseline'ami.",
+    "Nieuprawniony wniosek o gotowości do wdrożenia klinicznego bez walidacji zewnętrznej."
+  ],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert ML i biostatystyki",
+      "expertise": 0.95,
+      "criticality": 0.85,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.4,
+      "criticality": 0.35,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.25,
+      "criticality": 0.2,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_003",
+    "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+    "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+    "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+    "version": 1,
+    "topics": [
+      "medicine",
+      "statistics"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+          "severity": 5,
+          "justification": ""
+        },
+        {
+          "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+          "severity": 4,
+          "justification": ""
+        }
+      ],
+      "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+    },
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+    },
+    {
+      "paper_id": "paper_003",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Bardzo wysokie metryki i prosty opis metody."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+        "version": 1,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test..\n[Revision - Compliance] Addressed: Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej..",
+        "version": 2,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "A1 Compliance: applied 2 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 2 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 2 raised points.",
+      "revision_notes": "A1 Compliance: applied 2 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+        "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Bardzo wysokie metryki i prosty opis metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Residual concern: Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+              "severity": 4,
+              "justification": "Compliance edits were broad but core methodological design still has limitations."
+            }
+          ],
+          "justification": "Re-review v2 (Ekspert ML i biostatystyki): 1/2 issues resolved; updated recommendation is reject."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+        "score": 0.40625,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+        "score": 0.40625,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 2,
+      "issues_count_v1": 2,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 4.5,
+      "avg_severity_v2": 4.0,
+      "decision_improved": false,
+      "resolved_issues_ratio": 0.5,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.15,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+        "version": 1,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.\n\n--- Revision v2 (selective_revision) ---\n[Revision - Selective] Fixed critical issue (sev 5): Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test..\n[Revision - Selective] Fixed critical issue (sev 4): Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej..",
+        "version": 2,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 2 high-severity issues, deferred 0 minor points.",
+        "author_response": "We prioritized the 2 high-severity methodological issues (severity >= 4)."
+      },
+      "author_response": "We prioritized the 2 high-severity methodological issues (severity >= 4).",
+      "revision_notes": "A2 Selective Revision: fixed 2 high-severity issues, deferred 0 minor points.",
+      "addressed_issues": [
+        "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+        "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Bardzo wysokie metryki i prosty opis metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert ML i biostatystyki): 2/2 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+        "score": 0.40625,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.60, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 4.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+        "version": 1,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.\n\n--- Revision v2 (evidence_rebuttal) ---\n[Revision - Evidence] Resolved substantive issue: Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test..\n[Revision - Evidence] Resolved substantive issue: Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej..",
+        "version": 2,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 2 core issues and rebutted 0 points.",
+        "author_response": "We resolved 2 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 0 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 2 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 0 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 2 core issues and rebutted 0 points.",
+      "addressed_issues": [
+        "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+        "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Bardzo wysokie metryki i prosty opis metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert ML i biostatystyki): 2/2 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+        "score": 0.40625,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.60, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 4.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca.",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.",
+        "version": 1,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_003",
+        "title": "Wykrywanie chorób serca z dokładnością 99.4% przy użyciu lasów losowych",
+        "abstract": "Zaproponowano nowy pipeline uczenia maszynowego osiągający 99.4% dokładności w diagnostyce chorób serca. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "Na zbiorze 600 pacjentów przeprowadzono oversampling SMOTE, standaryzację cech oraz selekcję 10 najlepszych predyktorów na całym zbiorze danych, a dopiero potem podzielono dane w proporcji 80/20 na zbiór treningowy i testowy. Model Random Forest uzyskał 99.4% accuracy na zbiorze testowym bez walidacji krzyżowej i bez porównania z modelami bazowymi. Autorzy wnioskują, że model jest gotowy do wdrożenia klinicznego.\n\n--- Revision v2 (adaptive) ---\n[Revision - Adaptive] Targeted improvement (sev 5, exp 0.95): Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test..\n[Revision - Adaptive] Targeted improvement (sev 4, exp 0.95): Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej..",
+        "version": 2,
+        "topics": [
+          "medicine",
+          "statistics"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 2 high-impact fixes and 0 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 2 high-impact issues and rebutted 0 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 2 high-impact issues and rebutted 0 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 2 high-impact fixes and 0 evidence-based rebuttals.",
+      "addressed_issues": [
+        "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+        "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Krytyczny wyciek danych (data leakage): SMOTE, standaryzacja i selekcja cech wykonane przed podziałem train/test.",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak walidacji zewnętrznej i nieuprawniony wniosek o gotowości klinicznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Wynik 99.4% jest artefaktem wycieku danych i dyskwalifikuje wnioski."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Imponująca dokładność 99.4% na ważnym problemie medycznym."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Bardzo wysokie metryki i prosty opis metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert ML i biostatystyki): 2/2 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_003",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.65, REJECT=0.95",
+        "score": 0.40625,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_003",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.60, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 4.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.6,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

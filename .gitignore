@@ -50,3 +50,11 @@ export_*.json
 # Generated data
 backend/data/runs/*.json
 !backend/data/runs/.gitkeep
+backend/data/runs_e1/*.json
+!backend/data/runs_e1/.gitkeep
+backend/data/runs_e3/*.json
+!backend/data/runs_e3/.gitkeep
+
+# Local reports
+Raport-statusowy-projektu-LLM-Peer-Review.pdf
+package-lock.json

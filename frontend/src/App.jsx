@@ -1,6 +1,8 @@
 import React from 'react'
 import { Routes, Route, NavLink } from 'react-router-dom'
 import PeerReview from './pages/PeerReview'
+import PeerReviewE1 from './pages/PeerReviewE1'
+import PeerReviewE3 from './pages/PeerReviewE3'
 
 export default function App() {
   return (
@@ -22,7 +24,7 @@ export default function App() {
                 LLM Peer Review
               </div>
               <div className="text-xs text-text-dim font-mono leading-none mt-0.5">
-                E2 Simulator
+                E1 / E2 / E3 Simulator
               </div>
             </div>
           </div>
@@ -41,7 +43,33 @@ export default function App() {
             }
           >
             <span className="text-base w-4 text-center">📝</span>
-            Peer Review
+            E2 – Editorial (R1–R4)
+          </NavLink>
+          <NavLink
+            to="/e1"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 ${
+                isActive
+                  ? 'bg-accent text-white font-medium'
+                  : 'text-text-dim hover:text-text hover:bg-bg'
+              }`
+            }
+          >
+            <span className="text-base w-4 text-center">✍️</span>
+            E1 – Author (A1–A4)
+          </NavLink>
+          <NavLink
+            to="/e3"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 ${
+                isActive
+                  ? 'bg-accent text-white font-medium'
+                  : 'text-text-dim hover:text-text hover:bg-bg'
+              }`
+            }
+          >
+            <span className="text-base w-4 text-center">📊</span>
+            E3 – Matrix (4×4)
           </NavLink>
         </nav>
       </aside>
@@ -50,6 +78,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<PeerReview />} />
           <Route path="/peer-review" element={<PeerReview />} />
+          <Route path="/e1" element={<PeerReviewE1 />} />
+          <Route path="/e3" element={<PeerReviewE3 />} />
           <Route path="*" element={<PeerReview />} />
         </Routes>
       </main>

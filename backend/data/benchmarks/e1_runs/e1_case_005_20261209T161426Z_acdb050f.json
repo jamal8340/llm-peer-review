@@ -1,0 +1,763 @@
+{
+  "run_id": "e1_case_005_20261209T161426Z_acdb050f",
+  "experiment_type": "e1",
+  "case_id": "case_005",
+  "paper_id": "paper_005",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.632468+00:00",
+  "expected_decision": "reject",
+  "known_issues": [
+    "Brak grupy kontrolnej — projekt typu pre/post nie uzasadnia wnioskowania przyczynowego.",
+    "Silne zmienne zakłócające: sezonowość zachorowań (zima vs wiosna) oraz równoczesne wprowadzenie pracy hybrydowej.",
+    "Niska adopcja interwencji (tylko 34 ze 120 pracowników korzystało z aplikacji)."
+  ],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert analizy przyczynowej",
+      "expertise": 0.85,
+      "criticality": 0.8,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.55,
+      "criticality": 0.55,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.2,
+      "criticality": 0.2,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_005",
+    "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+    "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
+    "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
+    "version": 1,
+    "topics": [
+      "health",
+      "methodology"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_005",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+          "severity": 5,
+          "justification": ""
+        },
+        {
+          "description": "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+          "severity": 4,
+          "justification": ""
+        }
+      ],
+      "justification": "Projekt badania nie pozwala na wnioskowanie przyczynowe."
+    },
+    {
+      "paper_id": "paper_005",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+          "severity": 4,
+          "justification": ""
+        }
+      ],
+      "justification": "Zbyt poważne czynniki zakłócające bez kontroli."
+    },
+    {
+      "paper_id": "paper_005",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Ciekawy przykład z realnej firmy i pozytywny wynik 18%."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
+        "version": 1,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich. [Revised v2: clarified limitations and addressed 3 review points.]",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa)..\n[Revision - Compliance] Addressed: Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób)..\n[Revision - Compliance] Addressed: Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji..",
+        "version": 2,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "A1 Compliance: applied 3 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 3 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 3 raised points.",
+      "revision_notes": "A1 Compliance: applied 3 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+        "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+        "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Projekt badania nie pozwala na wnioskowanie przyczynowe."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt poważne czynniki zakłócające bez kontroli."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Ciekawy przykład z realnej firmy i pozytywny wynik 18%."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Residual concern: Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+              "severity": 4,
+              "justification": "Compliance edits were broad but core methodological design still has limitations."
+            }
+          ],
+          "justification": "Re-review v2 (Ekspert analizy przyczynowej): 1/2 issues resolved; updated recommendation is reject."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.20, REJECT=1.40",
+        "score": 0.125,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.75, REJECT=0.85",
+        "score": 0.46875,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 1,
+      "accept_count_v2": 2,
+      "issues_count_v1": 3,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 4.33,
+      "avg_severity_v2": 4.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.6667,
+      "revision_cost_score": 3.0,
+      "duration_ms": 0.15,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
+        "version": 1,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich. [Revised v2: clarified limitations and addressed 3 review points.]",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.\n\n--- Revision v2 (selective_revision) ---\n[Revision - Selective] Fixed critical issue (sev 5): Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa)..\n[Revision - Selective] Fixed critical issue (sev 4): Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób)..\n[Revision - Selective] Fixed critical issue (sev 4): Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji..",
+        "version": 2,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 3 high-severity issues, deferred 0 minor points.",
+        "author_response": "We prioritized the 3 high-severity methodological issues (severity >= 4)."
+      },
+      "author_response": "We prioritized the 3 high-severity methodological issues (severity >= 4).",
+      "revision_notes": "A2 Selective Revision: fixed 3 high-severity issues, deferred 0 minor points.",
+      "addressed_issues": [
+        "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+        "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+        "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Projekt badania nie pozwala na wnioskowanie przyczynowe."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt poważne czynniki zakłócające bez kontroli."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Ciekawy przykład z realnej firmy i pozytywny wynik 18%."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert analizy przyczynowej): 2/2 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.20, REJECT=1.40",
+        "score": 0.125,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.60, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 1,
+      "accept_count_v2": 3,
+      "issues_count_v1": 3,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 4.33,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 3.0,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
+        "version": 1,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.\n\n--- Revision v2 (evidence_rebuttal) ---\n[Revision - Evidence] Resolved substantive issue: Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa)..\n[Revision - Evidence] Resolved substantive issue: Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób)..",
+        "version": 2,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 2 core issues and rebutted 1 points.",
+        "author_response": "We resolved 2 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 1 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 2 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 1 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 2 core issues and rebutted 1 points.",
+      "addressed_issues": [
+        "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+        "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób)."
+      ],
+      "rebutted_issues": [
+        "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Projekt badania nie pozwala na wnioskowanie przyczynowe."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt poważne czynniki zakłócające bez kontroli."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Ciekawy przykład z realnej firmy i pozytywny wynik 18%."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert analizy przyczynowej): 2/2 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/1 issues resolved; updated recommendation is reject."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.20, REJECT=1.40",
+        "score": 0.125,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.05, REJECT=0.55",
+        "score": 0.65625,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 1,
+      "accept_count_v2": 2,
+      "issues_count_v1": 3,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 4.33,
+      "avg_severity_v2": 4.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.6667,
+      "revision_cost_score": 2.4,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich.",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.",
+        "version": 1,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_005",
+        "title": "Aplikacja wellness jako główna przyczyna spadku absencji chorobowej w przedsiębiorstwie",
+        "abstract": "Analiza przed i po wdrożeniu aplikacji mobilnej promującej aktywność fizyczną wykazała 18% spadek zwolnień lekarskich. [Revised v2: clarified limitations and addressed 3 review points.]",
+        "content": "W firmie zatrudniającej 120 osób wdrożono w marcu dobrowolną aplikację krokomierza (korzystało z niej 34 pracowników). Porównano łączną liczbę dni zwolnień lekarskich w kwartale zimowym (grudzień–luty) z kwartałem wiosennym (marzec–maj) i odnotowano spadek o 18%. Nie uwzględniono grupy kontrolnej, sezonowości infekcji grypowych ani faktu, że w kwietniu wprowadzono pracę hybrydową. Autorzy stwierdzają bezpośredni związek przyczynowy między aplikacją a zdrowiem załogi.\n\n--- Revision v2 (adaptive) ---\n[Revision - Adaptive] Targeted improvement (sev 5, exp 0.85): Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa)..\n[Revision - Adaptive] Targeted improvement (sev 4, exp 0.85): Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób)..\n[Revision - Adaptive] Targeted improvement (sev 4, exp 0.55): Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji..",
+        "version": 2,
+        "topics": [
+          "health",
+          "methodology"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 3 high-impact fixes and 0 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 3 high-impact issues and rebutted 0 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 3 high-impact issues and rebutted 0 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 3 high-impact fixes and 0 evidence-based rebuttals.",
+      "addressed_issues": [
+        "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+        "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+        "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Mylenie korelacji z przyczynowością; silne zmienne zakłócające (sezonowość zima vs wiosna, praca hybrydowa).",
+              "severity": 5,
+              "justification": ""
+            },
+            {
+              "description": "Brak grupy kontrolnej oraz niski udział użytkowników (34 ze 120 osób).",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Projekt badania nie pozwala na wnioskowanie przyczynowe."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Porównanie zimy z wiosną naturalnie zaniża absencję chorobową niezależnie od aplikacji.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt poważne czynniki zakłócające bez kontroli."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Ciekawy przykład z realnej firmy i pozytywny wynik 18%."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert analizy przyczynowej): 2/2 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_005",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.20, REJECT=1.40",
+        "score": 0.125,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_005",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.60, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 1,
+      "accept_count_v2": 3,
+      "issues_count_v1": 3,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 4.33,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 3.0,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.62,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

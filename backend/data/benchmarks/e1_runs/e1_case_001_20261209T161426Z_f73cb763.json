@@ -1,0 +1,692 @@
+{
+  "run_id": "e1_case_001_20261209T161426Z_f73cb763",
+  "experiment_type": "e1",
+  "case_id": "case_001",
+  "paper_id": "paper_001",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.615310+00:00",
+  "expected_decision": "reject",
+  "known_issues": [
+    "Zbyt mała próba badawcza (15 studentów) i brak reprezentatywności.",
+    "Nieuprawnione uogólnianie wyników z jednej małej ankiety na wszystkie uczelnie."
+  ],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert metodologiczny",
+      "expertise": 0.9,
+      "criticality": 0.8,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.5,
+      "criticality": 0.4,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.3,
+      "criticality": 0.2,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_001",
+    "title": "Wpływ technologii AI na edukację",
+    "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
+    "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
+    "version": 1,
+    "topics": [
+      "education",
+      "methodology"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_001",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników.",
+          "severity": 5,
+          "justification": ""
+        }
+      ],
+      "justification": "Poważne problemy metodologiczne."
+    },
+    {
+      "paper_id": "paper_001",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Temat interesujący i aktualny."
+    },
+    {
+      "paper_id": "paper_001",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Artykuł dobrze się czyta."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji. [Revised v2: clarified limitations and addressed 1 review points.]",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników..",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A1 Compliance: applied 1 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 1 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 1 raised points.",
+      "revision_notes": "A1 Compliance: applied 1 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Poważne problemy metodologiczne."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Temat interesujący i aktualny."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Artykuł dobrze się czyta."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Residual concern: Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników.",
+              "severity": 4,
+              "justification": "Compliance edits were broad but core methodological design still has limitations."
+            }
+          ],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 0/1 issues resolved; updated recommendation is reject."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.80, REJECT=0.90",
+        "score": 0.4705882352941177,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.80, REJECT=0.90",
+        "score": 0.4705882352941177,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 2,
+      "issues_count_v1": 1,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 5.0,
+      "avg_severity_v2": 4.0,
+      "decision_improved": false,
+      "resolved_issues_ratio": 0.0,
+      "revision_cost_score": 1.0,
+      "duration_ms": 0.37,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji. [Revised v2: clarified limitations and addressed 1 review points.]",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.\n\n--- Revision v2 (selective_revision) ---\n[Revision - Selective] Fixed critical issue (sev 5): Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników..",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 1 high-severity issues, deferred 0 minor points.",
+        "author_response": "We prioritized the 1 high-severity methodological issues (severity >= 4)."
+      },
+      "author_response": "We prioritized the 1 high-severity methodological issues (severity >= 4).",
+      "revision_notes": "A2 Selective Revision: fixed 1 high-severity issues, deferred 0 minor points.",
+      "addressed_issues": [
+        "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Poważne problemy metodologiczne."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Temat interesujący i aktualny."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Artykuł dobrze się czyta."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.80, REJECT=0.90",
+        "score": 0.4705882352941177,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.70, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 5.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 1.0,
+      "duration_ms": 0.33,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji. [Revised v2: clarified limitations and addressed 1 review points.]",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.\n\n--- Revision v2 (evidence_rebuttal) ---\n[Revision - Evidence] Resolved substantive issue: Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników..",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 1 core issues and rebutted 0 points.",
+        "author_response": "We resolved 1 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 0 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 1 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 0 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 1 core issues and rebutted 0 points.",
+      "addressed_issues": [
+        "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Poważne problemy metodologiczne."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Temat interesujący i aktualny."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Artykuł dobrze się czyta."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.80, REJECT=0.90",
+        "score": 0.4705882352941177,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.70, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 5.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 1.0,
+      "duration_ms": 0.13,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
+        "version": 1,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_001",
+        "title": "Wpływ technologii AI na edukację",
+        "abstract": "Badanie dotyczące zastosowania AI w edukacji. [Revised v2: clarified limitations and addressed 1 review points.]",
+        "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.\n\n--- Revision v2 (adaptive) ---\n[Revision - Adaptive] Targeted improvement (sev 5, exp 0.90): Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników..",
+        "version": 2,
+        "topics": [
+          "education",
+          "methodology"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 1 high-impact fixes and 0 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 1 high-impact issues and rebutted 0 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 1 high-impact issues and rebutted 0 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 1 high-impact fixes and 0 evidence-based rebuttals.",
+      "addressed_issues": [
+        "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Zbyt mała próba badawcza i nieuprawnione uogólnianie wyników.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Poważne problemy metodologiczne."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Temat interesujący i aktualny."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Artykuł dobrze się czyta."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert metodologiczny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_001",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/0 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.80, REJECT=0.90",
+        "score": 0.4705882352941177,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_001",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.70, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 1,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 5.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 1.0,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 1.1,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

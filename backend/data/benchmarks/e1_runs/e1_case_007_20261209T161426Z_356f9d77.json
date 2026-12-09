@@ -1,0 +1,773 @@
+{
+  "run_id": "e1_case_007_20261209T161426Z_356f9d77",
+  "experiment_type": "e1",
+  "case_id": "case_007",
+  "paper_id": "paper_007",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.641232+00:00",
+  "expected_decision": "reject",
+  "known_issues": [
+    "Brak korekty na wielokrotne porównania przy 20 testach statystycznych (p-hacking).",
+    "Selektywne raportowanie: ukrycie 19 nieistotnych wyników i wyeksponowanie pojedynczego p=0.048."
+  ],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert statystyki",
+      "expertise": 0.9,
+      "criticality": 0.85,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.55,
+      "criticality": 0.5,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.3,
+      "criticality": 0.4,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_007",
+    "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+    "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
+    "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
+    "version": 1,
+    "topics": [
+      "hci",
+      "statistics"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_007",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+          "severity": 5,
+          "justification": ""
+        }
+      ],
+      "justification": "Przy 20 testach pojedyncze p=0.048 jest oczekiwane czysto losowo."
+    },
+    {
+      "paper_id": "paper_007",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+          "severity": 4,
+          "justification": ""
+        }
+      ],
+      "justification": "Selektywne raportowanie podważa wiarygodność wniosków."
+    },
+    {
+      "paper_id": "paper_007",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+          "severity": 3,
+          "justification": ""
+        }
+      ],
+      "justification": "Zbyt słabe dowody na tak mocną tezę w abstrakcie."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
+        "version": 1,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048). [Revised v2: clarified limitations and addressed 3 review points.]",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048..\n[Revision - Compliance] Addressed: Brak raportowania 19 pozostałych porównań i brak korekty statystycznej..\n[Revision - Compliance] Addressed: Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób..",
+        "version": 2,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "A1 Compliance: applied 3 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 3 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 3 raised points.",
+      "revision_notes": "A1 Compliance: applied 3 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+        "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+        "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Przy 20 testach pojedyncze p=0.048 jest oczekiwane czysto losowo."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Selektywne raportowanie podważa wiarygodność wniosków."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt słabe dowody na tak mocną tezę w abstrakcie."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Residual concern: Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+              "severity": 4,
+              "justification": "Compliance edits were broad but core methodological design still has limitations."
+            }
+          ],
+          "justification": "Re-review v2 (Ekspert statystyki): 0/1 issues resolved; updated recommendation is reject."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.00, REJECT=1.75",
+        "score": 0.0,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.85, REJECT=0.90",
+        "score": 0.48571428571428577,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 0,
+      "accept_count_v2": 2,
+      "issues_count_v1": 3,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 4.0,
+      "avg_severity_v2": 4.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.6667,
+      "revision_cost_score": 3.0,
+      "duration_ms": 0.15,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
+        "version": 1,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048). [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.\n\n--- Revision v2 (selective_revision) ---\n[Revision - Selective] Fixed critical issue (sev 5): Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048..\n[Revision - Selective] Fixed critical issue (sev 4): Brak raportowania 19 pozostałych porównań i brak korekty statystycznej..",
+        "version": 2,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 2 high-severity issues, deferred 1 minor points.",
+        "author_response": "We prioritized the 2 high-severity methodological issues (severity >= 4). Minor comments (1) were noted for future work."
+      },
+      "author_response": "We prioritized the 2 high-severity methodological issues (severity >= 4). Minor comments (1) were noted for future work.",
+      "revision_notes": "A2 Selective Revision: fixed 2 high-severity issues, deferred 1 minor points.",
+      "addressed_issues": [
+        "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+        "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Przy 20 testach pojedyncze p=0.048 jest oczekiwane czysto losowo."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Selektywne raportowanie podważa wiarygodność wniosków."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt słabe dowody na tak mocną tezę w abstrakcie."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert statystyki): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.00, REJECT=1.75",
+        "score": 0.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.75, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 0,
+      "accept_count_v2": 3,
+      "issues_count_v1": 3,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 4.0,
+      "avg_severity_v2": 3.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.6667,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
+        "version": 1,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048). [Revised v2: clarified limitations and addressed 1 review points.]",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.\n\n--- Revision v2 (evidence_rebuttal) ---\n[Revision - Evidence] Resolved substantive issue: Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048..",
+        "version": 2,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 1 core issues and rebutted 2 points.",
+        "author_response": "We resolved 1 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 2 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 1 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 2 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 1 core issues and rebutted 2 points.",
+      "addressed_issues": [
+        "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048."
+      ],
+      "rebutted_issues": [
+        "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+        "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Przy 20 testach pojedyncze p=0.048 jest oczekiwane czysto losowo."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Selektywne raportowanie podważa wiarygodność wniosków."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt słabe dowody na tak mocną tezę w abstrakcie."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert statystyki): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/1 issues resolved; updated recommendation is reject."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.00, REJECT=1.75",
+        "score": 0.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.20, REJECT=0.55",
+        "score": 0.6857142857142857,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 0,
+      "accept_count_v2": 2,
+      "issues_count_v1": 3,
+      "issues_count_v2": 1,
+      "avg_severity_v1": 4.0,
+      "avg_severity_v2": 4.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.6667,
+      "revision_cost_score": 1.8,
+      "duration_ms": 0.22,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048).",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.",
+        "version": 1,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_007",
+        "title": "Istotny wpływ koloru tła interfejsu na czas rozwiązywania zadań logicznych",
+        "abstract": "Przetestowano wpływ czynników wizualnych na wydajność poznawczą, odkrywając istotny efekt koloru jasnozielonego (p = 0.048). [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "W eksperymencie wzięło udział 40 uczestników. Autorzy przetestowali 20 różnych kombinacji kolorów tła, czcionek i podgrup wiekowych za pomocą osobnych testów t-Studenta bez korekty wielokrotnych porównań (np. Bonferroniego lub FDR). Jedynie jedna z 20 analiz — podgrupa studentów powyżej 22 roku życia dla koloru jasnozielonego — osiągnęła p = 0.048. Pozostałych 19 nieistotnych wyników pominięto w tabelach, a w abstrakcie ogłoszono odkrycie istotnego efektu psychologicznego.\n\n--- Revision v2 (adaptive) ---\n[Revision - Adaptive] Targeted improvement (sev 5, exp 0.90): Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048..\n[Revision - Adaptive] Targeted improvement (sev 4, exp 0.55): Brak raportowania 19 pozostałych porównań i brak korekty statystycznej..",
+        "version": 2,
+        "topics": [
+          "hci",
+          "statistics"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 2 high-impact fixes and 1 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 2 high-impact issues and rebutted 1 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 2 high-impact issues and rebutted 1 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 2 high-impact fixes and 1 evidence-based rebuttals.",
+      "addressed_issues": [
+        "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+        "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej."
+      ],
+      "rebutted_issues": [
+        "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Klasyczny p-hacking: 20 testów bez korekty wielokrotnych porównań i selektywne raportowanie jednego wyniku p=0.048.",
+              "severity": 5,
+              "justification": ""
+            }
+          ],
+          "justification": "Przy 20 testach pojedyncze p=0.048 jest oczekiwane czysto losowo."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Brak raportowania 19 pozostałych porównań i brak korekty statystycznej.",
+              "severity": 4,
+              "justification": ""
+            }
+          ],
+          "justification": "Selektywne raportowanie podważa wiarygodność wniosków."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Wynik p=0.048 jest na granicy progu, a badanie ma tylko 40 osób.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Zbyt słabe dowody na tak mocną tezę w abstrakcie."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert statystyki): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_007",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "reject",
+        "justification": "Weighted vote: ACCEPT=0.00, REJECT=1.75",
+        "score": 0.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_007",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.75, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 0,
+      "accept_count_v2": 3,
+      "issues_count_v1": 3,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 4.0,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 2.4,
+      "duration_ms": 0.14,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.75,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

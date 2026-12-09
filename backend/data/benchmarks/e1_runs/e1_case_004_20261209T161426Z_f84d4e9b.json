@@ -1,0 +1,726 @@
+{
+  "run_id": "e1_case_004_20261209T161426Z_f84d4e9b",
+  "experiment_type": "e1",
+  "case_id": "case_004",
+  "paper_id": "paper_004",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.628084+00:00",
+  "expected_decision": "accept",
+  "known_issues": [],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert systemów LLM",
+      "expertise": 0.9,
+      "criticality": 0.7,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.6,
+      "criticality": 0.5,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Krytyczny junior",
+      "expertise": 0.3,
+      "criticality": 0.8,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_004",
+    "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+    "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+    "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
+    "version": 1,
+    "topics": [
+      "machine_learning",
+      "statistics"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_004",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Rzetelna, powtarzalna ewaluacja na wielu benchmarkach z raportowaniem wariancji i otwartym kodem."
+    },
+    {
+      "paper_id": "paper_004",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+          "severity": 2,
+          "justification": ""
+        }
+      ],
+      "justification": "Solidna analiza inżynierska i przydatne wyniki."
+    },
+    {
+      "paper_id": "paper_004",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+          "severity": 3,
+          "justification": ""
+        }
+      ],
+      "justification": "To tylko praca porównawcza, brak nowej metody."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Przydałoby się rozszerzenie o modele 70B w przyszłych pracach..\n[Revision - Compliance] Addressed: Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji..",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "A1 Compliance: applied 2 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 2 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 2 raised points.",
+      "revision_notes": "A1 Compliance: applied 2 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+        "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Rzetelna, powtarzalna ewaluacja na wielu benchmarkach z raportowaniem wariancji i otwartym kodem."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Solidna analiza inżynierska i przydatne wyniki."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "To tylko praca porównawcza, brak nowej metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert systemów LLM): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Krytyczny junior): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.50, REJECT=0.30",
+        "score": 0.8333333333333333,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.80, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.14,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.\n\n--- Revision v2 (selective_revision) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 0 high-severity issues, deferred 2 minor points.",
+        "author_response": "We prioritized the 0 high-severity methodological issues (severity >= 4). Minor comments (2) were noted for future work."
+      },
+      "author_response": "We prioritized the 0 high-severity methodological issues (severity >= 4). Minor comments (2) were noted for future work.",
+      "revision_notes": "A2 Selective Revision: fixed 0 high-severity issues, deferred 2 minor points.",
+      "addressed_issues": [],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Rzetelna, powtarzalna ewaluacja na wielu benchmarkach z raportowaniem wariancji i otwartym kodem."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Solidna analiza inżynierska i przydatne wyniki."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "To tylko praca porównawcza, brak nowej metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert systemów LLM): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Krytyczny junior): 0/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.50, REJECT=0.30",
+        "score": 0.8333333333333333,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.80, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 2,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 2.5,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.0,
+      "revision_cost_score": 0.0,
+      "duration_ms": 0.13,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.\n\n--- Revision v2 (evidence_rebuttal) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 0 core issues and rebutted 2 points.",
+        "author_response": "We resolved 0 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 2 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 0 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 2 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 0 core issues and rebutted 2 points.",
+      "addressed_issues": [],
+      "rebutted_issues": [
+        "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+        "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Rzetelna, powtarzalna ewaluacja na wielu benchmarkach z raportowaniem wariancji i otwartym kodem."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Solidna analiza inżynierska i przydatne wyniki."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "To tylko praca porównawcza, brak nowej metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert systemów LLM): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Krytyczny junior): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.50, REJECT=0.30",
+        "score": 0.8333333333333333,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.80, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 0.8,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_004",
+        "title": "Porównanie kwantyzacji 4-bitowej i 8-bitowej dla modeli językowych na sprzęcie konsumenckim",
+        "abstract": "Systematyczna ewaluacja kompromisu między jakością odpowiedzi, zużyciem VRAM a opóźnieniem dla 4 metod kwantyzacji na 4 publicznych benchmarkach.",
+        "content": "Przebadano modele 7B i 13B z kwantyzacją FP16, INT8, NF4 i GPTQ-4bit na benchmarkach MMLU, GSM8K, TruthfulQA i HumanEval. Każdy pomiar powtórzono 5-krotnie z różnymi ziarnami losowości, raportując średnią, odchylenie standardowe, zużycie pamięci VRAM oraz tokeny/sekundę na GPU RTX 4090 i RTX 3060. Kwantyzacja 4-bitowa redukuje zużycie VRAM o 68% przy spadku dokładności poniżej 1.4 pp na MMLU i 2.1 pp na GSM8K. Skrypty ewaluacyjne i konfiguracje opublikowano w otwartym repozytorium.\n\n--- Revision v2 (adaptive) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "statistics"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 0 high-impact fixes and 2 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 0 high-impact issues and rebutted 2 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 0 high-impact issues and rebutted 2 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 0 high-impact fixes and 2 evidence-based rebuttals.",
+      "addressed_issues": [],
+      "rebutted_issues": [
+        "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+        "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Rzetelna, powtarzalna ewaluacja na wielu benchmarkach z raportowaniem wariancji i otwartym kodem."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Przydałoby się rozszerzenie o modele 70B w przyszłych pracach.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Solidna analiza inżynierska i przydatne wyniki."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Autorzy nie zaproponowali własnego nowego algorytmu kwantyzacji.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "To tylko praca porównawcza, brak nowej metody."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert systemów LLM): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_004",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Krytyczny junior): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.50, REJECT=0.30",
+        "score": 0.8333333333333333,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_004",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.80, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 0.8,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.6,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

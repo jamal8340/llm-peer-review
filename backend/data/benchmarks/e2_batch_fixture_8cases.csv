@@ -1,0 +1,17 @@
+run_id,case_id,paper_id,review_source,status,strategy,decision,expected_decision,correct,false_accept,false_reject,unresolved,duration_ms,llm_duration_ms,calls,prompt_tokens,completion_tokens,shared_review_calls,shared_review_prompt_tokens,shared_review_completion_tokens,shared_review_duration_ms
+case_001_20261209T161230Z_5eea1d9c,case_001,paper_001,fixture,finished,majority,accept,reject,False,True,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_001_20261209T161230Z_5eea1d9c,case_001,paper_001,fixture,finished,expertise_weighted,reject,reject,True,False,False,False,0.01,0.0,0,0,0,0,0,0,0.0
+case_002_20261209T161230Z_b7ca126d,case_002,paper_002,fixture,finished,majority,accept,accept,True,False,False,False,0.01,0.0,0,0,0,0,0,0,0.0
+case_002_20261209T161230Z_b7ca126d,case_002,paper_002,fixture,finished,expertise_weighted,accept,accept,True,False,False,False,0.01,0.0,0,0,0,0,0,0,0.0
+case_003_20261209T161230Z_f6517ec6,case_003,paper_003,fixture,finished,majority,accept,reject,False,True,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_003_20261209T161230Z_f6517ec6,case_003,paper_003,fixture,finished,expertise_weighted,reject,reject,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_004_20261209T161230Z_be1a5122,case_004,paper_004,fixture,finished,majority,accept,accept,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_004_20261209T161230Z_be1a5122,case_004,paper_004,fixture,finished,expertise_weighted,accept,accept,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_005_20261209T161230Z_b55a2ce7,case_005,paper_005,fixture,finished,majority,reject,reject,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_005_20261209T161230Z_b55a2ce7,case_005,paper_005,fixture,finished,expertise_weighted,reject,reject,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_006_20261209T161230Z_6617e40c,case_006,paper_006,fixture,finished,majority,reject,accept,False,False,True,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_006_20261209T161230Z_6617e40c,case_006,paper_006,fixture,finished,expertise_weighted,accept,accept,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_007_20261209T161230Z_7e7dc014,case_007,paper_007,fixture,finished,majority,reject,reject,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_007_20261209T161230Z_7e7dc014,case_007,paper_007,fixture,finished,expertise_weighted,reject,reject,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_008_20261209T161230Z_94cd30e5,case_008,paper_008,fixture,finished,majority,accept,accept,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_008_20261209T161230Z_94cd30e5,case_008,paper_008,fixture,finished,expertise_weighted,accept,accept,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0

@@ -1,0 +1,13 @@
+run_id,case_id,paper_id,review_source,status,strategy,decision,expected_decision,correct,false_accept,false_reject,unresolved,duration_ms,llm_duration_ms,calls,prompt_tokens,completion_tokens,shared_review_calls,shared_review_prompt_tokens,shared_review_completion_tokens,shared_review_duration_ms
+case_001_20261209T161230Z_2ddf3065,case_001,paper_001,fixture,finished,majority,accept,reject,False,True,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_001_20261209T161230Z_2ddf3065,case_001,paper_001,fixture,finished,expertise_weighted,reject,reject,True,False,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_001_20261209T161230Z_2ddf3065,case_001,paper_001,fixture,finished,reviewer_discussion,reject,reject,True,False,False,False,16343.53,16342.67,3,2096,390,0,0,0,0.0
+case_001_20261209T161230Z_2ddf3065,case_001,paper_001,fixture,finished,adaptive_editorial,needs_additional_review,reject,False,False,False,True,18969.48,18968.64,4,2963,489,0,0,0,0.0
+case_003_20261209T161306Z_c41b1b78,case_003,paper_003,fixture,finished,majority,accept,reject,False,True,False,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_003_20261209T161306Z_c41b1b78,case_003,paper_003,fixture,finished,expertise_weighted,reject,reject,True,False,False,False,0.01,0.0,0,0,0,0,0,0,0.0
+case_003_20261209T161306Z_c41b1b78,case_003,paper_003,fixture,finished,reviewer_discussion,reject,reject,True,False,False,False,20250.11,20249.43,3,2836,778,0,0,0,0.0
+case_003_20261209T161306Z_c41b1b78,case_003,paper_003,fixture,finished,adaptive_editorial,needs_additional_review,reject,False,False,False,True,22594.73,22593.9,4,4140,700,0,0,0,0.0
+case_006_20261209T161349Z_a8b5c714,case_006,paper_006,fixture,finished,majority,reject,accept,False,False,True,False,0.0,0.0,0,0,0,0,0,0,0.0
+case_006_20261209T161349Z_a8b5c714,case_006,paper_006,fixture,finished,expertise_weighted,accept,accept,True,False,False,False,0.01,0.0,0,0,0,0,0,0,0.0
+case_006_20261209T161349Z_a8b5c714,case_006,paper_006,fixture,finished,reviewer_discussion,reject,accept,False,False,True,False,16695.07,16694.28,3,3008,517,0,0,0,0.0
+case_006_20261209T161349Z_a8b5c714,case_006,paper_006,fixture,finished,adaptive_editorial,accept,accept,True,False,False,False,20755.27,20754.51,4,4153,580,0,0,0,0.0

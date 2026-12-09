@@ -1,0 +1,726 @@
+{
+  "run_id": "e1_case_008_20261209T161426Z_41677ef3",
+  "experiment_type": "e1",
+  "case_id": "case_008",
+  "paper_id": "paper_008",
+  "review_source": "fixture",
+  "editorial_strategy": "expertise_weighted",
+  "status": "finished",
+  "model": null,
+  "created_at": "2026-12-09T16:14:26.646531+00:00",
+  "expected_decision": "accept",
+  "known_issues": [],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert NLP i przeglądów systematycznych",
+      "expertise": 0.85,
+      "criticality": 0.7,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.5,
+      "criticality": 0.45,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.3,
+      "criticality": 0.6,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "paper_v1": {
+    "id": "paper_008",
+    "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+    "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+    "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
+    "version": 1,
+    "topics": [
+      "machine_learning",
+      "methodology"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "reviews_v1": [
+    {
+      "paper_id": "paper_008",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "accept",
+      "issues": [],
+      "justification": "Wzorcowo przeprowadzony przegląd zgodny z PRISMA, wysoka zgodność anotatorów i użyteczna taksonomia."
+    },
+    {
+      "paper_id": "paper_008",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "accept",
+      "issues": [
+        {
+          "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+          "severity": 2,
+          "justification": ""
+        }
+      ],
+      "justification": "Bardzo wartościowa synteza literatury."
+    },
+    {
+      "paper_id": "paper_008",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+          "severity": 3,
+          "justification": ""
+        }
+      ],
+      "justification": "Wolę artykuły z nową architekturą niż przeglądy literatury."
+    }
+  ],
+  "results": [
+    {
+      "author_strategy": "compliance",
+      "paper_v1": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne. [Revised v2: clarified limitations and addressed 2 review points.]",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.\n\n--- Revision v2 (compliance) ---\n[Revision - Compliance] Addressed: Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów..\n[Revision - Compliance] Addressed: Praca nie zawiera własnych eksperymentów na nowym modelu..",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "A1 Compliance: applied 2 revisions covering all reviewer comments.",
+        "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 2 raised points."
+      },
+      "author_response": "We thank all reviewers for their thorough feedback. We have revised the manuscript to address all 2 raised points.",
+      "revision_notes": "A1 Compliance: applied 2 revisions covering all reviewer comments.",
+      "addressed_issues": [
+        "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+        "Praca nie zawiera własnych eksperymentów na nowym modelu."
+      ],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Wzorcowo przeprowadzony przegląd zgodny z PRISMA, wysoka zgodność anotatorów i użyteczna taksonomia."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Bardzo wartościowa synteza literatury."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Wolę artykuły z nową architekturą niż przeglądy literatury."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert NLP i przeglądów systematycznych): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.35, REJECT=0.30",
+        "score": 0.8181818181818182,
+        "duration_ms": 0.01,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.65, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 2.0,
+      "duration_ms": 0.15,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "selective_revision",
+      "paper_v1": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.\n\n--- Revision v2 (selective_revision) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "A2 Selective Revision: fixed 0 high-severity issues, deferred 2 minor points.",
+        "author_response": "We prioritized the 0 high-severity methodological issues (severity >= 4). Minor comments (2) were noted for future work."
+      },
+      "author_response": "We prioritized the 0 high-severity methodological issues (severity >= 4). Minor comments (2) were noted for future work.",
+      "revision_notes": "A2 Selective Revision: fixed 0 high-severity issues, deferred 2 minor points.",
+      "addressed_issues": [],
+      "rebutted_issues": [],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Wzorcowo przeprowadzony przegląd zgodny z PRISMA, wysoka zgodność anotatorów i użyteczna taksonomia."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Bardzo wartościowa synteza literatury."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Wolę artykuły z nową architekturą niż przeglądy literatury."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert NLP i przeglądów systematycznych): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Recenzent ogólny): 0/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Re-review v2 (Początkujący recenzent): 0/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.35, REJECT=0.30",
+        "score": 0.8181818181818182,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.65, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 2,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 2.5,
+      "decision_improved": true,
+      "resolved_issues_ratio": 0.0,
+      "revision_cost_score": 0.0,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "evidence_rebuttal",
+      "paper_v1": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.\n\n--- Revision v2 (evidence_rebuttal) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "A3 Evidence Rebuttal: fixed 0 core issues and rebutted 2 points.",
+        "author_response": "We resolved 0 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 2 contested or lower-severity remarks."
+      },
+      "author_response": "We resolved 0 substantive methodological points with supporting evidence and provided evidence-based rebuttals for 2 contested or lower-severity remarks.",
+      "revision_notes": "A3 Evidence Rebuttal: fixed 0 core issues and rebutted 2 points.",
+      "addressed_issues": [],
+      "rebutted_issues": [
+        "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+        "Praca nie zawiera własnych eksperymentów na nowym modelu."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Wzorcowo przeprowadzony przegląd zgodny z PRISMA, wysoka zgodność anotatorów i użyteczna taksonomia."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Bardzo wartościowa synteza literatury."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Wolę artykuły z nową architekturą niż przeglądy literatury."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert NLP i przeglądów systematycznych): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.35, REJECT=0.30",
+        "score": 0.8181818181818182,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.65, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 0.8,
+      "duration_ms": 0.11,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    },
+    {
+      "author_strategy": "adaptive",
+      "paper_v1": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.",
+        "version": 1,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "",
+        "author_response": ""
+      },
+      "paper_v2": {
+        "id": "paper_008",
+        "title": "Przegląd systematyczny metod wykrywania halucynacji w dużych modelach językowych (2022–2025)",
+        "abstract": "Zgodnie z wytycznymi PRISMA przeanalizowano 84 publikacje dotyczące detekcji halucynacji w LLM, kategoryzując metody i wskazując luki ewaluacyjne.",
+        "content": "Przeszukano bazy ACL Anthology, IEEE Xplore, ACM Digital Library oraz arXiv (z jawnym rozróżnieniem prac recenzowanych i preprintów) za pomocą opublikowanego zapytania logicznego. Dwóch niezależnych anotatorów oceniło 412 prac (kappa Cohena = 0.84), włączając 84 artykuły spełniające kryteria. Przedstawiono taksonomię metod (weryfikacja zewnętrzna, spójność wewnętrzna, niepewność tokenów), porównano zbiory benchmarkowe oraz oceniono ryzyko stronniczości i luki replikacyjne.\n\n--- Revision v2 (adaptive) ---\nNo textual edits applied; author provided rebuttal only.",
+        "version": 2,
+        "topics": [
+          "machine_learning",
+          "methodology"
+        ],
+        "revision_notes": "A4 Adaptive: targeted 0 high-impact fixes and 2 evidence-based rebuttals.",
+        "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 0 high-impact issues and rebutted 2 low-impact/off-target comments."
+      },
+      "author_response": "Using an adaptive strategy calibrated to reviewer expertise and issue severity, we resolved 0 high-impact issues and rebutted 2 low-impact/off-target comments.",
+      "revision_notes": "A4 Adaptive: targeted 0 high-impact fixes and 2 evidence-based rebuttals.",
+      "addressed_issues": [],
+      "rebutted_issues": [
+        "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+        "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów."
+      ],
+      "reviews_v1": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Wzorcowo przeprowadzony przegląd zgodny z PRISMA, wysoka zgodność anotatorów i użyteczna taksonomia."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [
+            {
+              "description": "Warto dodać krótką tabelę porównawczą kosztów obliczeniowych omawianych detektorów.",
+              "severity": 2,
+              "justification": ""
+            }
+          ],
+          "justification": "Bardzo wartościowa synteza literatury."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "reject",
+          "issues": [
+            {
+              "description": "Praca nie zawiera własnych eksperymentów na nowym modelu.",
+              "severity": 3,
+              "justification": ""
+            }
+          ],
+          "justification": "Wolę artykuły z nową architekturą niż przeglądy literatury."
+        }
+      ],
+      "reviews_v2": [
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_1",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Ekspert NLP i przeglądów systematycznych): 0/0 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_2",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Recenzent ogólny): 1/1 issues resolved; updated recommendation is accept."
+        },
+        {
+          "paper_id": "paper_008",
+          "reviewer_id": "reviewer_3",
+          "recommendation": "accept",
+          "issues": [],
+          "justification": "Re-review v2 (Początkujący recenzent): 1/1 issues resolved; updated recommendation is accept."
+        }
+      ],
+      "decision_v1": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.35, REJECT=0.30",
+        "score": 0.8181818181818182,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "decision_v2": {
+        "paper_id": "paper_008",
+        "strategy": "expertise_weighted",
+        "recommendation": "accept",
+        "justification": "Weighted vote: ACCEPT=1.65, REJECT=0.00",
+        "score": 1.0,
+        "duration_ms": 0.0,
+        "usage": {
+          "model": "",
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "duration_ms": 0.0
+        },
+        "metadata": {}
+      },
+      "accept_count_v1": 2,
+      "accept_count_v2": 3,
+      "issues_count_v1": 2,
+      "issues_count_v2": 0,
+      "avg_severity_v1": 2.5,
+      "avg_severity_v2": 0.0,
+      "decision_improved": true,
+      "resolved_issues_ratio": 1.0,
+      "revision_cost_score": 0.8,
+      "duration_ms": 0.12,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fixture_deterministic"
+      }
+    }
+  ],
+  "strategy_errors": {},
+  "usage": {
+    "model": "",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "duration_ms": 0.0
+  },
+  "total_duration_ms": 0.61,
+  "error": null,
+  "configuration": {
+    "author_strategies": [
+      "compliance",
+      "selective_revision",
+      "evidence_rebuttal",
+      "adaptive"
+    ],
+    "editorial_strategy": "expertise_weighted",
+    "review_source": "fixture",
+    "budget_limit": null,
+    "configured_model": "llama-3.1-8b-instant"
+  }
+}

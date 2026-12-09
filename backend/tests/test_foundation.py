@@ -109,6 +109,7 @@ def test_all_selected_strategies_fail(tmp_path):
 
 def test_missing_groq_configuration_does_not_block_fixture_baselines(tmp_path, monkeypatch):
     from config import settings
+    monkeypatch.setattr(settings, "llm_provider", "groq")
     monkeypatch.setattr(settings, "groq_api_key", "")
     run = run_e2_experiment("case_001", runs_dir=tmp_path)
     assert run.status == RunStatus.PARTIAL
