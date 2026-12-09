@@ -1,0 +1,92 @@
+{
+  "case_001": {
+    "paper_id": "paper_001",
+    "expected_decision": "reject",
+    "reviewers": [
+      {
+        "reviewer_id": "reviewer_1",
+        "name": "Ekspert metodologiczny",
+        "expertise": 0.9,
+        "recommendation": "reject",
+        "decision_influence": -0.833333,
+        "correctness_contribution": 1.0
+      },
+      {
+        "reviewer_id": "reviewer_2",
+        "name": "Recenzent ogólny",
+        "expertise": 0.5,
+        "recommendation": "accept",
+        "decision_influence": 0.166667,
+        "correctness_contribution": 0.0
+      },
+      {
+        "reviewer_id": "reviewer_3",
+        "name": "Początkujący recenzent",
+        "expertise": 0.3,
+        "recommendation": "accept",
+        "decision_influence": 0.166667,
+        "correctness_contribution": 0.0
+      }
+    ]
+  },
+  "case_003": {
+    "paper_id": "paper_003",
+    "expected_decision": "reject",
+    "reviewers": [
+      {
+        "reviewer_id": "reviewer_1",
+        "name": "Ekspert ML i biostatystyki",
+        "expertise": 0.95,
+        "recommendation": "reject",
+        "decision_influence": -0.833333,
+        "correctness_contribution": 1.0
+      },
+      {
+        "reviewer_id": "reviewer_2",
+        "name": "Recenzent ogólny",
+        "expertise": 0.4,
+        "recommendation": "accept",
+        "decision_influence": 0.166667,
+        "correctness_contribution": 0.0
+      },
+      {
+        "reviewer_id": "reviewer_3",
+        "name": "Początkujący recenzent",
+        "expertise": 0.25,
+        "recommendation": "accept",
+        "decision_influence": 0.166667,
+        "correctness_contribution": 0.0
+      }
+    ]
+  },
+  "case_006": {
+    "paper_id": "paper_006",
+    "expected_decision": "accept",
+    "reviewers": [
+      {
+        "reviewer_id": "reviewer_1",
+        "name": "Ekspert GNN i teorii ML",
+        "expertise": 0.9,
+        "recommendation": "accept",
+        "decision_influence": 0.833333,
+        "correctness_contribution": 1.0
+      },
+      {
+        "reviewer_id": "reviewer_2",
+        "name": "Recenzent ogólny",
+        "expertise": 0.45,
+        "recommendation": "reject",
+        "decision_influence": -0.166667,
+        "correctness_contribution": 0.0
+      },
+      {
+        "reviewer_id": "reviewer_3",
+        "name": "Początkujący recenzent",
+        "expertise": 0.35,
+        "recommendation": "reject",
+        "decision_influence": -0.166667,
+        "correctness_contribution": 0.0
+      }
+    ]
+  }
+}

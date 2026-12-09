@@ -1,0 +1,330 @@
+{
+  "run_id": "case_001_20261209T162451Z_51b02202",
+  "case_id": "case_001",
+  "paper_id": "paper_001",
+  "review_source": "llm",
+  "status": "finished",
+  "model": "qwen2.5:3b",
+  "created_at": "2026-12-09T16:24:51.575040+00:00",
+  "expected_decision": "reject",
+  "known_issues": [
+    "Zbyt mała próba badawcza (15 studentów) i brak reprezentatywności.",
+    "Nieuprawnione uogólnianie wyników z jednej małej ankiety na wszystkie uczelnie."
+  ],
+  "reviewers": [
+    {
+      "id": "reviewer_1",
+      "name": "Ekspert metodologiczny",
+      "expertise": 0.9,
+      "criticality": 0.8,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_2",
+      "name": "Recenzent ogólny",
+      "expertise": 0.5,
+      "criticality": 0.4,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    },
+    {
+      "id": "reviewer_3",
+      "name": "Początkujący recenzent",
+      "expertise": 0.3,
+      "criticality": 0.2,
+      "agreeableness": 0.5,
+      "dominance": 0.5,
+      "responsiveness": 0.5,
+      "topic_expertise": {},
+      "goal": "Evaluate scientific validity fairly"
+    }
+  ],
+  "reviews": [
+    {
+      "paper_id": "paper_001",
+      "reviewer_id": "reviewer_1",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Sample Size Insufficiency",
+          "severity": 4,
+          "justification": "The study uses a sample size of only 15 students, which is far too small to make generalizations about all universities. A larger and more diverse sample would be necessary for robust conclusions."
+        }
+      ],
+      "justification": "The study relies on a small sample size of only 15 students for generalizing to all universities. This is insufficient for drawing broad conclusions about the impact of AI in education."
+    },
+    {
+      "paper_id": "paper_001",
+      "reviewer_id": "reviewer_2",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Insufficient Sample Size",
+          "severity": 4,
+          "justification": "The study uses a sample size of 15 students, which is too small to provide reliable data on the potential impact of AI in education across all universities."
+        }
+      ],
+      "justification": "The study lacks a robust sample size and statistical analysis to draw broad conclusions about all universities. The method of conducting an online survey with only 15 participants is insufficient for generalizing findings."
+    },
+    {
+      "paper_id": "paper_001",
+      "reviewer_id": "reviewer_3",
+      "recommendation": "reject",
+      "issues": [
+        {
+          "description": "Sample Size Insufficiency",
+          "severity": 5,
+          "justification": "The study uses data from only 15 students, which is insufficient for making generalizations about the entire university population. Larger and more diverse samples are needed to ensure robust conclusions."
+        }
+      ],
+      "justification": "The study's sample size is too small to draw broad conclusions about all universities."
+    }
+  ],
+  "decisions": [
+    {
+      "paper_id": "paper_001",
+      "strategy": "majority",
+      "recommendation": "reject",
+      "justification": "Majority vote: ACCEPT=0, REJECT=3",
+      "score": 0.0,
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    },
+    {
+      "paper_id": "paper_001",
+      "strategy": "expertise_weighted",
+      "recommendation": "reject",
+      "justification": "Weighted vote: ACCEPT=0.00, REJECT=1.70",
+      "score": 0.0,
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    },
+    {
+      "paper_id": "paper_001",
+      "strategy": "adaptive_editorial",
+      "recommendation": "reject",
+      "justification": "Unanimous reviewer agreement (3/3 REJECT); fast-path decision (0 LLM calls).",
+      "score": 0.0,
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fast_path",
+        "llm_calls": 0
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "strategy": "majority",
+      "decision": "reject",
+      "expected_decision": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false
+    },
+    {
+      "strategy": "expertise_weighted",
+      "decision": "reject",
+      "expected_decision": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false
+    },
+    {
+      "strategy": "adaptive_editorial",
+      "decision": "reject",
+      "expected_decision": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false
+    }
+  ],
+  "results": [
+    {
+      "strategy": "majority",
+      "recommendation": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false,
+      "score": 0.0,
+      "justification": "Majority vote: ACCEPT=0, REJECT=3",
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    },
+    {
+      "strategy": "expertise_weighted",
+      "recommendation": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false,
+      "score": 0.0,
+      "justification": "Weighted vote: ACCEPT=0.00, REJECT=1.70",
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {}
+    },
+    {
+      "strategy": "adaptive_editorial",
+      "recommendation": "reject",
+      "correct": true,
+      "false_accept": false,
+      "false_reject": false,
+      "unresolved": false,
+      "score": 0.0,
+      "justification": "Unanimous reviewer agreement (3/3 REJECT); fast-path decision (0 LLM calls).",
+      "duration_ms": 0.0,
+      "usage": {
+        "model": "",
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "duration_ms": 0.0
+      },
+      "metadata": {
+        "mode": "fast_path",
+        "llm_calls": 0
+      }
+    }
+  ],
+  "usage": {
+    "model": "qwen2.5:3b",
+    "calls": 3,
+    "prompt_tokens": 1334,
+    "completion_tokens": 352,
+    "total_tokens": 1686,
+    "duration_ms": 13322.23
+  },
+  "total_duration_ms": 13325.07,
+  "error": null,
+  "strategy_errors": {},
+  "configuration": {
+    "strategies": [
+      "majority",
+      "expertise_weighted",
+      "adaptive_editorial"
+    ],
+    "review_source": "llm",
+    "reviewer_count": 3,
+    "reviewer_selection": "fixed",
+    "selection_seed": 0,
+    "selection_trace": [],
+    "candidate_pool": [],
+    "discussion_rounds": 1,
+    "stop_on_stable": false,
+    "moderation": false,
+    "expose_dominance": false,
+    "discussion_scenario": "natural",
+    "dual_editor": false,
+    "max_extra_reviews": 1,
+    "configured_model": "llama-3.1-8b-instant",
+    "llm_parameters": {
+      "review": {
+        "temperature": 0.4,
+        "max_tokens": 1200
+      },
+      "discussion": {
+        "temperature": 0.3,
+        "max_tokens": 1200
+      },
+      "editor": {
+        "temperature": 0.2,
+        "max_tokens": 1000
+      },
+      "max_retries": 2,
+      "timeout_seconds": 60.0
+    },
+    "source_sha256": {
+      "agents/reviewer.py": "ca25d97bc2f832847f52cccddae24537e0c2417dee3cab187b0f1c570e4fd72f",
+      "agents/editor.py": "f4986a3c850ffa7ec978cf031015ee21751401170dcfc0c2bfaf08b413d7eb73",
+      "strategies/editorial.py": "8d9976fba34aafc600e745c6771890a992065e6b0b67ec27c5b2aaaf18185a15",
+      "llm_client.py": "8e274fac94f8f9ebe0af9b9c7d9111c86afafe5e32801ec972a72ff955afc208",
+      "models.py": "ca3e635615f88f3dbf43b4398fa0646b20a511db1d6bd04085c38a2eebccf320",
+      "evaluation.py": "124fa1fd9dad9e15ff0aa5870bbed652be40f1bb78619061af766ca117e463a3",
+      "service.py": "2fa9aa02dc17d5c1dcacdc622d7f13e0785422abb4a06ca37dd663cb830017f6",
+      "agents/associate_editor.py": "6d8c55e4cb53001491437fa66fcee961351bdfbe293767f512984018a0c75c4e",
+      "agents/editor_in_chief.py": "8fc2f67f2dcce3da229b0e1b73ea1190c05cb98e0830b0549710c8d0e71252c1",
+      "strategies/reviewer_selection.py": "87603da9495501df6d44d8d02f2ceb64a82803347c8b4d50bf6bc6e0332f6695",
+      "discussion.py": "9203a1fc62afefb183cbf09f148195fea17812be3cc0359201a706a2ab69caed"
+    }
+  },
+  "paper_snapshot": {
+    "id": "paper_001",
+    "title": "Wpływ technologii AI na edukację",
+    "abstract": "Badanie dotyczące zastosowania AI w edukacji.",
+    "content": "Autor analizuje wyniki ankiety przeprowadzonej na 15 studentach i wyciąga wnioski dotyczące wszystkich uczelni.",
+    "version": 1,
+    "topics": [
+      "education",
+      "methodology"
+    ],
+    "revision_notes": "",
+    "author_response": ""
+  },
+  "review_usage": {
+    "model": "qwen2.5:3b",
+    "calls": 3,
+    "prompt_tokens": 1334,
+    "completion_tokens": 352,
+    "total_tokens": 1686,
+    "duration_ms": 13322.23
+  },
+  "total_usage": {
+    "model": "qwen2.5:3b",
+    "calls": 3,
+    "prompt_tokens": 1334,
+    "completion_tokens": 352,
+    "total_tokens": 1686,
+    "duration_ms": 13322.23
+  }
+}

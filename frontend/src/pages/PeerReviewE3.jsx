@@ -480,6 +480,126 @@ export default function PeerReviewE3() {
                 ))}
               </div>
             </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-border bg-surface p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold">Wykres: Trafność vs Koszt (czas / tokeny)</h3>
+                  <span className="text-[11px] font-mono text-text-dim">
+                    oś X: {maxTokens > 0 ? 'tokeny' : 'czas (ms)'} · oś Y: trafność (%)
+                  </span>
+                </div>
+                {(() => {
+                  const cells = (result.matrix || []).filter((c) => !c.error)
+                  const maxX = Math.max(
+                    1,
+                    ...cells.map((c) => (maxTokens > 0 ? c.total_tokens : c.avg_duration_ms))
+                  )
+                  const W = 420
+                  const H = 200
+                  const padL = 36
+                  const padB = 26
+                  const padT = 14
+                  const padR = 16
+                  const colors = {
+                    compliance: '#f59e0b',
+                    selective_revision: '#38bdf8',
+                    evidence_rebuttal: '#a855f7',
+                    adaptive: '#10b981',
+                  }
+                  return (
+                    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-52 bg-bg rounded-lg border border-border/60">
+                      <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
+                      <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
+                      {[0, 50, 100].map((pct) => {
+                        const y = H - padB - (pct / 100) * (H - padT - padB)
+                        return (
+                          <g key={pct}>
+                            <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#1e293b" strokeDasharray="3 3" />
+                            <text x={padL - 6} y={y + 3} textAnchor="end" fill="#94a3b8" fontSize="9">
+                              {pct}%
+                            </text>
+                          </g>
+                        )
+                      })}
+                      {cells.map((c, idx) => {
+                        const rawX = maxTokens > 0 ? c.total_tokens : c.avg_duration_ms
+                        const x = padL + (rawX / maxX) * (W - padL - padR)
+                        const y = H - padB - (c.accuracy || 0) * (H - padT - padB)
+                        return (
+                          <circle
+                            key={`${c.author_strategy}-${c.editorial_strategy}-${idx}`}
+                            cx={x}
+                            cy={y}
+                            r="5.5"
+                            fill={colors[c.author_strategy] || '#6366f1'}
+                            fillOpacity="0.85"
+                            stroke="#0f172a"
+                            strokeWidth="1"
+                            className="cursor-pointer"
+                            onClick={() => setSelectedCell(c)}
+                          >
+                            <title>
+                              {`${AUTHOR_LABELS[c.author_strategy]} × ${EDITORIAL_LABELS[c.editorial_strategy]} | acc=${(c.accuracy * 100).toFixed(0)}% | ${maxTokens > 0 ? `${c.total_tokens} tok` : `${c.avg_duration_ms} ms`}`}
+                            </title>
+                          </circle>
+                        )
+                      })}
+                      <text x={(padL + W - padR) / 2} y={H - 6} textAnchor="middle" fill="#94a3b8" fontSize="9">
+                        {maxTokens > 0 ? `Koszt (0 – ${maxX} tokenów)` : `Średni czas (0 – ${maxX.toFixed(2)} ms)`}
+                      </text>
+                    </svg>
+                  )
+                })()}
+                <div className="flex flex-wrap gap-3 text-[11px] text-text-dim">
+                  <span>🟡 A1 Compliance</span>
+                  <span>🔵 A2 Selective</span>
+                  <span>🟣 A3 Rebuttal</span>
+                  <span>🟢 A4 Adaptive</span>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-border bg-surface p-5 space-y-3">
+                <h3 className="text-sm font-semibold">
+                  Atrybucja wkładu vs Baseline (A1 + R1)
+                </h3>
+                {result.attribution?.baseline ? (
+                  <div className="space-y-3 text-xs">
+                    <div className="rounded-lg border border-border bg-bg p-3 font-mono text-text-dim">
+                      Baseline: {result.attribution.baseline.author_strategy} + {result.attribution.baseline.editorial_strategy} ·
+                      acc {(result.attribution.baseline.accuracy * 100).toFixed(1)}% ·
+                      resolved {(result.attribution.baseline.resolved_issues_ratio * 100).toFixed(1)}%
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <div className="font-semibold text-text-dim">Śr. Δ trafności (Autor)</div>
+                        {Object.entries(result.attribution.by_author || {}).map(([k, delta]) => (
+                          <div key={k} className="flex justify-between font-mono">
+                            <span>{AUTHOR_LABELS[k] || k}</span>
+                            <span className={delta >= 0 ? 'text-emerald-300' : 'text-rose-300'}>
+                              {delta >= 0 ? '+' : ''}{(delta * 100).toFixed(1)}%
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="space-y-1.5">
+                        <div className="font-semibold text-text-dim">Śr. Δ trafności (Redakcja)</div>
+                        {Object.entries(result.attribution.by_editorial || {}).map(([k, delta]) => (
+                          <div key={k} className="flex justify-between font-mono">
+                            <span>{EDITORIAL_LABELS[k] || k}</span>
+                            <span className={delta >= 0 ? 'text-emerald-300' : 'text-rose-300'}>
+                              {delta >= 0 ? '+' : ''}{(delta * 100).toFixed(1)}%
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs text-text-dim">Brak danych atrybucji dla tego przebiegu.</p>
+                )}
+              </div>
+            </div>
           </div>
         )}
       </div>

@@ -245,6 +245,7 @@ class E1StrategyResult(BaseModel):
     avg_severity_v2: float = Field(default=0.0, ge=0.0)
     decision_improved: bool = False
     resolved_issues_ratio: float = Field(default=0.0, ge=0.0, le=1.0)
+    known_issues_coverage: float = Field(default=1.0, ge=0.0, le=1.0)
     revision_cost_score: float = Field(default=0.0, ge=0.0)
     duration_ms: float = Field(default=0.0, ge=0.0)
     usage: LLMUsage = Field(default_factory=LLMUsage)
@@ -307,6 +308,7 @@ class E3ExperimentRun(BaseModel):
     summary_by_author: dict[str, dict[str, float]] = Field(default_factory=dict)
     summary_by_editorial: dict[str, dict[str, float]] = Field(default_factory=dict)
     best_combination: Optional[dict[str, Any]] = None
+    attribution: dict[str, Any] = Field(default_factory=dict)
     usage: LLMUsage = Field(default_factory=LLMUsage)
     total_duration_ms: float = Field(default=0.0, ge=0.0)
     error: Optional[str] = None

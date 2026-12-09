@@ -1,4 +1,5 @@
 import csv
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -6,10 +7,66 @@ from peer_review.models import (
     EditorialDecision,
     EditorialOutcome,
     ExperimentRun,
+    Paper,
     Recommendation,
     RunStatus,
     StrategyEvaluation,
 )
+
+
+def evaluate_known_issues_addressed(
+    paper_v2: Paper,
+    known_issues: list[str],
+    addressed_issues: list[str] | None = None,
+) -> dict:
+    """
+    Post-hoc evaluation checking how many reference known_issues are reflected in
+    Paper v2 (abstract/content/revision_notes) or the author's addressed_issues list.
+    Never exposed to any agent prompt.
+    """
+    if not known_issues:
+        return {
+            "known_issues_total": 0,
+            "known_issues_addressed": 0,
+            "known_issues_coverage": 1.0,
+            "details": [],
+        }
+
+    corpus = " ".join([
+        paper_v2.title or "",
+        paper_v2.abstract or "",
+        paper_v2.content or "",
+        paper_v2.revision_notes or "",
+        paper_v2.author_response or "",
+        " ".join(addressed_issues or []),
+    ]).lower()
+    corpus_tokens = set(re.findall(r"[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9]{4,}", corpus))
+
+    addressed_count = 0
+    details = []
+    for issue in known_issues:
+        issue_tokens = set(re.findall(r"[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9]{4,}", issue.lower()))
+        if not issue_tokens:
+            matched = True
+            overlap = 1.0
+        else:
+            common = issue_tokens & corpus_tokens
+            overlap = len(common) / len(issue_tokens)
+            matched = overlap >= 0.25 or (len(common) >= 2)
+        if matched:
+            addressed_count += 1
+        details.append({
+            "issue": issue,
+            "addressed": matched,
+            "token_overlap": round(overlap, 3),
+        })
+
+    return {
+        "known_issues_total": len(known_issues),
+        "known_issues_addressed": addressed_count,
+        "known_issues_coverage": round(addressed_count / len(known_issues), 4),
+        "details": details,
+    }
 
 
 def evaluate_decision(

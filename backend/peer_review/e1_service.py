@@ -7,6 +7,7 @@ from typing import Literal
 from config import settings
 from peer_review.agents.author import AuthorAgent
 from peer_review.agents.reviewer import ReviewerAgent
+from peer_review.evaluation import evaluate_known_issues_addressed
 from peer_review.fixtures import CASES_DIR, load_case
 from peer_review.llm_client import LLMClient, sum_llm_usage
 from peer_review.models import (
@@ -357,6 +358,12 @@ def execute_author_revision_cycle(
         3,
     )
 
+    known_eval = evaluate_known_issues_addressed(
+        paper_v2=paper_v2,
+        known_issues=frozen_case_v1.known_issues,
+        addressed_issues=rev_out.addressed_issues,
+    )
+
     duration_ms = round((time.perf_counter() - start) * 1000, 2)
     result = E1StrategyResult(
         author_strategy=author_strategy,
@@ -378,10 +385,11 @@ def execute_author_revision_cycle(
         avg_severity_v2=_avg_severity(reviews_v2),
         decision_improved=decision_improved,
         resolved_issues_ratio=resolved_ratio,
+        known_issues_coverage=known_eval["known_issues_coverage"],
         revision_cost_score=revision_cost_score,
         duration_ms=duration_ms,
         usage=total_usage,
-        metadata={"mode": execution_mode},
+        metadata={"mode": execution_mode, "known_issues_eval": known_eval},
     )
     return result, frozen_case_v2
 

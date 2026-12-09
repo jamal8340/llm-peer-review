@@ -29,6 +29,7 @@ from peer_review.models import (
     RunStatus,
 )
 from peer_review.service import _normalize_strategies, _run_strategy
+from peer_review.shapley_analysis import compute_marginal_attribution
 from peer_review.storage import (
     E3_RUNS_DIR,
     generate_run_id,
@@ -401,6 +402,7 @@ def run_e3_experiment(
             summary_by_author=summary_by_author,
             summary_by_editorial=summary_by_editorial,
             best_combination=best_combination,
+            attribution=compute_marginal_attribution(matrix),
             usage=total_usage,
             total_duration_ms=total_duration_ms,
             error="All E3 matrix cells failed" if status == RunStatus.FAILED else None,

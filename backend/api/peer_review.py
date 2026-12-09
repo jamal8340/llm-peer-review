@@ -23,6 +23,7 @@ from peer_review.service import (
     run_e2_batch,
     run_e2_experiment,
 )
+from peer_review.shapley_analysis import reviewer_shapley_for_case
 
 router = APIRouter(
     prefix="/api/peer-review",
@@ -223,3 +224,14 @@ def get_e3_run(run_id: str):
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     return run.model_dump(mode="json")
+
+
+@router.get("/shapley/{case_id}")
+def get_case_shapley(case_id: str):
+    try:
+        case = load_case(case_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return reviewer_shapley_for_case(case)

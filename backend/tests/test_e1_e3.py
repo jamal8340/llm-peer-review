@@ -260,3 +260,55 @@ def test_e2_batch_all_eight_cases_fixture(tmp_path):
     assert batch["summary"]["strategies"]["majority"]["total"] == 8
     assert batch["summary"]["strategies"]["expertise_weighted"]["accuracy"] == 1.0
     assert len(batch["runs"]) == 8
+
+
+def test_known_issues_evaluation_and_shapley_attribution(tmp_path):
+    from peer_review.evaluation import evaluate_known_issues_addressed
+    from peer_review.fixtures import load_case
+    from peer_review.models import Paper
+    from peer_review.shapley_analysis import (
+        exact_shapley_values,
+        monte_carlo_shapley_values,
+        reviewer_shapley_for_case,
+    )
+
+    paper_v2 = Paper(
+        id="p1",
+        title="Study",
+        abstract="Expanded sample size to 240 students with stratified sampling.",
+        content="We resolved small sample size and avoided overgeneralization across universities.",
+        version=2,
+    )
+    ev = evaluate_known_issues_addressed(
+        paper_v2=paper_v2,
+        known_issues=["Small sample size of 15 students", "Overgeneralization across all universities"],
+    )
+    assert ev["known_issues_total"] == 2
+    assert ev["known_issues_addressed"] == 2
+    assert ev["known_issues_coverage"] == 1.0
+
+    # Exact vs Monte Carlo Shapley on additive game v(S) = sum(weights)
+    weights = {"a": 0.5, "b": 0.3, "c": 0.2}
+    exact = exact_shapley_values(list(weights), lambda s: sum(weights[p] for p in s))
+    mc = monte_carlo_shapley_values(list(weights), lambda s: sum(weights[p] for p in s), n_samples=100, seed=1)
+    assert exact == {"a": 0.5, "b": 0.3, "c": 0.2}
+    assert all(abs(exact[k] - mc[k]) < 1e-6 for k in weights)
+
+    # Reviewer Shapley on case_001: expert (reviewer_1) drives correctness_contribution
+    case_001 = load_case("case_001")
+    shap = reviewer_shapley_for_case(case_001)
+    by_id = {r["reviewer_id"]: r for r in shap["reviewers"]}
+    assert by_id["reviewer_1"]["correctness_contribution"] > by_id["reviewer_2"]["correctness_contribution"]
+    assert by_id["reviewer_1"]["correctness_contribution"] > by_id["reviewer_3"]["correctness_contribution"]
+
+    # E3 run includes marginal attribution vs A1+R1 baseline
+    e3 = run_e3_experiment(case_ids=["case_001"], review_source="fixture", runs_dir=tmp_path)
+    assert e3.attribution["baseline"]["author_strategy"] == "compliance"
+    assert e3.attribution["baseline"]["editorial_strategy"] == "majority"
+    assert len(e3.attribution["by_cell"]) == 16
+
+    # API endpoint GET /api/peer-review/shapley/case_001
+    client = TestClient(app)
+    resp = client.get("/api/peer-review/shapley/case_001")
+    assert resp.status_code == 200
+    assert len(resp.json()["reviewers"]) == 3

@@ -92,3 +92,35 @@ Liczba komórek macierzy: `16` (`16` uruchomień na komórkę = `256` ewaluacji)
 | **A4 Adaptive** | acc 50% / accept 100% | acc 50% / accept 100% | acc 50% / accept 100% | acc 50% / accept 100% | **100.0%** |
 
 **Wniosek (E3 / H1):** Widać wyraźną współzależność między strategią autora a redakcji — przy `A1 Compliance` samo głosowanie `R1` przepuszcza niepoprawnie poprawione prace (`100% accept`, `50%` zgodności ze wzorcem `v1`), podczas gdy `R2–R4` zachowują `100%` selektywności wobec rezydualnych zastrzeżeń eksperta. Przy silniejszych strategiach rewizji (`A3`, `A4`) odsetek rozwiązanych usterek rośnie do `91.7%–100%`.
+
+---
+
+## 5. Stabilność decyzji na żywym LLM (3 powtórzenia) oraz Atrybucja Shapleya
+
+Pliki: `backend/data/benchmarks/e2_stability_live_ollama_3reps.json`, `backend/data/benchmarks/shapley_disputed_cases.json`
+
+### 5A. Stabilność przy 3 powtórzeniach na żywej Ollamie (`qwen2.5:3b`, `case_001`, tryb `llm`)
+* Łączny koszt 3 pełnych powtórzeń: `5 107` tokenów, `42.6 s`.
+
+| Strategia | Decyzje (3 powtórzenia) | Decyzja dominująca | Stabilność | Trafność |
+| --- | :---: | :---: | :---: | :---: |
+| **R1 – Majority-Based** | `reject`, `reject`, `reject` | `reject` | **100.0%** | 100.0% |
+| **R2 – Expertise-Weighted** | `reject`, `reject`, `reject` | `reject` | **100.0%** | 100.0% |
+| **R4 – Adaptive Editorial** | `reject`, `reject`, `reject` | `reject` | **100.0%** | 100.0% |
+
+### 5B. Dokładna atrybucja wartości Shapleya recenzentów (wpływ na decyzję vs wkład w poprawność)
+
+| Case (wzorzec) | Recenzent (`expertise`, głos) | Wpływ na decyzję (`ACCEPT`) | Wkład w poprawność decyzji |
+| --- | --- | :---: | :---: |
+| `case_001` (`reject`) | `reviewer_1` (`0.90`, `reject`) | **-0.833** | **+1.000** |
+| `case_001` (`reject`) | `reviewer_2` (`0.50`, `accept`) | +0.167 | 0.000 |
+| `case_001` (`reject`) | `reviewer_3` (`0.30`, `accept`) | +0.167 | 0.000 |
+| `case_003` (`reject`) | `reviewer_1` (`0.95`, `reject`) | **-0.833** | **+1.000** |
+| `case_003` (`reject`) | `reviewer_2` (`0.40`, `accept`) | +0.167 | 0.000 |
+| `case_003` (`reject`) | `reviewer_3` (`0.25`, `accept`) | +0.167 | 0.000 |
+| `case_006` (`accept`) | `reviewer_1` (`0.90`, `accept`) | **+0.833** | **+1.000** |
+| `case_006` (`accept`) | `reviewer_2` (`0.45`, `reject`) | -0.167 | 0.000 |
+| `case_006` (`accept`) | `reviewer_3` (`0.35`, `reject`) | -0.167 | 0.000 |
+
+**Wniosek (E2.3 / Shapley):** Rozdzielenie wpływu na decyzję od wkładu w poprawność jasno identyfikuje recenzenta eksperckiego jako jedynego kontrybutora do trafności decyzji (`+1.000`) w przypadkach spornych 2:1, podczas gdy dwaj słabsi recenzenci generują niezerowy wpływ kierunkowy (`±0.167`) przy zerowym wkładzie w poprawność (`0.000`).
+
